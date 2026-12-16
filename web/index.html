@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap">
 <!-- bump ?v= when these files change, so browsers don't pair new HTML with cached old scripts -->
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <!-- discoverability tags added by seo_kit.py -->
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -34,6 +34,7 @@
       <button role="tab" id="tab-daily" data-mode="daily" aria-selected="true">Daily</button>
       <button role="tab" id="tab-practice" data-mode="practice" aria-selected="false">Practice</button>
       <button role="tab" id="tab-puzzles" data-mode="puzzles" aria-selected="false">Puzzles</button>
+      <button role="tab" id="tab-playground" data-mode="playground" aria-selected="false">Playground</button>
       <button role="tab" id="tab-versus" data-mode="versus" aria-selected="false">Versus</button>
       <button role="tab" id="tab-tokens" data-mode="tokens" aria-selected="false">Tokens</button>
     </nav>
@@ -42,13 +43,15 @@
     <button class="iconbtn" id="helpBtn" type="button" aria-label="How to play"><span class="wide">How to play</span><span class="narrow">Help</span></button>
   </header>
 
-  <p class="newsbar" id="newsbar" hidden><b>Call the shot</b> · Two throws, one tile different. Can you pick the winner? <a href="#predict" id="newsPlay">Play</a> <button class="linkish" type="button" id="newsClose" aria-label="Hide this note">×</button></p>
+  <p class="newsbar" id="newsbar" hidden><b>Map playground</b> · Is blue closer to navy or yellow? <a href="#playground" id="newsPlay">Make your picks</a> <button class="linkish" type="button" id="newsClose" aria-label="Hide this note">×</button></p>
   <main id="main">
     <div class="loading" id="loading"><b>Raking the court…</b>Loading the words (a few MB, once).</div>
   </main>
 
   <footer class="foot">
     <span id="wordsCredit"></span>
+    <span id="playgroundCredit" hidden>Scores from <a href="data-sense/README.txt">ConceptNet Numberbatch (CC BY-SA 4.0)</a>,
+      GloVe and <a href="data-tokens/README.txt">GPT-2</a>. Geography by <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</span>
     <a href="presentation.html" target="_blank" rel="noopener">The math, in slides</a>
     <a href="teach.html" target="_blank" rel="noopener">For teachers</a>
     <a href="https://projects.davidreinstein.org/">More projects by David Reinstein</a>
@@ -66,6 +69,7 @@
       <li>Closeness is a ranking. <b>1st</b> means the jack is the nearest word to your ball, a <i>bacio</i> (a kiss). You get four balls; your best counts.</li>
     </ol>
     <p><button class="primary" id="helpTutorial" type="button">Play the 30-second tutorial</button></p>
+    <p>In the <button class="linkish" id="helpPlayground" type="button">map playground</button>, pick the closer colour, animal or city, then guess which name a language map puts closer. Switch to Free play to change the choices.</p>
     <p>Or predict which throw wins in <button class="linkish" id="helpPredict" type="button">Call the shot</button>. Compare the same throws on all three maps.</p>
     <details>
       <summary>Why does adding words work?</summary>
@@ -146,7 +150,8 @@
 <script src="engine.js?v=22"></script>
 <script src="net.js?v=21"></script>
 <script src="tokens.js?v=21"></script>
-<script src="app.js?v=22"></script>
+<script src="playground.js?v=1"></script>
+<script src="app.js?v=23"></script>
 <script src="https://hypothes.is/embed.js" async></script>
 </body>
 </html>

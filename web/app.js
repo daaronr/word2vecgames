@@ -661,7 +661,8 @@
     }
     const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
     const m = main();
-    if (mode === "predict") m.replaceChildren(renderPredictions());
+    if (mode === "playground") m.replaceChildren(playground.page());
+    else if (mode === "predict") m.replaceChildren(renderPredictions());
     else if (mode === "tokens") m.replaceChildren(renderTokensPage());
     else if (mode === "chase") m.replaceChildren(renderChase());
     else if (mode === "puzzles" && !ends.puzzle) m.replaceChildren(renderPuzzleList());
@@ -1089,7 +1090,9 @@
         h("tbody", {}, card.comparison.map(({ name, one, two }) => h("tr", {},
           h("th", { scope: "row" }, name), [one, two].map((r) => h("td", {}, r === Math.min(one, two) ? h("mark", {}, rankLabel(r)) : rankLabel(r))))))));
     }
-    panel.append(h("button", { type: "button", class: "back-court", onclick: () => switchMode("practice") }, "Go to Practice"));
+    panel.append(h("div", { class: "row" },
+      h("button", { type: "button", class: "back-court", onclick: () => switchMode("practice") }, "Go to Practice"),
+      h("button", { type: "button", class: "back-court", onclick: () => switchMode("playground") }, "Try the map playground")));
     return panel;
   }
 
@@ -2626,8 +2629,9 @@
     switchMode(mode);
   }
 
+  const playground = Playground.create({ h, s, store, sfx, render, active: () => mode === "playground", setHash, go: switchMode });
   // ---------- mode switching ----------
-  function switchMode(m) {
+  function switchMode(m, route) {
     if (busy) return;
     const switching = mode !== m;
     mode = m;
@@ -2636,10 +2640,18 @@
     if (m === "daily" && !ends.daily) ends.daily = dealDaily();
     if (m === "practice" && !ends.practice) ends.practice = dealPractice();
     if (m === "tutorial") ends.tutorial = dealTutorial();
-    if (m === "predict") store.set("seenPredict", true);
-    $("#newsbar").hidden = !["daily", "puzzles"].includes(m) || store.get("seenPredict", false);
+    if (m === "playground") {
+      store.set("seenPlayground", true);
+      const [, theme, view] = (route || playground.route()).split("/");
+      playground.select(theme, view === "free");
+    }
+    $("#wordsBtn").hidden = m === "playground";
+    $("#tagline").hidden = m === "playground";
+    $("#wordsCredit").hidden = m === "playground";
+    $("#playgroundCredit").hidden = m !== "playground";
+    $("#newsbar").hidden = !["daily", "puzzles"].includes(m) || store.get("seenPlayground", false);
     if (m === "chase" && !chase) { mode = m; setHash(m); return startChase("bot"); }
-    setHash(m === "party" && (party && party.code || partyJoinCode) ? "room=" + (party && party.code || partyJoinCode) : m);
+    if (m !== "playground") setHash(m === "party" && (party && party.code || partyJoinCode) ? "room=" + (party && party.code || partyJoinCode) : m);
     render();
     maybeBot();
   }
@@ -2657,6 +2669,7 @@
     const dlg = $("#help");
     $("#helpBtn").addEventListener("click", () => dlg.showModal());
     $("#helpClose").addEventListener("click", () => dlg.close());
+    $("#helpPlayground").addEventListener("click", () => { dlg.close(); switchMode("playground"); });
     $("#helpPredict").addEventListener("click", () => { dlg.close(); switchMode("predict"); });
     $("#helpTutorial").addEventListener("click", () => { dlg.close(); switchMode("tutorial"); });
     const wordsDlg = $("#words");
@@ -2675,12 +2688,12 @@
     for (const el of document.querySelectorAll("[data-wordset] > button")) {
       el.addEventListener("click", () => switchWordSet(el.closest("[data-wordset]").dataset.wordset));
     }
-    // Keep the shortcut in Practice after the announcement is dismissed.
+    // The Playground tab stays available after the announcement is dismissed.
     const news = $("#newsbar");
-    const hideNews = () => { news.hidden = true; store.set("seenPredict", true); fitDrawer(); };
+    const hideNews = () => { news.hidden = true; store.set("seenPlayground", true); fitDrawer(); };
     if (news) {
       $("#newsClose").addEventListener("click", hideNews);
-      $("#newsPlay").addEventListener("click", (e) => { e.preventDefault(); hideNews(); switchMode("predict"); });
+      $("#newsPlay").addEventListener("click", (e) => { e.preventDefault(); hideNews(); switchMode("playground"); });
     }
     const wanted = store.get("wordSet", "sense");
     try {
@@ -2694,6 +2707,7 @@
     if (tokenView) loadTokens(); // the hand was last shown as AI tokens
     flushSuggestions(); // deliver any suggestions left over from earlier visits
     const want = (location.hash || "").slice(1);
+    if (want.split("/")[0] === "playground") return switchMode("playground", want);
     // A room link (#room=CODE) goes straight to the join screen.
     const room = want.match(/^room=([A-Za-z0-9]+)/);
     if (room) {

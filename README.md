@@ -56,6 +56,11 @@ are active on the token map). An online room uses the host's set.
   that differ by one tile. **Compare maps** scores the same pair across all
   three vocabularies without changing the active map or using a Daily ball.
   The pairs live in `web/engine.js` and the tests check for ties on each map.
+- **[Playground](https://wordbocce.davidreinstein.org/#playground)** pairs
+  swatches, animal traits and city distances with the language maps. Pick the
+  closer option twice, then try your own trio or follow a neighbour in free
+  play. Each theme has the same number of agreements and reversals by design.
+  Scores come from the bundled vectors. See below for the rebuild command.
 - **Puzzles**: hand-made courts (`web/data/puzzles.json`) with star ratings:
   44 active with common-sense words, 32 with raw text. The rest are marked
   `retired_sense` / `retired` with a reason (already solved at the start,
@@ -172,6 +177,25 @@ court’s log-rank scale. Only a rank of 1 counts as a perfect throw.
 
 New visitors land in a short guided tutorial before the Daily: hat + foot −
 head → shoe with common-sense words, boat + sky − water → plane with raw text.
+
+## Playground data
+
+`web/playground.js` defines the examples and comparison rules. Free play
+restricts neighbours to the current theme and includes tied winners. The
+swatches use [Oklab](https://bottosson.github.io/posts/oklab/) distance.
+Animal profiles are deliberately simplified. City distances use a spherical
+Earth and approximate centres from [Natural Earth](https://www.naturalearthdata.com/),
+1:50m populated places. `playground-land.svg` uses their public-domain 1:110m
+land outlines rounded to tenths of a degree, omitting Antarctica.
+
+After editing the lists or rebuilding any vector set, run
+`node tools/playground_scores.js` then `node tests/playground.test.js`.
+The generated `web/playground-scores.json` contains within-theme cosine
+similarities in millionths, so players can compare maps without loading extra
+vector sets. The Common sense scores are derived from
+[ConceptNet Numberbatch](web/data-sense/README.txt) under CC BY-SA 4.0.
+Cities use only Raw text and AI tokens because Common sense lacks these
+names. Bump the scores URL version in `playground.js` when the table changes.
 
 ## Rebuilding the vector bundle
 

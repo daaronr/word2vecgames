@@ -10,7 +10,7 @@ Free, in the browser, no sign-up. Source: https://github.com/daaronr/word2vecgam
 
 - Word arithmetic on word embeddings, as in "king - man + woman = queen". The yellow jack is a target word; your ball starts as another word. Add and subtract word tiles from your hand to move it closer.
 - Distance is shown as rank: #12 means the target is the 12th-nearest word to where your ball stopped. #1 is a "bacio", a kiss on the jack.
-- After every throw, "Why?" explains what each word contributed: its share of the ball's similarity to the target, and which words crowd the target before and after.
+- After every throw, "Why?" replays the throw without each tile and shows the effect on rank. You can also inspect each word’s share of similarity.
 
 ## Three word sets ("maps of meaning")
 
@@ -22,6 +22,7 @@ Free, in the browser, no sign-up. Source: https://github.com/daaronr/word2vecgam
 
 - Daily: one court a day, the same for everyone; four balls, best one counts; shareable emoji summary.
 - Practice: endless freshly dealt courts.
+- [Map playground](https://wordbocce.davidreinstein.org/#playground): compare colours by appearance, animals by traits and cities by distance, then predict what the language maps will do. Free play lets you swap names, change the traits and follow each map’s nearest neighbour within a theme.
 - Puzzles: hand-made courts with star ratings.
 - Versus: against a bot or a friend on one device, with bocce scoring (first to 5), or online with up to six friends in a shared room (browser to browser; nothing is stored).
 - Tokens: how a chatbot reads text, with GPT-2's real tokenizer. Split your own text into tokens and IDs, play an eight-round "guess the split" quiz, and follow the steps from tokens to a chosen next word (with a temperature slider). In any game, "Show as AI tokens" shows the tiles as GPT-2 tokens.
