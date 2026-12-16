@@ -127,6 +127,37 @@ const tok = new B.Space(fs.readFileSync(path.join(DT, "vocab.txt"), "utf8").spli
   new Int8Array(fs.readFileSync(path.join(DT, "vectors.bin"))), tokPools.dim);
 const T = (w) => "␣" + w; // "␣": GPT-2's token for a word in mid-sentence
 
+// Call the shot pairs must work without ties or repeated words on every map.
+assert.strictEqual(B.shots.length % 5, 0);
+for (const sp of [sense, space, tok]) {
+  const wins = new Set();
+  for (const spec of B.shots) {
+    const { start, target, balls: [a, b] } = B.shotPair(sp, spec, sp === tok);
+    assert.strictEqual(new Set([start, target, ...b.tiles.map(t => t.word)]).size, 4);
+    assert.notStrictEqual(a.rank, b.rank, spec.join(" "));
+    wins.add(a.rank < b.rank);
+    const [, replay] = sp.withoutEach(start, target, b.tiles);
+    assert.strictEqual(replay.rank, a.rank);
+    assert.strictEqual(replay.sim, a.sim);
+  }
+  assert.strictEqual(wins.size, 2);
+}
+
+// These examples go in opposite directions on rank and similarity.
+const paint = [{ word: "red", sign: 1 }];
+const orange = sense.score("yellow", "orange", paint);
+const [plain] = sense.withoutEach("yellow", "orange", paint);
+assert(orange.rank > plain.rank && orange.sim > plain.sim);
+const hat = [{ word: "foot", sign: 1 }, { word: "head", sign: -1 }];
+const shoe = sense.score("hat", "shoe", hat);
+const [, foot] = sense.withoutEach("hat", "shoe", hat);
+assert(shoe.rank < foot.rank && shoe.sim < foot.sim);
+assert.strictEqual(shoe.leaders[0], "shoe");
+assert.deepStrictEqual(B.roundResult(100, 10, 1), { progress: .5, stars: 1 });
+assert.deepStrictEqual(B.roundResult(100, 101, 5), { progress: 0, stars: 0 });
+assert.deepStrictEqual(B.roundResult(100, 2, 5), { progress: 1, stars: 3 });
+for (const par of [1, 3, null]) assert.strictEqual(B.roundResult(1, 2, par).progress, null);
+
 // The classic analogy still works on a language model's first layer.
 assert.strictEqual(tok.score(T("king"), T("queen"), [{ word: T("man"), sign: -1 }, { word: T("woman"), sign: 1 }]).rank, 1);
 // Its tutorial (WORD_SETS.tokens.tut): farmer → fisherman; "+ fish" closer; "+ fish − farm" 1st.

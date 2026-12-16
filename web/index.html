@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap">
 <!-- bump ?v= when these files change, so browsers don't pair new HTML with cached old scripts -->
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <!-- discoverability tags added by seo_kit.py -->
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -42,7 +42,7 @@
     <button class="iconbtn" id="helpBtn" type="button" aria-label="How to play"><span class="wide">How to play</span><span class="narrow">Help</span></button>
   </header>
 
-  <p class="newsbar" id="newsbar" hidden><b>New:</b> Cat and mouse: hop through everyday words, played on cards, and see if the cat can catch you. <a href="#chase" id="newsPlay">Play it</a> <button class="linkish" type="button" id="newsClose" aria-label="Hide this note">×</button></p>
+  <p class="newsbar" id="newsbar" hidden><b>Call the shot</b> · Two throws, one tile different. Can you pick the winner? <a href="#predict" id="newsPlay">Play</a> <button class="linkish" type="button" id="newsClose" aria-label="Hide this note">×</button></p>
   <main id="main">
     <div class="loading" id="loading"><b>Raking the court…</b>Loading the words (a few MB, once).</div>
   </main>
@@ -61,11 +61,12 @@
     <h2 id="helpTitle">How to play</h2>
     <ol>
       <li>Your red ball starts on one word. The yellow <b>jack</b> is another word. Roll your ball as close to the jack as you can.</li>
-      <li>Tap words to <b>add</b> (+) or <b>subtract</b> (−) their meaning, up to three, then tap <b>Throw</b>.
+      <li>Tap a tile once to <b>add</b> (+), twice to <b>subtract</b> (−), a third time to remove it. Choose up to three, then tap <b>Throw</b>.
         <div class="eg" id="helpExample">hat + foot − head → shoe</div></li>
       <li>Closeness is a ranking. <b>1st</b> means the jack is the nearest word to your ball, a <i>bacio</i> (a kiss). You get four balls; your best counts.</li>
     </ol>
     <p><button class="primary" id="helpTutorial" type="button">Play the 30-second tutorial</button></p>
+    <p>Or predict which throw wins in <button class="linkish" id="helpPredict" type="button">Call the shot</button>. Compare the same throws on all three maps.</p>
     <details>
       <summary>Why does adding words work?</summary>
       <p>The game stores each word as a long list of numbers: its position on a map of meaning. Words with similar meanings get similar lists. A throw adds and subtracts those lists, so the ball moves through meaning.</p>
@@ -77,7 +78,7 @@
     </details>
     <details>
       <summary>Why don't throws always make sense?</summary>
-      <p>After any throw, tap <b>Why?</b> for a reading of what each word did. It's a best guess:
+      <p>After any throw, tap <b>Why?</b> to see the rank you’d get without each tile. We can check the score, though we can only guess why the map puts words where it does. Read about
         <button class="linkish" type="button" data-open-interp>why the game can't fully explain itself</button>.</p>
     </details>
     <details>
@@ -97,7 +98,7 @@
     <p>Every word in the game has a position on a map of meaning: a long list of numbers. Words with nearby positions count as close. You can choose where those positions come from.</p>
     <section class="wordset" data-wordset="sense">
       <h3>Common sense</h3>
-      <p>Built from how words are used in text, <b>plus</b> ConceptNet, a large collection of everyday facts that people have written down: "a hen lays eggs", "bacon is a kind of meat", "you wear a shoe on your foot". Throws mostly work the way you'd expect. It uses about 21,000 everyday words, and a court is only dealt if its best throw can be explained word by word.</p>
+      <p>Built from how words are used in text, <b>plus</b> ConceptNet, a large collection of everyday facts that people have written down: "a hen lays eggs", "bacon is a kind of meat", "you wear a shoe on your foot". Throws mostly work the way you'd expect. It uses about 21,000 everyday words, and the game favours deals with a strong throw whose tiles have clear links to the start or the jack.</p>
       <button type="button">Use common-sense words</button>
     </section>
     <section class="wordset" data-wordset="text">
@@ -128,9 +129,9 @@
 <dialog id="interp" aria-labelledby="interpTitle">
   <div class="help">
     <h2 id="interpTitle">Why the game can't fully explain itself</h2>
-    <p>The "Why?" notes are our best reading of the numbers, not the real reasons. A few things make this hard:</p>
+    <p>The replays show exactly what each tile changed. They leave open a harder question. Why did the map put these words together?</p>
     <ul>
-      <li><b>Meaning is spread across hundreds of numbers.</b> Each word's position is a list of 100–300 numbers learned from data. No single number means "food" or "meat"; every number carries a bit of everything.</li>
+      <li><b>Meaning is spread across hundreds of numbers.</b> Each word's position is a list of 100–300 numbers learned from data. A feature like “food” can depend on many of those numbers at once.</li>
       <li><b>We can measure closeness exactly, but not why.</b> Two words end up close because of patterns in what the model learned from. Some patterns are ones people wouldn't expect: surnames (Bacon), sports clubs (West Ham), or which things news stories happen to mention together.</li>
       <li><b>One position holds every meaning of a word.</b> "Bacon" is a food and a surname; "ham" is a meat and a football club. Subtracting one sense can leave a stranger one behind.</li>
       <li><b>Language isn't tidy either.</b> Bacon and eggs go together at breakfast, but eggs also belong with nests, hens and farm produce. People disagree about what's "close" too.</li>
@@ -142,10 +143,10 @@
   </div>
 </dialog>
 
-<script src="engine.js?v=21"></script>
+<script src="engine.js?v=22"></script>
 <script src="net.js?v=21"></script>
 <script src="tokens.js?v=21"></script>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 <script src="https://hypothes.is/embed.js" async></script>
 </body>
 </html>

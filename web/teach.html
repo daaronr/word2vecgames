@@ -155,12 +155,12 @@
       <li>Everyone opens <a href="./#daily">Daily</a>. They all get the same start word, jack, and nine tiles.</li>
       <li>In pairs, before throwing, sort the nine tiles into three piles: words that pull toward the jack, words worth subtracting, and traps. (The deal is built this way: two tiles pull toward the jack, two carry the start word's flavor and are worth subtracting, two are linked to both, and three look related to the jack but pull only weakly.)</li>
       <li>Each player gets four balls, up to three tiles per throw, and the best ball counts.</li>
-      <li>At the end, the game shows <b>par</b> (the best throw the hand allowed), a few nearby words on the court, and the jack's nearest words. "Copy result" gives a short summary students can paste into the class chat.</li>
+      <li>At the end, the game shows <b>par</b> (a strong throw from the hand that you can sometimes beat), a few nearby words on the court, and the jack's nearest words. "Copy result" gives a short summary students can paste into the class chat.</li>
     </ol>
     <p><b>Debrief:</b> Who matched par? Which tile was the best trap? Did anyone's "obvious" throw go the wrong way, and can they say why?</p>
 
     <h2>Activity 2: reading the "Why?" panel (10–12 minutes)</h2>
-    <p>After every throw there's a <b>Why?</b> link. It splits the ball's similarity to the jack into one share per word. The shares add up exactly, because the ball is just the sum of the word vectors (each of length 1), rescaled:</p>
+    <p>After every throw there's a <b>Why?</b> link. First, leave one tile out and compare the two ranks. Then open <b>How the similarity adds up</b>. It splits the ball's similarity to the jack into one share per word. The shares add up exactly, because the ball is just the sum of the word vectors (each of length 1), rescaled:</p>
     <p class="formula">cos(ball, jack) = Σ sign × cos(word, jack) ÷ |Σ sign × word|</p>
     <p>The start word counts as a + word. Here is the tutorial throw, with numbers from the game:</p>
     <div class="tablewrap">
@@ -181,13 +181,14 @@
     <p>Pick one: <b>Weather Shift</b> (hot → cold, medium), <b>Day and Night</b> (day → night, easy), or <b>Frankenstein's Monster</b> (dead → alive, hard). After each throw, open "Why?" and write down:</p>
     <ol>
       <li>Which word had the biggest share?</li>
-      <li>Did a word you added barely point at the jack? Did subtracting a word cost you? (The panel flags this.)</li>
+      <li>Which tile helped your rank most? Did it also have the biggest share of similarity?</li>
       <li>One thing the panel can't tell you.</li>
     </ol>
     <p>All three puzzles are opposites, which is the twist. On this map, cold is the 16th-nearest word to hot, and alive is the 11th-nearest word to dead. In Weather Shift, adding <i>warm</i> moves the ball toward cold (warm and cold have a similarity of 0.62). Why might opposites sit close together? One answer: they turn up in the same kinds of sentences ("the water was ___").</p>
 
     <h2>Activity 3: two maps of meaning (10 minutes)</h2>
-    <p>The game has two word sets. The idea is the same (each word is a list of numbers); the training data differs.</p>
+    <p>Try <a href="./#predict">Call the shot</a> on the projector. Have everyone vote on a throw, then choose <b>Compare maps</b>. Did the same throw win on every map? Compare the two throws within each row, since each map has a different vocabulary.</p>
+    <p>For this activity, focus on the two whole-word maps. Both give each word a list of numbers. The training data differs.</p>
     <ul>
       <li><b>Common sense</b> (the default): ConceptNet Numberbatch 19.08, which blends text statistics with ConceptNet, a large collection of everyday facts people have written down ("a hen lays eggs", "bacon is a kind of meat"). 21,114 everyday words, 300 numbers each.</li>
       <li><b>Raw text</b>: GloVe (2014), learned only from which words appear near each other in about six billion words of Wikipedia and news. About 40,000 words, 100 numbers each.</li>

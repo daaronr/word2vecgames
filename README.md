@@ -49,7 +49,13 @@ are active on the token map). An online room uses the host's set.
 
 - **Daily**: one court per day, the same for everyone. Four balls; the best
   counts. Copy an emoji summary to share.
-- **Practice**: endless freshly dealt courts.
+- **Practice** offers endless freshly dealt courts. In solo play, **Edit best**
+  copies the best throw back to the rack so you can change one tile or sign.
+- **[Call the shot](https://wordbocce.davidreinstein.org/#predict)** is a
+  five-question prediction game under Practice. Pick the better of two throws
+  that differ by one tile. **Compare maps** scores the same pair across all
+  three vocabularies without changing the active map or using a Daily ball.
+  The pairs live in `web/engine.js` and the tests check for ties on each map.
 - **Puzzles**: hand-made courts (`web/data/puzzles.json`) with star ratings:
   44 active with common-sense words, 32 with raw text. The rest are marked
   `retired_sense` / `retired` with a reason (already solved at the start,
@@ -83,17 +89,13 @@ are active on the token map). An online room uses the host's set.
   "Show as AI tokens" under the hand relabels the tiles as GPT-2 tokens. Ideas
   and next steps for teaching how AI works: `docs/learning-ai.md`.
 
-After every throw, **Why?** opens a reading of what each word did: each word's
-exact share of the ball's similarity to the jack (`Space.explainThrow`), the
-words crowding the jack before and after, and plain notes on the things that
-tend to confuse people (subtracting a word that is itself close to the jack,
-similarity rising while rank falls, landing somewhere none of the words point
-to). It always says this is a reading of the numbers, not the model's reasons,
-and links to a short explainer on why interpretability is hard. "See the
-numbers" draws each word's vector as a strip, so you can watch the ball's
-numbers come out of the words' numbers.
+**Why?** replays the throw with each tile omitted in turn (`Space.withoutEach`).
+Each replay uses the usual exclusions, so a dropped tile can enter the ranking.
+These effects depend on the other tiles. The separate similarity breakdown
+(`Space.explainThrow`) shows additive shares and the vector strips show the
+numbers. You can also inspect par and your own post-round experiments.
 
-After every round you see par (the best throw the hand allowed), a few nearby
+After every round you see par (a benchmark from the hand), a few nearby
 words placed on the court, and a "try your own words" box: type any throw to
 see where it would have landed and say whether those words would have made the
 court more fun. Suggestions are sent to the game server's `/api/suggestions`
@@ -162,10 +164,11 @@ both (adding them drags the start along), and three near-misses that look like
 they point at the jack but more weakly than the real pulls.
 
 Balls, par and versus scoring are all judged by the jack's **rank** (similarity
-only breaks ties), because rank is what players see. Par scores all 834 throws
-the hand allows (up to three tiles, each ±) by similarity, then ranks the top 50
-and keeps the best. Taking the most similar throw as par, as the game used to,
-misses the rank-best throw in most deals.
+only breaks ties). Par shortlists up to 50 fixed-tile throws by similarity,
+prefers explainable throws where configured and available, then takes the
+best rank among the remaining candidates. A player can beat this benchmark.
+Solo stars use the better of absolute rank and progress toward par on the
+court’s log-rank scale. Only a rank of 1 counts as a perfect throw.
 
 New visitors land in a short guided tutorial before the Daily: hat + foot −
 head → shoe with common-sense words, boat + sky − water → plane with raw text.

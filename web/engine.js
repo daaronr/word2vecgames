@@ -118,7 +118,16 @@
       const inputs = [start, ...tiles.map((t) => t.word)];
       const s = this.survey(v, target, inputs, 8);
       const fresh = s.near.filter((w) => w === target || !inputs.some((x) => related(w, x)));
-      return { ...s, near: (fresh.length ? fresh : s.near).slice(0, 3), vec: v };
+      return { ...s, near: (fresh.length ? fresh : s.near).slice(0, 3), leaders: s.near.slice(0, 3), vec: v };
+    }
+
+    /** Replay each omission under the same rules, including which inputs are excluded. */
+    withoutEach(start, target, tiles) {
+      return tiles.map((tile, i) => {
+        const rest = tiles.filter((_, j) => j !== i);
+        const score = rest.length ? this.score(start, target, rest) : this.survey(this.row(start), target, [start]);
+        return { tile, rank: score.rank, sim: score.sim };
+      });
     }
 
     /**
@@ -496,7 +505,45 @@
     }
   }
 
-  const api = { MAX_TILES, HAND_SIZE, related, explainable, rng, hashSeed, Space, Terrain, deal, courtBasis, tier, load };
+  // Equal distances on the court mean equal ratios of ranks. No gap if par is
+  // already level with the start or further away.
+  function roundResult(start, best, par) {
+    const progress = par && par < start ? Math.min(1, Math.max(0, Math.log(start / best) / Math.log(start / par))) : null;
+    const byProgress = progress >= .9 ? 3 : progress >= .7 ? 2 : progress >= .4 ? 1 : 0;
+    const byRank = best === 1 ? 3 : best <= 3 ? 2 : best <= 10 ? 1 : 0;
+    return { progress, stars: Math.max(byRank, byProgress) };
+  }
+
+  // Each pair isolates one edit. Keep both throws legal and their ranks distinct on every map.
+  const shots = [
+    ["car", "boat", "water", "-road", "Boats travel on water. Does it help to take the car off the road?"],
+    ["apple", "juice", "drink", "-fruit", "Juice is a drink. What else do you lose when you take the fruit out of an apple?"],
+    ["cat", "tiger", "wild", "-pet", "Is making the cat wild enough, or should you take away the pet as well?"],
+    ["rain", "snow", "cold", "-water", "Snow is frozen water. How much does the water in rain matter here?"],
+    ["guitar", "piano", "keys", "-strings", "A piano has keys. It also has strings."],
+    ["ice", "steam", "heat", "-cold", "Does taking away cold do anything once you’ve added heat?"],
+    ["yellow", "orange", "red", "-blue", "Red and yellow make orange in a paint box. What does blue have to do with it?"],
+    ["city", "village", "small", "-big", "Small and big often fit into the same sentences. Do the two moves reinforce each other?"],
+    ["dog", "puppy", "baby", "-cat", "A puppy is a baby dog. Does ruling out cats help?"],
+    ["piano", "guitar", "strings", "+rock", "Does a style of music help pick out the instrument?"],
+    ["bird", "fish", "water", "+sea", "Is it worth specifying salt water?"],
+    ["hand", "shoe", "foot", "+sock", "A sock goes inside a shoe. Will the map take the hint?"],
+    ["tree", "paper", "book", "-wood", "Books have paper pages. Does the link to wood still help?"],
+    ["night", "sun", "day", "+light", "Can daylight bring you closer to the sun?"],
+    ["red", "pink", "white", "-black", "Does the map know how to lighten a colour?"],
+  ];
+
+  function shotPair(space, [from, to, first, edit], tokens) {
+    const key = (w) => tokens ? "␣" + w : w;
+    const start = key(from), target = key(to);
+    const one = [{ word: key(first), sign: 1 }];
+    const two = [...one, { word: key(edit.slice(1)), sign: edit[0] === "+" ? 1 : -1 }];
+    const balls = [one, two].map((tiles) => ({ tiles, ...space.score(start, target, tiles) }));
+    return { start, target, balls };
+  }
+
+  const api = { MAX_TILES, HAND_SIZE, related, explainable, rng, hashSeed, Space, Terrain, deal, courtBasis, tier, load,
+    roundResult, shots, shotPair };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Bocce = api;
 })(typeof self !== "undefined" ? self : this);

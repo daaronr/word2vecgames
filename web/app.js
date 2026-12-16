@@ -179,9 +179,9 @@
   const TIPS = {
     rank: "Rank is how the game measures closeness. Take the spot where your ball is, and list every word on the map from closest in meaning to farthest. The jack's place in that list is its rank. #1 means the jack is the closest word of all: a perfect throw. The list leaves out your start word and the words you threw, as most word-analogy tests do; counted in, they're often the nearest words. A chatbot does a ranking like this each time it picks its next token: it scores every token it knows against one list of numbers.",
     similarity: "Similarity (cosine similarity) compares two word vectors: 1 means pointing the same way, 0 means unrelated, below 0 means opposite. It moves in small steps, so it shows progress even when the rank barely changes. It's the usual way AI systems compare embeddings (the lists of numbers that stand for meanings).",
-    par: "Par is the best throw this hand allows. The game tries every combination of up to three tiles, each added or subtracted (834 throws for a nine-tile hand), then ranks the 50 most promising and keeps the one that puts the jack nearest the top of the list.",
-    rings: "Each ring is a rank boundary. Inside the ‘top 10’ ring, the jack is among the 10 words closest to your ball; inside ‘top 100’, among the closest 100; and so on. Each ring inward is ten times harder to reach.",
-    near: "The word closest in meaning to where your ball stopped (not counting the words you threw). It shows what your throw ‘means’. In AI terms, it's the ball's nearest neighbour.",
+    par: "Par is a score to aim for. The game ranks up to 50 fixed-tile throws with the highest similarity, favouring clear word links on the Common sense and AI tokens maps. You can beat it. Progress measures distance on the court, where moving from 100th to 10th covers as much ground as 10th to 1st.",
+    rings: "Each ring is a rank boundary. Inside the ‘top 10’ ring, the jack is among the 10 words closest to your ball; inside ‘top 100’, among the closest 100; and so on. One ring inward means dividing the rank by ten.",
+    near: "A nearby word gives a clue to where the ball landed. The label usually skips close variants of your words, like boats after boat. They still count toward rank.",
     party: "Everyone plays the same court at once, three balls each. When every ball is thrown, the player with the ball nearest the jack wins the round and scores a point for each of their balls that beats everyone else's best.",
     versus: "Whoever is farther from the jack throws next. When both sides are out of balls, the side with the closest ball wins the round and scores one point for every ball closer than the other side's best.",
     tiers: "Bacio (Italian for ‘kiss’, a ball touching the jack): rank #1. Close: top 10. In the hunt: top 100. Wide: top 1,000. Long way off: further than that.",
@@ -230,7 +230,7 @@
   const bundles = {};    // loaded word sets, by key
   const SET = () => WORD_SETS[wordSet];
   let mode = "daily";
-  const ends = {};       // per-mode current end
+  const ends = {};       // per-mode current end or prediction game
   let vs = null;         // versus match
   let busy = false;      // a ball is rolling / bot is thinking
   let statusMsg = { text: "", warn: false };
@@ -295,7 +295,7 @@
       // Par is judged by rank, like the balls, and only shown once the round is over, so it is worked
       // out lazily. Ranking all 800+ throws is too slow on a phone; the rank-best throw sits among the
       // 50 most similar in nearly every deal (the most similar alone is rank-best only ~1 time in 4).
-      // With common-sense words, par must also be a throw a person could explain word by word.
+      // Where configured, prefer throws with clear word links among the shortlisted candidates.
       get par() {
         if (this._par === undefined) {
           let cands = this.throws.slice(0, 50);
@@ -376,7 +376,7 @@
   function placeBall(end, side, tiles) {
     const sc = G.space.score(end.start, end.target, tiles);
     const p = end.basis.place(sc.vec);
-    end.balls.push({ side, tiles, sim: sc.sim, rank: sc.rank, near: sc.near, place: p, n: end.balls.length + 1 });
+    end.balls.push({ side, tiles, sim: sc.sim, rank: sc.rank, near: sc.near, leaders: sc.leaders, place: p, n: end.balls.length + 1 });
     return end.balls[end.balls.length - 1];
   }
 
@@ -470,7 +470,6 @@
     // start ball (ghost) and jack
     const st = toXY({ theta: 0 }, end.startRank);
     svg.append(s("circle", { cx: st.x, cy: st.y, r: 12, style: "fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3" }));
-    svg.append(s("text", { class: "start-label", x: st.x + 18, y: st.y + 5 }, end.start));
     svg.append(balls);
     svg.append(s("ellipse", { cx: JX + 2, cy: JY + 7, rx: 8, ry: 3, style: "fill:#000;opacity:.18" }));
     svg.append(s("circle", { cx: JX, cy: JY, r: 8.5, style: "fill:var(--jack);stroke:rgba(0,0,0,.35);stroke-width:1" }));
@@ -480,11 +479,14 @@
 
     // Everything drawn claims a box, so later words can avoid it (see placeText).
     const boxes = [textBox(JX, JY - 18 * labelBoost, end.target, 24 * labelBoost, "middle", 0.66), circleBox(JX, JY, 10),
-      textBox(st.x + 18, st.y + 5, end.start, 14 * labelBoost, "start"), circleBox(st.x, st.y, 13)];
+      circleBox(st.x, st.y, 13)];
     for (const el of rings.querySelectorAll(".ring-label")) boxes.push(textBox(+el.getAttribute("x"), +el.getAttribute("y"), el.textContent, 9.5, "start", 0.62));
     courtEls = { svg, measure, ghosts, balls, labels, end, boxes, labelled: [] };
     const shown = end.balls.filter((b) => !b.pending);
     for (const b of shown) drawBall(b);
+    // Reserve the landed balls before placing the start label. A small change in rank
+    // can leave a ball almost on top of the start, especially on narrow screens.
+    placeText(labels, st.x, st.y, end.start, 14 * labelBoost, "start-label", true, 16);
     // Label the newest balls first; the very newest always gets its word.
     [...shown].reverse().forEach((b, i) => drawLabel(b, i === 0));
     drawMeasure(end);
@@ -512,6 +514,7 @@
     const w = word.length * size * 0.58;
     const spots = [[x, y + gap + size * 0.9, "middle"], [x, y - gap - size * 0.3, "middle"],
       [x + gap + 3, y + size * 0.32, "start"], [x - gap - 3 - w, y + size * 0.32, "start"]];
+    if (cls === "start-label") spots.unshift(...spots.splice(2)); // prefer either side
     let pick = null;
     for (const [sx, sy, anchor] of spots) {
       const box = textBox(sx, sy, word, size, anchor);
@@ -654,11 +657,12 @@
   function render() {
     hideTip();
     for (const b of document.querySelectorAll(".modes button")) {
-      b.setAttribute("aria-selected", String(b.dataset.mode === mode || ((mode === "party" || mode === "chase") && b.dataset.mode === "versus")));
+      b.setAttribute("aria-selected", String(b.dataset.mode === mode || (mode === "predict" && b.dataset.mode === "practice") || ((mode === "party" || mode === "chase") && b.dataset.mode === "versus")));
     }
     const focusKey = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.key : null;
     const m = main();
-    if (mode === "tokens") m.replaceChildren(renderTokensPage());
+    if (mode === "predict") m.replaceChildren(renderPredictions());
+    else if (mode === "tokens") m.replaceChildren(renderTokensPage());
     else if (mode === "chase") m.replaceChildren(renderChase());
     else if (mode === "puzzles" && !ends.puzzle) m.replaceChildren(renderPuzzleList());
     else if (mode === "versus" && !vs) m.replaceChildren(renderVersusSetup());
@@ -689,8 +693,13 @@
     svg.style.width = "";
     if (pinned) {
       const top = svg.getBoundingClientRect().top + scrollY;
-      const room = Math.max(250, innerHeight - p.offsetHeight - top - 10);
+      const room = Math.max(210, innerHeight - p.offsetHeight - top - 10);
       svg.style.width = Math.min(svg.parentElement.clientWidth, (room * 400) / 560) + "px";
+      // Small screens can run out of room, especially with a token preview.
+      // Let the header scroll out of the way while keeping the court in view.
+      const bounds = svg.getBoundingClientRect();
+      const overlap = bounds.bottom + 6 - p.getBoundingClientRect().top;
+      if (overlap > 1 && bounds.top > 0) window.scrollBy(0, Math.min(bounds.top, overlap));
     }
     const boost = Math.round(Math.max(1, Math.min(2, 340 / (svg.getBoundingClientRect().width || 400))) * 20) / 20;
     svg.style.setProperty("--lb", boost);
@@ -732,7 +741,7 @@
       : end.kind === "puzzle" ? h("span", {}, h("strong", {}, end.puzzle.difficulty === "tokens" ? "Token puzzle" : `Puzzle ${end.puzzle.id}`),
         end.puzzle.difficulty === "tokens" ? "" : ` · ${end.puzzle.difficulty}`)
       : end.kind === "tutorial" ? h("span", {}, h("strong", {}, "Tutorial"), " · about 30 seconds")
-      : h("span", {}, h("strong", {}, "Practice"), " · endless deals");
+      : h("span", {}, h("strong", {}, "Practice"), " · ", predictionButton("linkish"));
     return h("div", { class: "scorebar" }, label,
       h("span", {}, `${left} of ${end.perSide} balls left `,
         h("span", { class: "pips", "aria-hidden": "true" }, Array.from({ length: end.perSide }, (_, i) => h("span", { class: `pip red ${i < left ? "full" : ""}` })))));
@@ -743,9 +752,10 @@
       h("span", { class: "from" }, end.start), h("span", { class: "arrow", "aria-hidden": "true" }, "→"),
       h("span", { class: "to", title: "the jack (target word)" }, end.target),
       h("span", { class: "caption" },
-        `Roll your ball from ${q(end.start)} to the yellow jack, ${q(end.target)}. Tap words to add (+) or subtract (−) their meaning, then Throw.`),
+        end.kind === "tutorial" ? "Follow the highlighted steps to land on the yellow jack." :
+          "Aim for yellow. Tap once for +, twice for −, again to remove. Up to three tiles."),
       h("span", { class: "caption small" },
-        `Right now ${q(end.target)} is the ${ordinal(end.startRank)} nearest ${noun()} to your ball. Get it to 1st. `, tip("rank", "rank")),
+        `At the start, ${q(end.target)} ranks ${ordinal(end.startRank)}. Aim for 1st. `, tip("rank", "rank")),
       asTokens(end) && h("span", { class: "caption small toks-line" }, "As GPT-2 tokens: ",
         tokenChips(" " + end.start, true), " → ", tokenChips(" " + end.target, true)));
   }
@@ -791,7 +801,17 @@
 
       // rack
       const rack = h("div", { class: "rack", "aria-live": "polite" }, h("span", { class: "base" }, wordFace(end, end.start)));
-      if (!end.rack.length) rack.append(h("span", { class: "hint" }, "your throw: tap words below"));
+      if (!end.rack.length) {
+        const best = ["daily", "practice", "puzzle"].includes(end.kind) && bestBall(end);
+        if (best && !busy) {
+          rack.append(h("button", { type: "button", class: "linkish", "data-key": "edit-best", onclick: () => {
+            end.rack = best.tiles.map((t) => ({ ...t }));
+            const wild = end.rack.find((t) => !end.hand.includes(t.word));
+            if (wild) end.wildWord = wild.word;
+            setStatus("Change a tile or tap its sign to flip it. Your best ball stays on the court.");
+          } }, `Edit best (${rankLabel(best.rank)})`));
+        } else rack.append(h("span", { class: "hint" }, "tap tiles below"));
+      }
       for (const t of end.rack) {
         rack.append(h("button", { class: `chip ${t.sign > 0 ? "plus" : "minus"}`, type: "button", "data-key": "chip-" + t.word,
           title: "Tap to switch between adding and subtracting", disabled: busy || botTurn || end.kind === "tutorial",
@@ -815,7 +835,7 @@
         const why = statusMsg.why && end.balls.includes(statusMsg.why) ? statusMsg.why : null;
         play.append(h("div", { class: `status ${statusMsg.warn ? "warn" : ""}`, role: "status" },
           end.kind === "puzzle" && end.showHint && !statusMsg.text ? "Hint: " + end.puzzle.hint : statusMsg.text,
-          why && " ", why && whyButton(end, why, readThrow(end, why).surprising ? "That one's surprising. Why?" : "Why?")));
+          why && " ", why && whyButton(end, why, "Why?")));
       }
 
       // hand
@@ -845,7 +865,8 @@
         play.append(h("p", { class: `hand-help ${tokenView ? "on" : ""}` },
           h("span", { class: "help-text" }, tokenView
             ? "AI tokens: how GPT-2 reads each word (␣ is a space; numbers are token IDs). The court still uses whole words. "
-            : "Tap a word once to add it (+), twice to subtract it (−), three times to take it back. Up to three words per throw. "),
+            : end.balls.length ? "Try changing just one tile. Tap a sign in your throw to flip it. " :
+              "Start with one tile that reminds you of the jack. You can reuse it on your next throw. "),
           h("button", { class: "linkish", type: "button", "data-key": "tokview", "aria-pressed": String(tokenView), onclick: () => setTokenView(!tokenView) },
             tokenView ? (tokenizer ? "Show words" : tokensError ? "Tokens didn't load: show words" : "Loading tokens…") : "Show as AI tokens"),
           tokenView && tokenizer ? h("span", {}, " · ", h("button", { class: "linkish", type: "button", onclick: () => switchMode("tokens") }, "What's a token?")) : null));
@@ -909,46 +930,23 @@
   }
 
   // ---------- "why did that happen?" ----------
-  // A reading of one throw. The per-word shares are exact arithmetic (Space.explainThrow); the
-  // plain-language reasons are guesses from those numbers, and the dialog says so. Notes flag the
-  // things that tend to confuse people; "strong" ones make the throw count as surprising.
+  const rankLabel = (rank) => "#" + rank.toLocaleString();
   function readThrow(end, ball) {
     if (ball._read) return ball._read;
-    const sp = G.space, S = end.start, J = end.target;
-    const ex = sp.explainThrow(S, J, ball.tiles);
-    const notes = [];
-    const lines = ex.parts.map((p) => {
-      const nm = p.isStart ? q(p.word) : `${signChar(p.sign)} ${p.word}`, tj = fmt(p.toJack);
-      if (p.isStart) {
-        return `Your start word ${q(S)} already shares ${p.toJack >= 0.5 ? "a lot" : p.toJack >= 0.25 ? "something" : "little"} with ${q(J)} (similarity ${tj}).`;
-      }
-      if (p.sign > 0) {
-        if (p.toJack >= 0.35) return `${nm} pulled toward ${q(J)}: the two are close on this map (${tj}).`;
-        if (p.toJack >= 0.15) return `${nm} pulled only a little toward ${q(J)}: they're loosely linked (${tj}).`;
-        notes.push({ text: `${q(p.word)} has almost nothing to do with ${q(J)} on this map (${tj}), so adding it mostly dragged the ball toward ${q(p.word)}'s own neighbourhood.` });
-        return `${nm} hardly points at ${q(J)} (${tj}); it mostly pulled the ball toward its own neighbourhood.`;
-      }
-      // Subtracting a word takes away everything it shares with the jack too, so what matters is its
-      // link to the jack, not whether it "feels" like a feature of the start word.
-      if (p.toJack >= 0.3 || (p.toJack >= p.toStart && p.toJack > 0.15)) {
-        notes.push({ strong: true, text: `Taking away ${q(p.word)} also took away a lot of ${q(J)}: on this map ${q(p.word)} is close to ${q(J)} (${tj}) as well as to ${q(S)} (${fmt(p.toStart)}). It's natural to picture subtraction as removing one feature, but it removes everything the two words have in common, including the link you wanted to keep.` });
-        return `${nm} pushed you away from ${q(J)}: ${p.word} is itself close to ${J} (${tj}), so subtracting it removed much of what ${S} and ${J} share.`;
-      }
-      if (p.toJack <= 0.1) return `${nm} cost almost nothing (${p.word} and ${J} are barely linked, ${tj}) and moved the ball away from ${p.word}-related words.`;
-      return `${nm} moved the ball away from the ${p.word}-related side of ${q(S)} (${fmt(p.toStart)}), at a small cost: ${p.word} is somewhat linked to ${J} (${tj}).`;
-    });
-    if (ball.rank > end.startRank && ball.sim > end.startSim + 0.01) {
-      notes.push({ strong: true, text: `Similarity to ${q(J)} went up (${fmt(end.startSim)} → ${fmt(ball.sim)}), yet its rank got worse: other words (${ball.near.slice(0, 2).map(q).join(", ")}) got even closer. Rank counts how many words beat the jack, not just how close it is.` });
-    }
-    const landing = ball.near[0];
-    const links = [S, J, ...ball.tiles.map((t) => t.word)].filter((w) => sp.has(w)).map((w) => sp.sim(landing, w));
-    if (landing !== J && Math.max(...links) < 0.2) {
-      notes.push({ strong: true, text: `The ball landed near ${q(landing)}, which isn't close to any of your words or to the jack. When words partly cancel each other out, what's left can be a weaker, stranger meaning. (On the raw-text map, "bacon" minus "meat" leaves Bacon the surname.)` });
-    }
-    if (!end._startNear) end._startNear = sp.survey(sp.row(S), J, [S], 4).near.filter((w) => w !== J).slice(0, 3);
-    ball._read = { ex, lines, notes, surprising: notes.some((n) => n.strong) || ball.rank > end.startRank, startNear: end._startNear };
-    return ball._read;
+    const sp = G.space, { start, target } = end;
+    const ex = sp.explainThrow(start, target, ball.tiles);
+    const omissions = sp.withoutEach(start, target, ball.tiles);
+    const leaders = ball.leaders || sp.score(start, target, ball.tiles).leaders;
+    return ball._read = { ex, omissions, leaders };
   }
+
+  function tradeoff(before, after) {
+    if (after.rank === before.rank || fmt(before.sim) === fmt(after.sim)) return "";
+    const up = after.sim > before.sim;
+    if (up === (after.rank < before.rank)) return "";
+    return ` Similarity ${up ? "rose" : "fell"} from ${fmt(before.sim)} to ${fmt(after.sim)}, yet ${up ? "more" : "fewer"} rivals finished ahead of the jack.`;
+  }
+
   /** The throw as the numbers themselves: each word's vector as a strip, the ball, and the jack. */
   function numbersOf(end, ball) {
     const sp = G.space;
@@ -964,30 +962,135 @@
     return h("button", { class: "linkish why", type: "button", onclick: (e) => { e.stopPropagation(); openWhy(end, ball); } }, label);
   }
   function openWhy(end, ball) {
-    const r = readThrow(end, ball), J = end.target;
-    const maxPush = Math.max(...r.ex.parts.map((p) => Math.abs(p.push)), 0.01);
+    const { ex, omissions, leaders } = readThrow(end, ball);
+    const { start, target } = end;
+    const maxPush = Math.max(...ex.parts.map((p) => Math.abs(p.push)), 0.01);
+    const startRank = end.startRank ?? G.space.survey(G.space.row(start), target, [start]).rank;
     const body = $("#whyBody");
-    body.replaceChildren(...[
-      h("p", { class: "why-eq" }, h("b", {}, eqText(end.start, ball.tiles)), ` → stopped near ${q(ball.near[0])}`),
-      h("p", {}, ball.rank === 1 ? `${q(J)} is the nearest ${noun()} to where the ball stopped: a bacio.`
-        : `${q(J)} is the ${ordinal(ball.rank)} nearest ${noun()} to where it stopped. It was ${ordinal(end.startRank)} at the start.`),
-      h("h3", {}, "What each word did"),
-      h("ul", { class: "why-parts" }, r.ex.parts.map((p, i) => h("li", {},
-        h("span", { class: "why-bar", "aria-hidden": "true" },
-          h("i", { class: p.push >= 0 ? "pos" : "neg", style: `width:${Math.round((Math.abs(p.push) / maxPush) * 100)}%` })),
-        h("span", {}, r.lines[i])))),
-      h("p", { class: "hint" }, `The bars are each word's share of the ball's similarity to ${q(J)} (${fmt(r.ex.sim)}); they add up exactly. That part is plain arithmetic.`),
+    body.replaceChildren(
+      h("p", { class: "why-eq" }, h("b", {}, eqText(start, ball.tiles))),
+      h("p", {}, startRank === ball.rank ? `The jack ${q(target)} stayed ${ordinal(ball.rank)}. ` :
+        `The jack ${q(target)} went from ${ordinal(startRank)} to ${ordinal(ball.rank)}. `,
+        ball.rank === 1 ? "Bacio! Nothing finished ahead of it." :
+          `${leaders.slice(0, ball.rank - 1).map(q).join(", ")} finished ahead of it.`),
+      h("h3", {}, "What if you left one tile out?"),
+      h("ul", { class: "why-edits" }, omissions.map((without) => {
+        const { tile, rank } = without;
+        const label = rank > ball.rank ? "helped" : rank < ball.rank ? "hurt" : "left the rank unchanged";
+        return h("li", {}, h("b", {}, `${signChar(tile.sign)} ${tile.word}`), ` ${label}. `,
+          rank === ball.rank ? `Both throws rank ${rankLabel(rank)}.` :
+            `Without it, ${rankLabel(rank)}. With it, ${rankLabel(ball.rank)}.`, tradeoff(without, ball));
+      })),
+      h("p", { class: "hint" }, "Each replay keeps the other tiles fixed. Rank counts every rival ahead of the jack, plus one. The start and the tiles used in that replay sit out."),
+      h("details", {}, h("summary", {}, `How the similarity adds up (${fmt(ball.sim)})`),
+        h("ul", { class: "why-parts" }, ex.parts.map((p) => h("li", {},
+          h("span", { class: "why-bar", "aria-hidden": "true" },
+            h("i", { class: p.push >= 0 ? "pos" : "neg", style: `width:${Math.round(Math.abs(p.push) / maxPush * 100)}%` })),
+          h("span", {}, `${p.isStart ? "Start" : signChar(p.sign)} ${p.word} contributes ${fmt(p.push)} (similarity to ${target} is ${fmt(p.toJack)}).`)))),
+        h("p", {}, "These shares add up to similarity before rounding. Dropping a tile changes the ball’s length and the other shares, too.")),
       numbersOf(end, ball),
-      h("h3", {}, "Who's crowding the jack"),
-      h("p", {}, `Nearest words to your start word: ${r.startNear.map(q).join(", ")}. Nearest to where the ball stopped: ${ball.near.map(q).join(", ")}.`),
-      r.notes.length ? h("h3", {}, "What might be surprising") : null,
-      r.notes.length ? h("ul", { class: "why-notes" }, r.notes.map((n) => h("li", {}, n.text))) : null,
       h("div", { class: "why-caveat" },
-        h("p", {}, h("b", {}, "This is our reading of the numbers, not the model's actual reasons. "),
-          "The game can measure exactly how close two words are. Why they ended up close is a guess: nobody can fully explain what a model like this has learned."),
+        h("p", {}, "We can replay a throw exactly. Why the map puts two words close together is harder to tell."),
         h("button", { class: "linkish", type: "button", onclick: () => { $("#why").close(); $("#interp").showModal(); } },
-          "Why can't it explain itself?"))].filter(Boolean));
+          "Why can’t it explain itself?")));
     $("#why").showModal();
+    $("#why").scrollTop = 0;
+  }
+
+  // ---------- Call the shot: predict a single edit, then compare maps ----------
+  function predictionButton(cls) {
+    return h("button", { type: "button", class: cls, disabled: busy, onclick: () => switchMode("predict") }, "Call the shot");
+  }
+
+  function newPredictions(remaining = []) {
+    const rand = B.rng(Math.random() * 0x100000000);
+    const deck = remaining.length ? remaining : rand.shuffle(B.shots.slice());
+    return { cards: deck.slice(0, 5), remaining: deck.slice(5), index: 0, score: 0, streak: 0, rand };
+  }
+
+  function predictionCard(game) {
+    const spec = game.cards[game.index];
+    const pair = B.shotPair(G.space, spec, SET().tokens);
+    const [one, two] = pair.balls;
+    return { ...pair, spec, order: game.rand.shuffle([one, two]), winner: closer(one, two) ? one : two };
+  }
+
+  // Load other maps only on request. Stay on the same card and leave all game state alone.
+  async function compareShots(card) {
+    card.loading = true;
+    render();
+    try {
+      card.comparison = await Promise.all(Object.entries(WORD_SETS).map(async ([key, ws]) => {
+        const { space } = await fetchWordSet(key);
+        const [one, two] = B.shotPair(space, card.spec, ws.tokens).balls;
+        return { name: ws.name, one: one.rank, two: two.rank };
+      }));
+    } catch {
+      card.failed = true;
+    } finally {
+      card.loading = false;
+      if (mode === "predict" && ends.predict?.card === card) {
+        render();
+        $(".predictions table")?.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }
+
+  function renderPredictions() {
+    const game = ends.predict ||= newPredictions();
+    const card = game.card ||= predictionCard(game);
+    const { start, target, winner, choice, spec } = card;
+    const [one, two] = card.balls;
+    const edit = two.tiles[1], move = `${edit.sign > 0 ? "Adding" : "Subtracting"} ${q(edit.word)}`;
+    const last = game.index === game.cards.length - 1;
+    const panel = h("section", { class: "setup predictions", "aria-label": "Call the shot" },
+      h("div", { class: "shot-board" },
+        h("div", { class: "shot-line" }, h("h2", {}, "Call the shot"), h("span", {}, `${game.index + 1} / ${game.cards.length}`)),
+        h("div", { class: "shot-line" }, SET().name, h("span", {}, `${game.score} right · ${game.streak} in a row`))),
+      h("h3", {}, "Which throw gets closer to ", h("mark", {}, target), "?"),
+      h("p", {}, spec[4]),
+      h("p", { class: "hint" }, "Pick the throw that gets the target nearest to #1.", SET().tokens && " ␣ marks a space."));
+    for (const ball of card.order) {
+      const win = ball === winner;
+      const item = h(choice ? "div" : "button", choice ? { class: `shot ${win ? "winner" : ""}` } :
+        { class: "shot", type: "button", onclick: () => {
+          if (card.choice) return;
+          card.choice = ball;
+          if (win) { game.score++; game.streak++; sfx.win(); } else { game.streak = 0; sfx.nope(); }
+          render();
+          $(".shot-next").focus();
+        } }, h("span", {}, eqText(start, ball.tiles)),
+        choice && h("b", {}, rankLabel(ball.rank)));
+      if (choice) item.append(h("small", {}, win ? "Winner" : "Runner-up", choice === ball ? " · Your pick" : "",
+        " · ", whyButton(card, ball, "Why?")));
+      panel.append(item);
+    }
+    if (choice) {
+      const diff = tradeoff(one, two);
+      panel.append(h("p", { class: "shot-result", role: "status" },
+        h("b", {}, choice === winner ? "You called it! " : "The other throw wins. "),
+        `${move} moved ${q(target)} from ${ordinal(one.rank)} to ${ordinal(two.rank)}.`,
+        diff || ` The nearest ${noun()} ${one.leaders[0] === two.leaders[0] ? "stayed " + q(one.leaders[0]) : "changed from " + q(one.leaders[0]) + " to " + q(two.leaders[0])}.`,
+        last && h("strong", {}, ` Final score ${game.score}/${game.cards.length}.`)));
+      panel.append(h("div", { class: "row" },
+        h("button", { type: "button", class: "primary shot-next", onclick: () => {
+          if (last) ends.predict = newPredictions(game.remaining);
+          else { game.index++; game.card = null; }
+          render();
+          $(".shot").focus({ preventScroll: true });
+          $(".predictions").scrollIntoView({ block: "nearest" });
+        } }, last ? "Play again" : "Next shot"),
+        !card.comparison && h("button", { type: "button", disabled: card.loading, onclick: () => compareShots(card) },
+          card.loading ? "Loading maps…" : card.failed ? "Couldn’t load maps. Retry" : "Compare maps")));
+      if (card.comparison) panel.append(h("p", { class: "hint" },
+        "Read across each row. The maps have different vocabularies. Gold marks the better throw on each one."), h("table", {},
+        h("caption", {}, `Rank of ${q(spec[1])} on each map`),
+        h("thead", {}, h("tr", {}, ["Map", `+ ${spec[2]}`, `+ ${spec[2]} ${signChar(edit.sign)} ${spec[3].slice(1)}`].map((v) => h("th", { scope: "col" }, v)))),
+        h("tbody", {}, card.comparison.map(({ name, one, two }) => h("tr", {},
+          h("th", { scope: "row" }, name), [one, two].map((r) => h("td", {}, r === Math.min(one, two) ? h("mark", {}, rankLabel(r)) : rankLabel(r))))))));
+    }
+    panel.append(h("button", { type: "button", class: "back-court", onclick: () => switchMode("practice") }, "Go to Practice"));
+    return panel;
   }
 
   function renderTutorialEnd(end) {
@@ -1002,28 +1105,21 @@
         h("li", {}, "Add words that point toward the jack."),
         h("li", {}, "Subtract words that drag you back toward the start."),
         h("li", {}, "You get four balls. Your best one counts.")),
-      h("p", {}, "Some words are traps: they look related but pull the wrong way. At the end you'll see par, the best throw your words allowed."),
+      h("p", {}, "Try changing one tile at a time. Tap Why? to see which tiles improved your rank. At the end you’ll see par, a strong throw you might beat."),
       h("div", { class: "row" },
         h("button", { type: "button", "data-key": "tut-daily", onclick: () => switchMode("daily") }, "Play today's court"),
-        h("button", { class: "alt", type: "button", onclick: () => switchMode("practice") }, "Practice")));
+        h("button", { class: "alt", type: "button", onclick: () => switchMode("practice") }, "Practice"), predictionButton("alt")));
   }
 
   function renderSoloEnd(end) {
     const best = bestBall(end);
     const par = end.par;
-    const span = par ? par.sim - end.startSim : 1;
-    const pct = Math.max(0, Math.min(1, (best.sim - end.startSim) / (span || 1)));
-    // Stars from whichever is kinder: share of the par distance, or the rank reached.
-    const byPct = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0;
-    const byRank = best.rank === 1 ? 3 : best.rank <= 3 ? 2 : best.rank <= 10 ? 1 : 0;
-    const stars = Math.max(byPct, byRank);
-    const head = ["A rough round", "A decent round", "A fine round", "A perfect round"][stars];
+    const { progress, stars } = B.roundResult(end.startRank, best.rank, par?.rank);
+    const head = best.rank === 1 ? "Bacio! A perfect throw." : ["A rough round", "A decent round", "A fine round", "Three stars!"][stars];
     if (end.kind === "puzzle") {
       const k = "puzzle:" + end.puzzle.id;
       if (stars > store.get(k, 0)) store.set(k, stars);
     }
-    const parScore = par ? G.space.score(end.start, end.target, par.tiles) : null;
-    const beatPar = parScore && closer(best, par);
     const around = G.space.survey(G.space.row(end.target), end.target, [end.target], 8).near;
     const card = h("div", { class: "endcard", role: "region", "aria-label": "Round summary" },
       h("h2", {}, head),
@@ -1033,20 +1129,20 @@
         ? `Your best ball made ${q(end.target)} the nearest ${noun()} of all: 1st. `
         : `With your best ball, ${q(end.target)} was the ${ordinal(best.rank)} nearest ${noun()}. `,
         `It started ${ordinal(end.startRank)}. `, tip("rank", "rank")),
-      parScore && h("p", {}, beatPar
-        ? "Your wild word beat par, the best throw from the fixed tiles."
-        : `You closed ${Math.round(pct * 100)}% of the gap between your start and par. `, tip("par", "par")),
-      h("div", { class: "meter", "aria-hidden": "true" }, h("i", { style: `width:${Math.round(pct * 100)}%` })),
-      h("div", { class: "meter-ends", "aria-hidden": "true" }, h("span", {}, "start"), h("span", {}, "par")),
-      parScore && h("p", { class: "par" }, `Par: ${eqText(end.start, par.tiles)} → ${ordinal(parScore.rank)}`),
+      par && h("p", {}, closer(best, par) ? (best.rank === par.rank ? "You beat par on the similarity tiebreak." : "You beat par!")
+        : best.rank === par.rank ? "You matched par’s rank."
+        : progress ? `You covered ${Math.floor(progress * 100)}% of the distance to par on the court.` : "Par was closer.", " ", tip("par", "par")),
+      progress !== null && h("div", { class: "meter", "aria-hidden": "true" }, h("i", { style: `width:${progress * 100}%` })),
+      progress !== null && h("div", { class: "meter-ends", "aria-hidden": "true" }, h("span", {}, `start ${rankLabel(end.startRank)}`), h("span", {}, `par ${rankLabel(par.rank)}`)),
+      par && h("p", { class: "par" }, `Par · ${eqText(end.start, par.tiles)} → ${ordinal(par.rank)} `, whyButton(end, par, "Why?")),
       h("p", { class: "neighbours" }, `The ${noun()}s closest in meaning to ${q(end.target)}: ${around.join(", ")}.`),
       (end.puzzle || end.special || {}).lesson ? h("p", { class: "lesson" }, h("b", {}, "What this shows: "), (end.puzzle || end.special).lesson) : null);
     const row = h("div", { class: "row" });
     if (end.kind === "daily") {
-      row.append(h("button", { type: "button", "data-key": "share", onclick: () => share(end, best, pct) }, "Copy result"),
+      row.append(h("button", { type: "button", "data-key": "share", onclick: () => share(end, best) }, "Copy result"),
         h("button", { class: "alt", type: "button", onclick: () => switchMode("practice") }, "Keep practising"));
     } else if (end.kind === "practice") {
-      row.append(h("button", { type: "button", "data-key": "again", onclick: () => { ends.practice = dealPractice(); render(); } }, "Deal a new court"));
+      row.append(h("button", { type: "button", "data-key": "again", onclick: () => { ends.practice = dealPractice(); render(); } }, "Deal a new court"), predictionButton("alt"));
     } else {
       const i = G.puzzles.indexOf(end.puzzle);
       const nextP = G.puzzles[i + 1];
@@ -1055,19 +1151,20 @@
         h("button", { class: "alt", type: "button", onclick: () => { ends.puzzle = null; render(); } }, "All puzzles"));
     }
     card.append(row);
+    if (end.kind === "daily" && statusMsg.share) card.append(h("p", { role: "status" }, statusMsg.text));
     return card;
   }
 
-  async function share(end, best, pct) {
+  async function share(end, best) {
     const dots = { bacio: "🟡", close: "🟢", hunt: "🟤", wide: "⚪", lost: "⚫" };
-    const text = [`Word Bocce · Daily No. ${end.no}`, `${end.start} → ${end.target}`,
-      end.balls.map((b) => dots[B.tier(b.rank).key]).join("") + `  best #${best.rank} · ${Math.round(pct * 100)}% to par`,
+    const text = [`Word Bocce · Daily No. ${end.no} · ${WORD_SETS[end.set].name}`, `${end.start} → ${end.target}`,
+      end.balls.map((b) => dots[B.tier(b.rank).key]).join("") + `  best #${best.rank}` + (end.par ? ` · par #${end.par.rank}` : ""),
       SHARE_URL].join("\n");
     try {
       await navigator.clipboard.writeText(text);
-      setStatus("Result copied. Paste it anywhere.");
+      statusMsg = { text: "Result copied. Paste it anywhere.", share: true };
     } catch (e) {
-      setStatus("Copy isn't allowed here. Your result: " + text.replace(/\n/g, " · "));
+      statusMsg = { text: "Copy manually · " + text.replace(/\n/g, " · "), share: true };
     }
     render();
   }
@@ -1141,7 +1238,7 @@
       if (missing.length) { end.whatIfError = `Not on the ${SET().label} map: ${missing.join(", ")}. Try a more common word.`; return render(); }
       if (tiles.some((t) => t.word === end.start || t.word === end.target)) { end.whatIfError = "Leave out the start word and the jack."; return render(); }
       const sc = G.space.score(end.start, end.target, tiles);
-      end.whatIf = { text, tiles, rank: sc.rank, sim: sc.sim, near: sc.near, vec: sc.vec };
+      end.whatIf = { text, tiles, rank: sc.rank, sim: sc.sim, near: sc.near, leaders: sc.leaders, vec: sc.vec };
       end.whatIfError = "";
       end.whatIfSaved = false;
       render();
@@ -1155,7 +1252,7 @@
     if (w) {
       const vsBest = best ? (w.rank < best.rank ? " Better than your best ball" : w.rank === best.rank ? " Level with your best ball" : " Not as close as your best ball") + ` (${ordinal(best.rank)}).` : "";
       box.append(h("p", { class: "whatif-result" }, h("b", {}, eqText(end.start, w.tiles)), ` lands near ${q(w.near[0])}. `,
-        `${q(end.target)} would be the ${ordinal(w.rank)} nearest ${noun()}.${vsBest} It's the dashed purple ball on the court.`));
+        `${q(end.target)} would be the ${ordinal(w.rank)} nearest ${noun()}.${vsBest} It's the dashed purple ball on the court. `, whyButton(end, w, "Why?")));
       const outside = w.tiles.filter((t) => !end.hand.includes(t.word)).map((t) => t.word);
       if (outside.length && !end.whatIfSaved) {
         box.append(h("p", {}, `Would having ${outside.map(q).join(" and ")} among the words have made this court more fun?`),
@@ -1245,11 +1342,11 @@
     busy = false;
     if (end.kind === "daily") store.set(WORD_SETS[end.set].dailyKey + end.iso, end.balls.map((b) => b.tiles));
     if (ball.rank === 1) sfx.bacio();
-    const verdict = ball.rank < before ? "Closer!" : ball.rank === before ? "About the same." : "Further away.";
+    const verdict = ball.rank < before ? "Closer!" : ball.rank === before ? "Same rank." : "Further away.";
     statusMsg = { text: ball.rank === 1
-      ? `Bacio! Ball ${ball.n} stopped right by ${q(end.target)}: it's the nearest ${noun()} to the ball.`
-      : `${verdict} Ball ${ball.n} stopped near ${q(ball.near[0])}. ${q(end.target)} is the ${ordinal(ball.rank)} nearest ${noun()} to it` +
-        (mine.length ? ` (${end.kind === "versus" ? vs.names[side] + "'s" : "your"} best so far was ${ordinal(before)}).` : ` (it was ${ordinal(end.startRank)} at the start).`), warn: false, why: ball };
+      ? `Bacio! ${q(end.target)} is the nearest ${noun()} to ball ${ball.n}.`
+      : `${verdict} ${q(end.target)} ranks ${ordinal(ball.rank)}. ` +
+        (mine.length ? `Previous best ${rankLabel(before)}.` : `Started at ${rankLabel(before)}.`) + ` Landed by ${q(ball.near[0])}.`, warn: false, why: ball };
     if (end.kind === "tutorial") statusMsg = { text: "", warn: false };
     if (end.kind === "party") {
       // Other players' throws that arrived while this ball was rolling.
@@ -1316,7 +1413,7 @@
       h("h2", {}, vs.over ? `${vs.names[winner]} ${vs.names[winner] === "You" ? "win" : "wins"} the match` : `${vs.names[winner]} ${vs.names[winner] === "You" ? "win" : "wins"} the round`),
       h("p", {}, `${pts} point${pts === 1 ? "" : "s"}: one for each ${vs.names[winner] === "You" ? "of your balls" : "ball"} closer than the other side's best. `,
         `Score: ${vs.names.red} ${vs.score.red}, ${vs.names.blue} ${vs.score.blue}.`),
-      par && h("p", { class: "par" }, `Par (the best throw this hand allowed): ${eqText(end.start, par.tiles)} `, tip("par", "par")));
+      par && h("p", { class: "par" }, `Par: ${eqText(end.start, par.tiles)} `, tip("par", "par")));
     const row = h("div", { class: "row" });
     if (!vs.over) row.append(h("button", { type: "button", "data-key": "nextend", onclick: () => { vs.endNo++; ends.versus = dealVersus(); render(); maybeBot(); } }, "Next round"));
     row.append(h("button", { class: vs.over ? "" : "alt", type: "button", onclick: () => { vs = null; ends.versus = null; render(); } }, "New match"));
@@ -1614,7 +1711,7 @@
         h("b", {}, r.pid === party.me ? "You" : partyName(r.pid)), ` ${ordinal(r.best.rank)} · `,
         h("span", { class: "eqs" }, eqText(end.start, r.best.tiles)),
         h("small", {}, ` · ${st.scores[r.pid] || 0} pts`)))),
-      end.par && h("p", { class: "par" }, `Par (the best throw these words allowed): ${eqText(end.start, end.par.tiles)} → ${ordinal(end.par.rank)} `, tip("par", "par")));
+      end.par && h("p", { class: "par" }, `Par: ${eqText(end.start, end.par.tiles)} → ${ordinal(end.par.rank)} `, tip("par", "par")));
     const row = h("div", { class: "row" });
     if (party.role === "host") row.append(h("button", { type: "button", "data-key": "party-next", onclick: hostStartRound }, "Next round"));
     else row.append(h("span", { class: "hint" }, party.closed ? "The host has left." : "Waiting for the host to start the next round."));
@@ -2532,12 +2629,15 @@
   // ---------- mode switching ----------
   function switchMode(m) {
     if (busy) return;
+    const switching = mode !== m;
     mode = m;
+    if (switching) window.scrollTo(0, 0);
     statusMsg = { text: "", warn: false };
     if (m === "daily" && !ends.daily) ends.daily = dealDaily();
     if (m === "practice" && !ends.practice) ends.practice = dealPractice();
     if (m === "tutorial") ends.tutorial = dealTutorial();
-    if (m === "chase") store.set("seenChase", true);
+    if (m === "predict") store.set("seenPredict", true);
+    $("#newsbar").hidden = !["daily", "puzzles"].includes(m) || store.get("seenPredict", false);
     if (m === "chase" && !chase) { mode = m; setHash(m); return startChase("bot"); }
     setHash(m === "party" && (party && party.code || partyJoinCode) ? "room=" + (party && party.code || partyJoinCode) : m);
     render();
@@ -2557,6 +2657,7 @@
     const dlg = $("#help");
     $("#helpBtn").addEventListener("click", () => dlg.showModal());
     $("#helpClose").addEventListener("click", () => dlg.close());
+    $("#helpPredict").addEventListener("click", () => { dlg.close(); switchMode("predict"); });
     $("#helpTutorial").addEventListener("click", () => { dlg.close(); switchMode("tutorial"); });
     const wordsDlg = $("#words");
     const openWords = () => { showWordSet(); wordsDlg.showModal(); };
@@ -2574,13 +2675,12 @@
     for (const el of document.querySelectorAll("[data-wordset] > button")) {
       el.addEventListener("click", () => switchWordSet(el.closest("[data-wordset]").dataset.wordset));
     }
-    // "New: Cat and mouse" note under the header, until it's played or dismissed.
+    // Keep the shortcut in Practice after the announcement is dismissed.
     const news = $("#newsbar");
-    if (news && !store.get("seenChase", false)) news.hidden = false;
-    const hideNews = () => { if (news) news.hidden = true; store.set("seenChase", true); };
+    const hideNews = () => { news.hidden = true; store.set("seenPredict", true); fitDrawer(); };
     if (news) {
       $("#newsClose").addEventListener("click", hideNews);
-      $("#newsPlay").addEventListener("click", (e) => { e.preventDefault(); hideNews(); switchMode("chase"); });
+      $("#newsPlay").addEventListener("click", (e) => { e.preventDefault(); hideNews(); switchMode("predict"); });
     }
     const wanted = store.get("wordSet", "sense");
     try {
@@ -2605,7 +2705,7 @@
       store.set("tutorialOffered", true);
       return switchMode("tutorial");
     }
-    switchMode(["daily", "practice", "puzzles", "versus", "tutorial", "party", "tokens", "chase"].includes(want) ? want : "daily");
+    switchMode(["daily", "practice", "puzzles", "versus", "tutorial", "party", "tokens", "chase", "predict"].includes(want) ? want : "daily");
   }
   boot();
 })();

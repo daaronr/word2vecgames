@@ -78,6 +78,14 @@ button:disabled { cursor: not-allowed; }
 }
 .modes button[aria-selected="true"] { background: var(--board); color: var(--chalk); }
 .iconbtn { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
+@media (min-width: 561px) {
+  .brand { flex-direction: column; gap: 4px; }
+}
+@media (max-width: 400px) {
+  .top .iconbtn { padding: 5px 8px; font-size: 13px; }
+  .brand h1 { font-size: 21px; }
+  .top { gap: 6px; }
+}
 
 /* ---------- table layout ---------- */
 .table { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -310,6 +318,14 @@ dialog::backdrop { background: rgba(10, 20, 16, .55); }
   .matchup .caption { font-size: 13.5px; }
   .matchup .from, .matchup .to { font-size: 24px; }
 }
+@media (max-width: 390px), (max-height: 760px) and (max-width: 859px) {
+  .play .actions { gap: 6px; }
+  .play .throw { padding-inline: 14px; }
+  .play .ghost { padding: 8px; font-size: 14px; }
+  .scorebar { gap: 4px; font-size: 12px; }
+  .scorebar .pips { gap: 2px; }
+  .table { row-gap: 8px; }
+}
 
 /* ---------- nearby-words toggle, "try your own words" ---------- */
 .linkish { border: 0; background: none; padding: 0; color: var(--blue); font: inherit; font-weight: 700; text-decoration: underline;
@@ -359,14 +375,48 @@ dialog::backdrop { background: rgba(10, 20, 16, .55); }
 .wordset button:disabled { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); cursor: default; }
 #words .row { display: flex; justify-content: space-between; }
 
+/* ---------- Call the shot ---------- */
+.predictions { max-width: 590px; margin: 12px auto; padding: clamp(14px, 3vw, 24px); gap: 14px; }
+.shot-board { background: var(--board); color: var(--chalk); border-radius: 10px; padding: 14px 18px; }
+.shot-line { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.shot-line + .shot-line { border-top: 1px solid #ffffff38; margin-top: 10px; padding-top: 8px; font-size: 14px; }
+.shot-line span { font: 500 14px var(--mono); color: var(--jack); }
+.predictions h3 { margin: 4px 0 0; font-size: clamp(19px, 4vw, 24px); line-height: 1.45; }
+.predictions mark { background: var(--jack); color: var(--jack-ink); border-radius: 6px; padding: 1px .3em; }
+.predictions .shot { display: grid; grid-template-columns: 1fr auto; gap: 6px; padding: 14px;
+  border: 2px solid var(--line); background: var(--enamel); border-radius: 10px; text-align: left; }
+.shot span, .shot b { font: 500 clamp(15px, 3.6vw, 19px)/1.4 var(--mono); }
+.predictions button.shot { box-shadow: 0 3px var(--enamel-edge); }
+.predictions button.shot:hover { border-color: var(--focus); }
+.predictions .winner { border-color: var(--plus); background: color-mix(in srgb, var(--plus) 8%, var(--enamel)); }
+.shot small { grid-column: 1/-1; }
+.predictions button.why { padding: 0; border: 0; background: transparent; }
+.predictions .shot-result { line-height: 1.45; color: var(--ink); }
+.predictions table { border-collapse: collapse; font-size: 14px; }
+.predictions caption { font-weight: bold; margin-bottom: 6px; }
+.predictions th, .predictions td { padding: 6px 3px; border-top: 1px solid var(--line); text-align: center; }
+.predictions th:first-child { text-align: left; }
+.predictions .back-court { background: transparent; align-self: center; color: var(--ink-soft); border: 0; font-size: 14px; }
+@media (max-width: 460px) {
+  .predictions { gap: 10px; margin: 0; }
+  .predictions .shot { padding: 10px; }
+  .shot-board { padding: 10px; }
+  .shot-line span { font-size: 12px; }
+}
+
 /* ---------- "why did that happen?" and the interpretability note ---------- */
 .linkish.why { font-size: 13px; font-weight: 700; }
 #why .row, #interp .row { display: flex; justify-content: space-between; }
 #why h3 { margin: 6px 0 0; font-size: 15px; }
 #why p, #interp p { margin: 0; }
+#whyBody { display: grid; gap: 12px; overflow-wrap: anywhere; }
+.why-edits li { background: var(--wall-2); padding: 8px 12px; border-radius: 8px; }
+.why-edits b { font-family: var(--mono); }
+#why .why-parts { margin-top: 10px; }
+.endcard button.why { background: transparent; color: var(--chalk); padding: 2px; }
 .why-eq b { font-family: var(--mono); font-weight: 500; }
-.why-parts, .why-notes, #interp ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
-.why-notes, #interp ul { padding-left: 1.1em; list-style: disc; }
+.why-parts, .why-edits, #interp ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+#interp ul { padding-left: 1.1em; list-style: disc; }
 .why-parts li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start; }
 .why-bar { display: block; height: 10px; margin-top: 5px; border-radius: 99px; background: var(--wall-2); overflow: hidden; }
 .why-bar i { display: block; height: 100%; border-radius: inherit; }
