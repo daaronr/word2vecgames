@@ -26,6 +26,31 @@ assert.equal(P.compare(tables, "animals", ["bat", "cat", "dog"]).physical.winner
 const blue = P.compare(tables, "colours", ["blue", "navy", "yellow"]);
 assert.deepEqual(Object.values(blue).map(r => r.winner), ["navy", "yellow", "yellow", "yellow"]);
 
+// Keep the guided experiments in sync with the descriptions in Free play.
+function lesson(theme, changed) {
+  const { names, enabled } = P.example(theme, changed);
+  assert.equal(new Set(names).size, 3);
+  return P.compare(tables, theme, names, enabled);
+}
+assert.deepEqual(lesson("animals", false), full);
+assert.deepEqual(lesson("animals", true), flight);
+assert.deepEqual(lesson("colours", false), blue);
+const purple = lesson("colours", true);
+assert.equal(purple.sense.winner, "purple");
+assert.equal(purple.text.winner, "purple");
+assert.equal(purple.tokens.winner, "yellow");
+for (const k of ["sense", "text", "tokens"]) {
+  const [x, y] = purple[k].values;
+  assert(Math.abs(x - y) < .03);
+}
+const venice = lesson("cities", false), paris = lesson("cities", true);
+assert(paris.physical.values[0] < venice.physical.values[0]);
+for (const k of P.keys("cities")) {
+  assert.equal(paris[k].winner, "Sydney");
+  assert.equal(venice[k].winner, "Sydney");
+  assert(paris[k].values[0] > venice[k].values[0]);
+}
+
 for (const [theme, items] of Object.entries(P.themes)) {
   const names = Object.keys(items);
   const deck = P.decks[theme];

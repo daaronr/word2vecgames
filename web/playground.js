@@ -12,7 +12,7 @@
   };
 
   // A deliberately small set of game profiles. Each column has one vote.
-  const fields = ["Group", "Covering", "Movement", "Young"];
+  const fields = ["Group", "Covering", "Movement", "Birth"];
   const animals = {
     cat:       ["mammal", "fur", "walking", "live birth"],
     dog:       ["mammal", "fur", "walking", "live birth"],
@@ -156,6 +156,49 @@
     return byMap;
   }
 
+  const mapNotes = {
+    sense: "Text + everyday facts",
+    text: "Wikipedia + news",
+    tokens: "GPT-2’s vocabulary"
+  };
+  const lessons = {
+    animals: {
+      intro: "A bat flies like an owl and has fur like a cat. Which resemblance counts?",
+      rule: "Count the traits that differ. Each checked trait counts once.",
+      prompt: "What if the only thing that mattered was how they move?",
+      action: "Count only movement",
+      change: "Movement is the only trait we’re counting. The word maps still use the same words, so their scores stay put."
+    },
+    colours: {
+      intro: "A colour has a look and a name. Two shades can look alike even if people use their names in very different ways.",
+      rule: "Compare the swatches on three scales. The smaller the overall gap, the closer the colours.",
+      prompt: "Both navy and purple look blue. Will the word maps treat them the same way?",
+      action: "Replace navy with purple",
+      change: "Look at how close the two word scores are now. A tiny lead still gets the gold highlight.",
+      replace: ["navy", "purple"]
+    },
+    cities: {
+      intro: "Two cities can be oceans apart and still appear in similar stories. Does the nearest city also have the closest name on a language map?",
+      rule: "Measure the shortest distance over Earth’s surface in kilometres.",
+      prompt: "Paris is even closer to London than Venice is. Will that change the language scores enough to beat Sydney?",
+      action: "Replace Venice with Paris",
+      change: "Paris closes most of the gap on the word maps. Look at how small Sydney’s lead is now.",
+      replace: ["Venice", "Paris"]
+    }
+  };
+
+  // Start from the same example as the first challenge. In each lesson only
+  // one thing varies, so the player can trace a change to its source.
+  function example(theme, changed) {
+    const names = decks[theme][0][0].split(" ");
+    const enabled = fields.map(f => !changed || theme !== "animals" || f === "Movement");
+    if (changed && lessons[theme].replace) {
+      const [old, next] = lessons[theme].replace;
+      names[names.indexOf(old)] = next;
+    }
+    return { names, enabled };
+  }
+
   function create({ h, s, store, sfx, render, active, setHash, go }) {
     const sessions = {};
     let theme = "colours", free = false, tables, pending, failed;
@@ -241,6 +284,45 @@
         h("span", {}, h("small", {}, role), h("strong", {}, name)));
     }
 
+    function introduction(names) {
+      const lesson = lessons[theme];
+      const [jack, a, b] = names;
+      const question = `Which is closer to “${jack}” — “${a}” or “${b}”?`;
+      const intro = theme === "animals" && (jack !== "bat" || !names.includes("owl") || !names.includes("cat"))
+        ? "Animals can look alike, move alike or belong to the same group. Which traits would you count?" : lesson.intro;
+      return h("div", { class: "pg-intro" },
+        h("p", {}, h("strong", {}, free ? question + " " : "What does “close” mean? "), intro),
+        h("p", {}, free ?
+          "Each map has its own rule for closeness. The first compares the things themselves. The others compare patterns in how people use their names. Change any of the three names to see where the maps disagree." :
+          "Each map has its own rule for closeness. First compare the things themselves. Then guess which name a computer pairs with the target based on how people use words. Earn a point for each correct pick."));
+    }
+
+    function experiment(session) {
+      const lesson = lessons[theme];
+      const matches = changed => {
+        const { names, enabled } = example(theme, changed);
+        return session.names[0] === names[0] && names.every(w => session.names.includes(w)) &&
+          enabled.every((on, i) => on === session.enabled[i]);
+      };
+      const original = matches(false), changed = matches(true);
+      return h("div", { class: "pg-try" },
+        h("p", {}, h("b", {}, original ? "Try this. " : changed ? "What changed? " : "Your turn. "),
+          original ? lesson.prompt : changed ? lesson.change :
+            theme === "animals" ? "Check or uncheck a trait. Watch the first row change while the word scores stay fixed." :
+              "Change one name and predict which rows will switch winners."),
+        button(original ? lesson.action : changed ? "Undo experiment" : "Load the example", "try", () => {
+          const next = example(theme, original);
+          // Keep the two columns in place if the player swapped them.
+          if (original || changed) {
+            const before = example(theme, changed);
+            if (session.names[1] === before.names[2]) [next.names[1], next.names[2]] = [next.names[2], next.names[1]];
+          }
+          Object.assign(session, next, { trail: [] });
+          sfx.tile(original ? 1 : -1);
+          render();
+        }, "pg-next"));
+    }
+
     function metric(key, value, precision) {
       if (key !== "physical") return value.toFixed(precision);
       if (theme === "animals") return value + " different";
@@ -248,24 +330,49 @@
       return value.toFixed(precision);
     }
 
+    function explainScores(names, result) {
+      const [jack, a, b] = names;
+      const { winner } = result.physical;
+      const key = keys(theme).find(k => result[k].winner && result[k].winner !== winner) || "text";
+      const language = result[key];
+      const digits = precisionFor(key, language);
+      const [left, right] = language.values.map(v => metric(key, v, digits));
+      const sentence = language.winner ? `That puts “${language.winner}” closer to “${jack}”.` : "The two choices tie on this map.";
+      const start = example(theme, false).names;
+      const original = jack === start[0] && start.every(w => names.includes(w));
+      const insight = theme === "animals" ? "Think of a story about flying at night. Bats and owls fit together. A book about mammals might group bats with cats. Each language map learned from different clues. We can see the result, but we can’t tell which clues mattered most." :
+        theme === "colours" ? "“Blue” and “yellow” can fill the same blank in “a ___ shirt”. “Navy” can also refer to a fleet. Word associations can differ from what you see." :
+          "London and Sydney are far apart, yet their names can appear in similar stories. The language maps don’t use the cities’ coordinates.";
+      return h("div", { class: "pg-reading" },
+        h("p", {}, h("b", {}, `On the ${maps[key]} map, `), `“${a}” scores ${left} and “${b}” scores ${right}. ${sentence}`),
+        free && original && h("p", {}, insight),
+        h("p", { class: "pg-note" }, "The language scores measure similarity. They aren’t probabilities. Compare the two scores in each row, since the scales differ across maps."));
+    }
+
+    function precisionFor(key, { values, winner }) {
+      let precision = key === "physical" ? (theme === "cities" ? 0 : 1) : 3;
+      while (winner && precision < 6 && values[0].toFixed(precision) === values[1].toFixed(precision)) precision++;
+      return precision;
+    }
+
     function scoreTable(names, result, chosen) {
       const [jack, a, b] = names;
       return h("div", { class: "pg-results", "aria-live": "polite" },
         h("table", {},
-          h("caption", {}, "Closer to " + jack + " on each map"),
+          h("caption", {}, "Which is closer to “" + jack + "”?",
+            h("span", { class: "pg-note" }, "Gold marks the closer choice. Smaller gaps win the first row. Higher scores win the language rows.")),
           h("thead", {}, h("tr", {}, ["Map", a, b].map(w => h("th", { scope: "col" }, w)))),
           h("tbody", {}, Object.entries(result).map(([key, { values, winner }]) => {
-            let precision = key === "physical" ? (theme === "cities" ? 0 : 1) : 3;
-            while (winner && precision < 6 && values[0].toFixed(precision) === values[1].toFixed(precision)) precision++;
+            const precision = precisionFor(key, { values, winner });
             return h("tr", { class: key === chosen ? "pg-chosen" : "" },
-              h("th", { scope: "row" }, maps[key] || rules[theme][1]),
+              h("th", { scope: "row" }, maps[key] || rules[theme][1],
+                h("small", {}, mapNotes[key] || (theme === "animals" ? "Fewer differences" : "Shorter distance"))),
               [a, b].map((w, i) => h("td", {}, h("span", { class: !winner || w === winner ? "pg-winner" : "" },
                 h("span", { class: "sr" }, !winner ? "Tie " : w === winner ? "Closer " : ""),
                 metric(key, values[i], precision)))));
           }))),
-        h("p", { class: "pg-note" }, "Gold marks the closer choice in each row. ",
-          result.physical.winner === null && "The first row is a tie. ",
-          "Smaller gaps win the first row. On word maps, higher similarity wins."),
+        result.physical.winner === null && h("p", { class: "pg-note" }, "Both choices tie on the first row, so both are gold."),
+        explainScores(names, result),
         theme === "cities" && h("p", { class: "pg-note" }, "Common sense leaves out these city names."));
     }
 
@@ -282,7 +389,7 @@
               names.map((w, j) => h("td", { class: enabled && j && animals[w][i] === animals[names[0]][i] ? "pg-match" : "" },
                 animals[w][i])));
           }))),
-        free && h("p", { class: "pg-note" }, "Uncheck traits to change the rule. The word scores stay fixed."));
+        free && h("p", { class: "pg-note" }, "Shaded cells match the target. These are simplified profiles. A duck can fly too, for example."));
     }
 
     function cityPlot(names) {
@@ -323,13 +430,14 @@
         theme === "animals" ? h("p", {}, "These game profiles are choices. Ducks can fly too, and some snakes give birth to live young. Every checked difference costs one point of distance. Identical profiles can tie.") :
         h("p", {}, "We use great-circle distance on a sphere with radius 6,371 km. The flat picture stretches places near the poles. Approximate city centres and land outlines from ",
           link("Natural Earth", "https://www.naturalearthdata.com/"), ".");
-      return h("details", { class: "pg-about" }, h("summary", {}, "How do these maps decide?"), physical,
-        theme !== "cities" && h("p", {}, h("b", {}, "Common sense"), " combines patterns in text with everyday facts from ConceptNet."),
-        h("p", {}, h("b", {}, "Raw text"), " compares lowercase words learned from Wikipedia and news. ",
-          h("b", {}, "AI tokens"), " uses the game’s 128 dimensions from GPT-2. Here it looks up ",
+      return h("details", { class: "pg-about" }, h("summary", {}, "Where do the scores come from?"), physical,
+        h("p", {}, "The game stores each word as a list of numbers called a vector. You can think of it as an arrow. The closer two arrows point in the same direction, the higher their similarity."),
+        theme !== "cities" && h("p", {}, h("b", {}, "Common sense"), " combines patterns in text with everyday facts from ConceptNet. Its name is a label for a dataset. It can still make surprising choices."),
+        h("p", {}, h("b", {}, "Raw text"), " learns from the company words keep in Wikipedia and news. Even opposites can fit the same sentence, like “I turned the light on” and “I turned the light off”. ",
+          h("b", {}, "AI tokens"), " compares the entries GPT-2 looks up before it reads a word in context. A token can be a whole word or part of one. We use a shortened version of its table. Here the entries are ",
           names.map(w => keyOf("tokens", w)).join(", "), ". The ␣ stands for a space."),
         h("p", {}, "We chose examples that include both agreements and reversals. This game won’t tell you how common either is."),
-        h("p", {}, "The word scores are cosine similarities. Two lists of numbers pointing the same way score 1. We compare only these two choices on each map. The numbers can show a link without telling us how it arose."));
+        h("p", {}, "This measure is called cosine similarity. Arrows pointing the same way score 1, a right angle scores 0 and opposite directions score −1. Opposite words can still score highly because people use them in similar sentences."));
     }
 
     function swap(names, i, next) {
@@ -352,18 +460,37 @@
       return h("section", { class: "pg-hop" },
         h("div", { class: "pg-line" }, h("h3", {}, "Follow a neighbour"),
           trail.length > 0 && button("Back", "undo", () => { session.names = trail.pop(); render(); })),
-        h("p", { class: "pg-note" }, `Nearest to ${jack} out of the other ${Object.keys(themes[theme]).length - 1} names in this theme. Tap one to make it the target.`),
+        h("p", { class: "pg-note" }, `What if every name could compete? Each row now shows the closest match to “${jack}” among all ${Object.keys(themes[theme]).length - 1} other names in this theme. Ties share first place. Tap a name to make it the new target.`),
         trail.length > 0 && h("p", {}, [...trail.slice(-4).map(row => row[0]), jack].join(" → ")),
         Object.entries(closest).map(([key, words]) => h("div", { class: "pg-line" },
           h("b", {}, maps[key] || rules[theme][1]),
           h("div", { class: "pg-hops" }, words.map(w => button(w, key + "-" + w, () => hop(w)))))));
     }
 
-    function explore(session) {
+    function physicalResult([jack, a, b], { physical }, session) {
+      const { winner, values } = physical;
+      const [lo, hi] = values.slice().sort((x, y) => x - y);
+      if (theme === "animals") {
+        const count = session.enabled.filter(Boolean).length;
+        if (!count) return "No traits are checked, so every animal ties. Select a trait to compare them.";
+        if (!winner) return `It’s a tie. Each choice has ${lo} ${lo === 1 ? "difference" : "differences"} from “${jack}” on the checked traits.`;
+        const other = winner === a ? b : a;
+        const shared = fields.filter((_, i) => session.enabled[i] && animals[winner][i] === animals[jack][i]);
+        const traits = new Intl.ListFormat("en").format(shared.map(f => f.toLowerCase()));
+        return `“${winner}” matches “${jack}” on ${traits}. That leaves ${lo} ${lo === 1 ? "difference" : "differences"} for “${winner}” and ${hi} for “${other}”.`;
+      }
+      const digits = precisionFor("physical", physical);
+      const gap = v => metric("physical", v, digits);
+      if (!winner) return "Both choices are equally close.";
+      return theme === "cities" ? `${winner} is closer to ${jack}. It’s ${gap(lo)} away, compared with ${gap(hi)} for ${winner === a ? b : a}.` :
+        `The ${winner} swatch is closer to ${jack}. Its gap is ${gap(lo)}, compared with ${gap(hi)} for ${winner === a ? b : a}.`;
+    }
+
+    function explore(session, result) {
       const list = Object.keys(themes[theme]);
       const names = session.names;
       return h("div", { class: "pg-explore" },
-        h("div", { class: "pg-line" }, h("h3", {}, "Make your own matchup"), button("Shuffle", "shuffle", () => {
+        h("div", { class: "pg-line" }, h("h3", {}, "Compare two choices"), button("Shuffle", "shuffle", () => {
           session.trail = [];
           session.names = shuffle(list).slice(0, 3);
           sfx.tile(1);
@@ -377,8 +504,10 @@
             swap(names, i, e.target.value);
             render();
           } }, list.slice().sort().map(v => h("option", { value: v, selected: v === w }, v)))))),
-        h("p", { class: "pg-note" }, "Pick any name. Choosing one already in play swaps the two."),
-        visual(names, session));
+        h("p", { class: "pg-note" }, lessons[theme].rule),
+        visual(names, session),
+        h("p", { class: "pg-verdict", role: "status" }, physicalResult(names, result, session)),
+        experiment(session));
     }
 
     function visual(names, session) {
@@ -445,11 +574,11 @@
       }
       const session = sessions[theme] ||= { game: deal(), enabled: fields.map(() => true), trail: [] };
       const game = session.game, card = game.cards[game.index];
-      if (free) session.names ||= decks[theme][0][0].split(" ");
+      if (free) session.names ||= example(theme, false).names;
       const names = free ? session.names : card.names;
       const reveal = free || card.picks.length === 2;
       const result = compare(tables, theme, names, free ? session.enabled : undefined);
-      const left = free ? explore(session) : challenge(session, result);
+      const left = free ? explore(session, result) : challenge(session, result);
       const key = card.map;
       const hint = theme === "colours" ? "How close do they look?" : theme === "animals" ? "How many traits match?" : "How far apart are they?";
       const firstPicked = !free && card.picks.length === 1;
@@ -459,16 +588,17 @@
             button(f ? "Free play" : "Challenge", "free-" + i, () => chooseTheme(theme, f), "", { "aria-pressed": String(free === f) })))),
         h("div", { class: "pg-themes" }, Object.entries(rules).map(([t, [name]]) =>
           button(name, t, () => chooseTheme(t, free), "", { "aria-pressed": String(theme === t) }))),
+        introduction(names),
         h("div", { class: "pg-layout" }, left,
           h("div", { class: "pg-side" },
             reveal ? scoreTable(names, result, free ? null : key) :
               h("div", { class: "pg-guide" }, h("h3", {}, "One target, two picks"),
                 h("p", {}, h("b", {}, "1 · " + rules[theme][1]), firstPicked ? " — " + result.physical.winner + " wins" : " — " + hint),
-                h("p", {}, h("b", {}, "2 · " + maps[key]), " — Which name is closer in language?"),
-                h("p", {}, "One point per correct pick. You can choose the same answer twice."),
+                h("p", {}, h("b", {}, "2 · " + maps[key]), " — " + mapNotes[key] + "."),
+                h("p", {}, "You can choose the same answer twice. After both picks, see how the other maps compare."),
                 firstPicked && theme !== "animals" && visual(names, session)),
-            free && neighbours(session),
             details(names),
+            free && neighbours(session),
             free && button(card.picks.length ? "Resume challenge" : "Play a challenge", "resume", () => chooseTheme(theme, false), "pg-next"),
             h("p", { class: "pg-note" }, "Want to try adding and subtracting words? ",
               button("Call the shot", "predict", () => go("predict"), "pg-link")))));
@@ -476,7 +606,7 @@
     return { select, page, route };
   }
 
-  const api = { decks, nearest, create, themes, fields, lab, maps, keys, keyOf, distance, similarity, compare };
+  const api = { example, decks, nearest, create, themes, fields, lab, maps, keys, keyOf, distance, similarity, compare };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Playground = api;
 })(globalThis);
