@@ -20,6 +20,8 @@ const bat = ["bat", "owl", "cat"];
 const flight = P.compare(tables, "animals", bat, [false, false, true, false]);
 const full = P.compare(tables, "animals", bat);
 assert.equal(full.physical.winner, "cat");
+// The narrated comparison names the winner on every row.
+assert.deepEqual([full.sense.winner, full.text.winner, full.tokens.winner], ["owl", "cat", "cat"]);
 assert.equal(flight.physical.winner, "owl");
 assert.deepEqual(flight.text, full.text);
 assert.equal(P.compare(tables, "animals", ["bat", "cat", "dog"]).physical.winner, null);

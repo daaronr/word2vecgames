@@ -771,3 +771,93 @@ dialog::backdrop { background: rgba(10, 20, 16, .55); }
   .pg select { font-size: 14px; padding-inline: 0; }
   .pg button.pg-next, .pg-actions button { padding: 10px; font-size: 14px; }
 }
+
+/* The walkthrough stays inside the game, above the mobile controls. */
+#helpBtn, #tourNext { background: var(--jack); color: var(--jack-ink); border-color: #875a0055; }
+#help p, #help h3 { margin: 0; }
+#help .row { justify-content: flex-start; }
+#helpDismiss { margin-left: auto; }
+#help details { font-size: 16px; }
+#help details p { margin-top: 8px; }
+.coach.intro button { font-size: 15px; padding: 10px 12px; }
+#tour {
+  width: 590px; max-width: calc(100% - 16px); max-height: calc(100dvh - 24px);
+  color: var(--ink); background: var(--panel); overflow: hidden;
+  --inset: clamp(14px, 4vw, 28px);
+}
+#tour[open] { display: flex; flex-direction: column; }
+.tour-top, .tour-controls, .tour-note {
+  display: flex; align-items: center; gap: 8px; padding-inline: var(--inset);
+}
+.tour-top { padding-block: 10px; background: var(--board); color: var(--chalk); }
+.tour-top button, .tour-controls button {
+  border: 1px solid transparent; border-radius: 9px; font: 700 16px var(--ui);
+  min-height: 44px; padding: 8px 14px; background: transparent;
+}
+.tour-top button { padding-inline: 10px; }
+.tour-top button[aria-pressed=true] { color: var(--ink); background: var(--panel); }
+#tourClose { margin-left: auto; }
+#tourSlide {
+  display: flex; flex-direction: column; gap: 12px; padding: 18px var(--inset); height: 490px;
+  overflow-y: auto; overscroll-behavior: contain; font-size: 18px; line-height: 1.4;
+}
+#tourSlide > * { flex-shrink: 0; margin: 0; }
+#tourSlide h2 { font: 400 clamp(22px, 5vw, 30px)/1.2 var(--display); text-wrap: balance; }
+.tour-progress { color: var(--ink-soft); font-weight: 700; font-size: 15px; }
+.tour-demo {
+  display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 120px;
+  background: var(--board); color: var(--chalk); border-radius: 12px; padding: 16px;
+  font: 700 21px var(--ui);
+}
+.tour-demo p { margin: 0; }
+.tour-demo .tile { text-align: center; width: 110px; min-height: 44px; font-size: 18px; }
+.tour-demo .tile:not(.plus):not(.minus) { color: var(--ink); }
+.tour-demo .tile.plus { background: #216843; }
+.tour-demo .tile.minus { background: #713764; }
+.tour-track {
+  position: relative; box-sizing: border-box; width: calc(100% - 80px); height: 36px;
+  background: linear-gradient(var(--chalk),var(--chalk)) center/100% 1px no-repeat;
+}
+.tour-track::before, .tour-track::after, .tour-ball {
+  position: absolute; display: block; content: ""; width: 30px; height: 30px;
+  top: 50%; transform: translate(-50%, -50%); border-radius: 50%;
+}
+.tour-track::before { border: 2px dashed var(--chalk); background: var(--board); }
+.tour-track::after { left: 100%; margin-left: 24px; background: var(--jack); width: 18px; height: 18px; }
+.tour-ball { background: #da362d; animation: tour-roll .7s ease-out; }
+.tour-track::after, .tour-ball { box-shadow: inset -3px -4px 3px #0003, inset 3px 3px 3px #fff5; }
+@keyframes tour-roll { from { left: 0; } }
+.tour-ends { width: 100%; display: flex; justify-content: space-between; gap: 8px; font-size: 17px; }
+.tour-ends span { display: grid; justify-items: center; gap: 4px; }
+.tour-ends b { font-size: 20px; }
+#tour table { border-collapse: collapse; width: 100%; font-size: 16px; font-variant-numeric: tabular-nums; }
+#tour th, #tour td { padding: 5px 3px; border-bottom: 1px solid var(--line); text-align: right; }
+#tour th:first-child { text-align: left; }
+#tour .pg-match { padding: 3px; background: color-mix(in srgb, var(--plus) 24%, var(--panel)); }
+.tour-comparison .ghost { display: block; margin: 10px auto 0; padding-block: 7px; font-size: 16px; }
+.tour-controls { padding-top: 12px; border-top: 1px solid var(--line); }
+.tour-controls button { border-color: var(--line); }
+.tour-controls button:disabled { opacity: .5; }
+#tourVoice { margin-right: auto; background: var(--board); color: var(--chalk); }
+.tour-note { padding-block: 8px 14px; justify-content: space-between; font-size: 14px; color: var(--ink-soft); }
+.tour-note button { flex-shrink: 0; color: var(--ink); }
+@media (max-width: 530px) {
+  .tour-top, .tour-controls { gap: 4px; padding-inline: 9px; }
+  .tour-top button, .tour-controls button { font-size: 14px; padding-inline: 7px; }
+  #tourSlide { font-size: 16px; gap: 10px; height: 495px; padding-block: 14px; }
+  #tour table { font-size: 14px; }
+  .tour-note { font-size: 13px; }
+  .tour-demo { padding: 12px; font-size: 18px; }
+  .tour-ends { font-size: 15px; }
+  .tour-ends b { font-size: 17px; }
+}
+@media (max-width: 360px) {
+  .tour-top button, .tour-controls button { font-size: 13px; padding-inline: 5px; }
+  #tour table { font-size: 13px; }
+  #tour th, #tour td { padding-inline: 1px; }
+  .top .iconbtn { padding-inline: 6px; }
+}
+@media (max-height: 500px) {
+  .tour-top, .tour-controls, .tour-note { padding-block: 3px; }
+  #tourSlide { font-size: 15px; gap: 8px; }
+}

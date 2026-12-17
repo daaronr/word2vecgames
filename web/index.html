@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap">
 <!-- bump ?v= when these files change, so browsers don't pair new HTML with cached old scripts -->
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <!-- discoverability tags added by seo_kit.py -->
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -40,7 +40,7 @@
     </nav>
     <button class="iconbtn words-btn" id="wordsBtn" type="button" aria-haspopup="dialog">Words: <b id="wordsName">Common sense</b></button>
     <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
-    <button class="iconbtn" id="helpBtn" type="button" aria-label="How to play"><span class="wide">How to play</span><span class="narrow">Help</span></button>
+    <button class="iconbtn" id="helpBtn" type="button" aria-haspopup="dialog">How to play</button>
   </header>
 
   <p class="newsbar" id="newsbar" hidden><b>Map playground</b> · Is blue closer to navy or yellow? <a href="#playground" id="newsPlay">Make your picks</a> <button class="linkish" type="button" id="newsClose" aria-label="Hide this note">×</button></p>
@@ -59,16 +59,53 @@
   </footer>
 </div>
 
+<dialog id="tour" aria-label="How to play">
+  <div class="tour-top">
+    <button type="button" id="tourGame">Word Bocce</button>
+    <button type="button" id="tourMaps">Playground</button>
+    <button type="button" id="tourClose">Close</button>
+  </div>
+  <div id="tourSlide" aria-live="polite" aria-atomic="true"></div>
+  <div class="tour-controls">
+    <button type="button" id="tourVoice">Play with voice</button>
+    <button type="button" id="tourPrev">Back</button>
+    <button type="button" id="tourNext">Next</button>
+  </div>
+  <div class="tour-note">
+    <span id="tourStatus" role="status"></span>
+    <button type="button" id="tourRules" class="linkish">Full rules</button>
+  </div>
+</dialog>
+
 <dialog id="help" aria-labelledby="helpTitle">
   <div class="help">
-    <h2 id="helpTitle">How to play</h2>
+    <div class="row">
+      <h2 id="helpTitle">How to play</h2>
+      <button type="button" class="ghost" id="helpDismiss">Close</button>
+    </div>
+    <div class="row">
+      <button class="primary" id="helpSlides" type="button" disabled>Watch the slides</button>
+      <button class="ghost" id="helpTutorial" type="button">Try a guided round</button>
+    </div>
+    <p id="helpMapIntro" hidden>In Playground you make two picks. First compare the things themselves. Then predict which name the featured language map puts closer to the target. In Free play you can change the choices and compare the scores straight away.</p>
+    <h3>On the court</h3>
     <ol>
-      <li>Your red ball starts on one word. The yellow <b>jack</b> is another word. Roll your ball as close to the jack as you can.</li>
+      <li>Every throw starts at the dashed circle. Aim for the yellow target, or <b>jack</b>. Think of a word that goes with the target and try adding it. What goes with the start but feels out of place at the target? Try subtracting that.</li>
       <li>Tap a tile once to <b>add</b> (+), twice to <b>subtract</b> (−), a third time to remove it. Choose up to three, then tap <b>Throw</b>.
         <div class="eg" id="helpExample">hat + foot − head → shoe</div></li>
-      <li>Closeness is a ranking. <b>1st</b> means the jack is the nearest word to your ball, a <i>bacio</i> (a kiss). You get four balls; your best counts.</li>
+      <li>Read the <b>rank</b>. If four words sit closer to your ball than the target does, your score is #5. <b>#1</b> means the target is nearest, a <i>bacio</i> (a kiss). The number on a red ball tells you which throw it was.</li>
+      <li>In Daily, Practice and Puzzles you get four throws. Your best counts. Reuse any tiles, but each throw must differ. Try <b>Edit best</b> to copy a throw, then change one tile or sign. <b>Clear</b> empties your selection without using a ball.</li>
     </ol>
-    <p><button class="primary" id="helpTutorial" type="button">Play the 30-second tutorial</button></p>
+    <details>
+      <summary>How do I read the court and beat par?</summary>
+      <p>The dotted rings show the target’s rank. Moving from 100th to 10th covers the same distance as moving from 10th to 1st. The label beside a ball gives a nearby word. Labels can skip near copies of your tiles. The ranking counts those copies and leaves out the exact words you used, including the start.</p>
+      <p>At the end, compare your best with <b>par</b>, a strong throw the game found from a shortlist. A lower rank wins. If the ranks tie, higher similarity breaks the tie.</p>
+    </details>
+    <details>
+      <summary>Which game should I try?</summary>
+      <p>Start with <b>Practice</b> for as many fresh courts as you like. <b>Daily</b> saves today’s throws in this browser for each map. In <b>Puzzles</b>, try a themed hand and use Hint if you get stuck.</p>
+      <p>Try <b>Playground</b> to compare maps, or <b>Tokens</b> to see how GPT-2 splits your text into pieces. <b>Versus</b> lets you play a bot or a friend.</p>
+    </details>
     <p>In the <button class="linkish" id="helpPlayground" type="button">map playground</button>, pick the closer colour, animal or city, then guess which name a language map puts closer. Switch to Free play to change the choices.</p>
     <p>Or predict which throw wins in <button class="linkish" id="helpPredict" type="button">Call the shot</button>. Compare the same throws on all three maps.</p>
     <details>
@@ -150,8 +187,9 @@
 <script src="engine.js?v=22"></script>
 <script src="net.js?v=21"></script>
 <script src="tokens.js?v=21"></script>
-<script src="playground.js?v=2"></script>
-<script src="app.js?v=23"></script>
+<script src="playground.js?v=3"></script>
+<script src="guide.js?v=1"></script>
+<script src="app.js?v=24"></script>
 <script src="https://hypothes.is/embed.js" async></script>
 </body>
 </html>

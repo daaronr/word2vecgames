@@ -199,17 +199,23 @@
     return { names, enabled };
   }
 
-  function create({ h, s, store, sfx, render, active, setHash, go }) {
+  // The game and the narrated example share the same scores and retry on failure.
+  let scores;
+  function loadScores() {
+    return scores ||= fetch("playground-scores.json?v=1").then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).catch(error => { scores = null; throw error; });
+  }
+
+  function create({ h, s, store, sfx, render, active, setHash, go, showGuide }) {
     const sessions = {};
     let theme = "colours", free = false, tables, pending, failed;
     function load() {
       if (pending) return;
       pending = true;
       failed = false;
-      fetch("playground-scores.json?v=1").then(r => {
-        if (!r.ok) throw new Error(r.status);
-        return r.json();
-      }).then(data => { tables = data; }).catch(() => { failed = true; }).finally(() => {
+      loadScores().then(data => { tables = data; }).catch(() => { failed = true; }).finally(() => {
         pending = false;
         if (active()) render();
       });
@@ -588,6 +594,7 @@
             button(f ? "Free play" : "Challenge", "free-" + i, () => chooseTheme(theme, f), "", { "aria-pressed": String(free === f) })))),
         h("div", { class: "pg-themes" }, Object.entries(rules).map(([t, [name]]) =>
           button(name, t, () => chooseTheme(t, free), "", { "aria-pressed": String(theme === t) }))),
+        button("Watch the Playground slides", "slides", showGuide, "pg-link"),
         introduction(names),
         h("div", { class: "pg-layout" }, left,
           h("div", { class: "pg-side" },
@@ -606,7 +613,7 @@
     return { select, page, route };
   }
 
-  const api = { example, decks, nearest, create, themes, fields, lab, maps, keys, keyOf, distance, similarity, compare };
+  const api = { example, decks, nearest, create, loadScores, themes, fields, lab, maps, keys, keyOf, distance, similarity, compare };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Playground = api;
 })(globalThis);

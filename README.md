@@ -10,6 +10,13 @@ king − man + woman  →  queen
 Distance is measured as **rank**: `#12` means the jack is the 12th-nearest word
 to where your ball stopped. `#1` is a *bacio*, a kiss on the jack.
 
+Start with the [narrated walkthrough](https://wordbocce.davidreinstein.org/#how-to-play)
+or the [Playground example](https://wordbocce.davidreinstein.org/#how-to-play/playground).
+Choose **Play with voice** for automatic playback or use Back and Next to read at your own pace.
+The slides in `web/guide.js` score a separate tutorial deal on your current map.
+The optional AI narration in `web/guide/` uses Kokoro (`af_heart`) and loads one clip at a time.
+When changing the examples, check the spoken results against the engine and Playground tests.
+
 ## Three word sets ("maps of meaning")
 
 Players choose where word positions come from (the **Words** button, or Help):

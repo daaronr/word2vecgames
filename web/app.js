@@ -16,7 +16,7 @@
       credit: "Words: ConceptNet Numberbatch 19.08 (CC BY-SA 4.0), everyday words only.",
       // hat → shoe: 249th → "+ foot" 5th → "+ foot − head" 1st
       tut: { start: "hat", target: "shoe", add: "foot", sub: "head", hand: ["hand", "foot", "sock", "head", "walk", "cap"],
-        first: "A shoe is a bit like a hat that you wear on your foot. Tap “foot” to add it to your throw.",
+        analogy: "A shoe is a bit like a hat that you wear on your foot.",
         second: "You don't wear shoes on your head, so let's take head away." },
     },
     text: {
@@ -25,7 +25,7 @@
       credit: "Words: GloVe 6B, 100 dimensions (public domain).",
       // boat → plane: 30th → "+ sky" 7th → "+ sky − water" 1st
       tut: { start: "boat", target: "plane", add: "sky", sub: "water", hand: ["road", "sky", "fish", "water", "island", "engine"],
-        first: "A plane is a bit like a boat that travels through the sky. Tap “sky” to add it to your throw.",
+        analogy: "A plane is a bit like a boat that travels through the sky.",
         second: "Planes don't float on water, so let's take water away." },
     },
     tokens: {
@@ -34,7 +34,7 @@
       credit: "Tokens: GPT-2's own token table (OpenAI, 2019, modified MIT licence), 128 of its 768 numbers per token.",
       // farmer → fisherman: 33rd → "+ fish" 3rd → "+ fish − farm" 1st
       tut: { start: "␣farmer", target: "␣fisherman", add: "␣fish", sub: "␣farm", hand: ["␣boat", "␣fish", "␣tractor", "␣farm", "␣net", "␣field"],
-        first: "On this map every piece is a GPT-2 token: “␣” is the space in front of a word. A fisherman is a bit like a farmer who harvests fish. Tap “␣fish” to add it to your throw.",
+        analogy: "A fisherman is a bit like a farmer who harvests fish.",
         second: "Fishermen don't work on farms, so let's take ␣farm away." },
     },
   };
@@ -339,7 +339,8 @@
     const fixSign = (w) => `That subtracted “${w}” (the − sign). Tap it once more to take it off, then again to add it.`;
     const landed = end.balls.filter((b) => !b.pending);
     if (landed.length === 0) {
-      if (!inRack(A)) return { text: T.first, tile: A };
+      const tokenTip = SET().tokens ? "The ␣ is the space in front of a word. " : "";
+      if (!inRack(A)) return { text: tokenTip + T.analogy + ` Tap “${A}” to add it to your throw.`, tile: A };
       if (inRack(A).sign < 0) return { text: fixSign(A), tile: A };
       return { text: `Your throw is “${T.start} + ${A}”. Tap Throw to roll the ball.`, throw: true };
     }
@@ -754,7 +755,8 @@
       h("span", { class: "to", title: "the jack (target word)" }, end.target),
       h("span", { class: "caption" },
         end.kind === "tutorial" ? "Follow the highlighted steps to land on the yellow jack." :
-          "Aim for yellow. Tap once for +, twice for −, again to remove. Up to three tiles."),
+          "Aim for yellow. Tap once for +, twice for −, again to remove. Pick up to three tiles, then Throw. ",
+        end.kind !== "tutorial" && h("button", { class: "linkish", type: "button", onclick: () => guide.open() }, "Watch the slides")),
       h("span", { class: "caption small" },
         `At the start, ${q(end.target)} ranks ${ordinal(end.startRank)}. Aim for 1st. `, tip("rank", "rank")),
       asTokens(end) && h("span", { class: "caption small toks-line" }, "As GPT-2 tokens: ",
@@ -786,12 +788,13 @@
 
     if (end.kind === "tutorial" && end.intro) {
       bench.append(h("div", { class: "play" }, h("div", { class: "coach intro" },
-        h("p", {}, h("b", {}, "Word Bocce is bocce played with meanings.")),
-        h("p", {}, "Every word has a spot on the court. Words with similar meanings sit close together."),
-        h("p", {}, `Your ball starts on ${q(end.start)} (the dashed circle). The yellow ball, the jack, is ${q(end.target)}. You move your ball by adding and subtracting words. Get it as close to the jack as you can.`),
+        h("p", {}, h("b", {}, `Can you turn ${q(end.start)} into ${q(end.target)}?`)),
+        h("p", {}, "Add or subtract word tiles to move from the dashed circle towards the yellow target. Aim for #1, where the target is closest to your ball."),
+        h("p", {}, "Watch the example with optional narration, or play it yourself with hints."),
         h("div", { class: "row" },
-          h("button", { class: "primary", type: "button", "data-key": "tut-go", onclick: () => { end.intro = false; render(); } }, "Show me"),
-          h("button", { class: "ghost", type: "button", onclick: () => switchMode("daily") }, "Skip")))));
+          h("button", { class: "primary", type: "button", "data-key": "tut-slides", onclick: () => guide.open() }, "Watch the slides"),
+          h("button", { class: "ghost", type: "button", "data-key": "tut-go", onclick: () => { end.intro = false; render(); } }, "Guided round"),
+          h("button", { class: "linkish", type: "button", onclick: () => switchMode("daily") }, "Skip to Daily")))));
       return bench;
     }
 
@@ -2629,7 +2632,20 @@
     switchMode(mode);
   }
 
-  const playground = Playground.create({ h, s, store, sfx, render, active: () => mode === "playground", setHash, go: switchMode });
+  const playground = Playground.create({ h, s, store, sfx, render, active: () => mode === "playground",
+    setHash, go: switchMode, showGuide: () => guide.open(true) });
+  const guide = BocceGuide.create({ h, $, dealTutorial, placeBall, SET, noun, soloBalls: SOLO_BALLS,
+    finish(maps) {
+      if (busy) return;
+      if (maps) {
+        if (mode !== "playground") switchMode("playground", "playground/animals/free");
+      } else {
+        if (mode !== "tutorial" || ends.tutorial.done) switchMode("tutorial");
+        ends.tutorial.intro = false;
+        render();
+      }
+    }
+  });
   // ---------- mode switching ----------
   function switchMode(m, route) {
     if (busy) return;
@@ -2646,6 +2662,8 @@
       playground.select(theme, view === "free");
     }
     $("#wordsBtn").hidden = m === "playground";
+    $("#helpMapIntro").hidden = m !== "playground";
+    $("#helpSlides").textContent = m === "playground" ? "Watch Playground slides" : "Watch the slides";
     $("#tagline").hidden = m === "playground";
     $("#wordsCredit").hidden = m === "playground";
     $("#playgroundCredit").hidden = m !== "playground";
@@ -2668,6 +2686,8 @@
     showSound();
     const dlg = $("#help");
     $("#helpBtn").addEventListener("click", () => dlg.showModal());
+    $("#helpDismiss").addEventListener("click", () => dlg.close());
+    $("#helpSlides").addEventListener("click", () => { dlg.close(); guide.open(mode === "playground"); });
     $("#helpClose").addEventListener("click", () => dlg.close());
     $("#helpPlayground").addEventListener("click", () => { dlg.close(); switchMode("playground"); });
     $("#helpPredict").addEventListener("click", () => { dlg.close(); switchMode("predict"); });
@@ -2704,9 +2724,15 @@
       return;
     }
     showWordSet();
+    $("#helpSlides").disabled = false;
     if (tokenView) loadTokens(); // the hand was last shown as AI tokens
     flushSuggestions(); // deliver any suggestions left over from earlier visits
     const want = (location.hash || "").slice(1);
+    if (want === "how-to-play" || want === "how-to-play/playground") {
+      const maps = want.endsWith("/playground");
+      switchMode(maps ? "playground" : "tutorial", "playground/animals/free");
+      return guide.open(maps);
+    }
     if (want.split("/")[0] === "playground") return switchMode("playground", want);
     // A room link (#room=CODE) goes straight to the join screen.
     const room = want.match(/^room=([A-Za-z0-9]+)/);

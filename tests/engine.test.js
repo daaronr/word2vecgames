@@ -165,6 +165,14 @@ const f0 = tok.survey(tok.row(T("farmer")), T("fisherman"), [T("farmer")], 1).ra
 const f1 = tok.score(T("farmer"), T("fisherman"), [{ word: T("fish"), sign: 1 }]).rank;
 const f2 = tok.score(T("farmer"), T("fisherman"), [{ word: T("fish"), sign: 1 }, { word: T("farm"), sign: -1 }]).rank;
 assert(f0 > 20 && f1 < f0 && f2 === 1, `token tutorial ranks ${f0} → ${f1} → ${f2}`);
+// The guide computes its displays live. Its spoken examples must still match them.
+assert.deepStrictEqual([tut1.near[0], tut1.rank], ["ship", 7]);
+assert.deepStrictEqual([sense.score("hat", "shoe", [{ word: "foot", sign: 1 }]).near[0], h1], ["toe", 5]);
+assert.deepStrictEqual([tok.score(T("farmer"), T("fisherman"), [{ word: T("fish"), sign: 1 }]).near[0], f1], [T("fisherman"), 3]);
+for (const key of ["sense", "text", "tokens", "maps", "round"]) {
+  const clips = key === "round" ? [key] : [1, 2, 3, 4].map(n => key + "-" + n);
+  for (const clip of clips) assert(fs.statSync(path.join(D, "../guide", clip + ".mp3")).size > 0);
+}
 for (const w of ["boat", "fish", "tractor", "farm", "net", "field"]) assert(tok.has(T(w)), `token tutorial word ${w}`);
 // Where a ball lands never names a case or spacing copy of a thrown token ("Fish" after "␣fish").
 assert(!tok.score(T("farmer"), T("fisherman"), [{ word: T("fish"), sign: 1 }]).near.some((w) => w !== T("fisherman") && B.related(w, T("fish"))));
