@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap">
 <!-- bump ?v= when these files change, so browsers don't pair new HTML with cached old scripts -->
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 <!-- discoverability tags added by seo_kit.py -->
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -90,10 +90,11 @@
     <p id="helpMapIntro" hidden>In Playground you make two picks. First compare the things themselves. Then predict which name the featured language map puts closer to the target. In Free play you can change the choices and compare the scores straight away.</p>
     <h3>On the court</h3>
     <ol>
-      <li>Every throw starts at the dashed circle. Aim for the yellow target, or <b>jack</b>. Think of a word that goes with the target and try adding it. What goes with the start but feels out of place at the target? Try subtracting that.</li>
+      <li>Every throw starts at the dashed circle. On the <span id="helpMap">word map</span>, try to get your ball as close as you can to the yellow target, or <b>jack</b>.</li>
+      <li><b>What would you swap?</b> <span id="helpStrategy"></span></li>
       <li>Tap a tile once to <b>add</b> (+), twice to <b>subtract</b> (−), a third time to remove it. Choose up to three, then tap <b>Throw</b>.
         <div class="eg" id="helpExample">hat + foot − head → shoe</div></li>
-      <li>Read the <b>rank</b>. If four words sit closer to your ball than the target does, your score is #5. <b>#1</b> means the target is nearest, a <i>bacio</i> (a kiss). The number on a red ball tells you which throw it was.</li>
+      <li>The word you “<span id="helpLanding">land on</span>” is a nearby word that labels your ball’s position. Your <b>rank</b> tells you how close the target is. If four words sit closer to your ball than the target does, your score is #5. <b>#1</b> means the target is nearest, a <i>bacio</i> (a kiss). The number on a red ball tells you which throw it was.</li>
       <li>In Daily, Practice and Puzzles you get four throws. Your best counts. Reuse any tiles, but each throw must differ. Try <b>Edit best</b> to copy a throw, then change one tile or sign. <b>Clear</b> empties your selection without using a ball.</li>
     </ol>
     <details>
@@ -187,9 +188,9 @@
 <script src="engine.js?v=22"></script>
 <script src="net.js?v=21"></script>
 <script src="tokens.js?v=21"></script>
-<script src="playground.js?v=3"></script>
-<script src="guide.js?v=1"></script>
-<script src="app.js?v=24"></script>
+<script src="playground.js?v=4"></script>
+<script src="guide.js?v=2"></script>
+<script src="app.js?v=25"></script>
 <script src="https://hypothes.is/embed.js" async></script>
 </body>
 </html>

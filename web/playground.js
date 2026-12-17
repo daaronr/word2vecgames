@@ -208,7 +208,7 @@
     }).catch(error => { scores = null; throw error; });
   }
 
-  function create({ h, s, store, sfx, render, active, setHash, go, showGuide }) {
+  function create({ h, s, explain, store, sfx, render, active, setHash, go, showGuide }) {
     const sessions = {};
     let theme = "colours", free = false, tables, pending, failed;
     function load() {
@@ -298,9 +298,9 @@
         ? "Animals can look alike, move alike or belong to the same group. Which traits would you count?" : lesson.intro;
       return h("div", { class: "pg-intro" },
         h("p", {}, h("strong", {}, free ? question + " " : "What does “close” mean? "), intro),
-        h("p", {}, free ?
-          "Each map has its own rule for closeness. The first compares the things themselves. The others compare patterns in how people use their names. Change any of the three names to see where the maps disagree." :
-          "Each map has its own rule for closeness. First compare the things themselves. Then guess which name a computer pairs with the target based on how people use words. Earn a point for each correct pick."));
+        h("p", {}, "Each ", explain("playground", "map"), " has its own rule for closeness. ", free ?
+          "The first compares the things themselves. The others compare patterns in how people use their names. Change any of the three names to see where the maps disagree." :
+          "First compare the things themselves. Then guess which name a computer pairs with the target based on how people use words. Earn a point for each correct pick."));
     }
 
     function experiment(session) {

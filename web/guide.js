@@ -2,7 +2,7 @@
 const BocceGuide = (() => {
   "use strict";
 
-  function create({ h, $, dealTutorial, placeBall, SET, noun, soloBalls, finish }) {
+  function create({ h, $, explain, hideTip, dealTutorial, placeBall, SET, noun, soloBalls, finish }) {
     const dialog = $("#tour"), body = $("#tourSlide"), voice = $("#tourVoice");
     const prev = $("#tourPrev"), next = $("#tourNext"), status = $("#tourStatus");
     const gold = text => h("mark", { class: "pg-winner" }, text);
@@ -22,6 +22,7 @@ const BocceGuide = (() => {
       const plus = { word: add, sign: 1 };
       const one = placeBall(end, "red", [plus]);
       const two = placeBall(end, "red", [plus, { word: sub, sign: -1 }]);
+      const both = placeBall(end, "red", [plus, { word: sub, sign: 1 }]);
       const unit = noun();
       // A side view of the court. Use the same log scale as the rings.
       function court(rank) {
@@ -47,21 +48,21 @@ const BocceGuide = (() => {
         [`Can you get to ${target}?`,
           line("Each throw starts at ", bold(start), ", the dashed circle. Move your red ball as close as you can to ", gold(target), ", the yellow target (the jack)."),
           court(end.startRank),
-          line(SET().tokens ? "This map uses tokens, pieces of text GPT-2 reads. The ␣ means a space before the word." :
-            "Related words tend to sit close together on the map. You move by adding and subtracting words.")],
+          line("On this ", explain("map", "map"), SET().tokens ? " each token is a piece of text GPT-2 reads. The ␣ means a space before the word." :
+            " related words tend to sit close together. You move by adding and subtracting words.")],
         [`Add ${add}`,
           line(analogy, " Tap the tile once for ", bold("+"), ", twice for ", bold("−"), " and a third time to remove it."),
           tryTile(),
           line("On the court, choose up to three tiles. For this throw, check that you have ", bold(equation), ", then tap ", bold("Throw"), ".")],
         ["Read your rank",
-          line("The ball label says ", bold(one.near[0]), ". Your score is the rank of ", bold(target), " among the nearest ", unit, "s."),
+          line("You “", explain("near", "landed on"), "” ", bold(one.near[0]), ". That’s a nearby ", unit, " that labels the spot. Your score depends on how close ", bold(target), " is to that spot."),
           court(one.rank),
           line(`The target went from #${end.startRank} to `, gold("#" + one.rank), `. Only ${one.rank - 1} other ${unit}s are closer to the ball. `,
             SET().tokens ? "The label skips near copies of your inputs. The rank still counts them." : "Aim for #1, where the target is closest.")],
         [`Subtract ${sub}`,
-          line("Start again at ", bold(start), " and add ", bold(add), " again. ", second, " Tap ", bold(sub), " twice, then Throw."),
-          court(two.rank),
-          line("Your throw ", bold(best), " puts ", bold(target), " at ", gold("#" + two.rank), ". A perfect throw! In bocce that’s a bacio, a kiss.")],
+          line(second, " What happens if you change just the sign on ", bold(sub), "?"),
+          table(["Your throw", target + " rank"], [[equation + " + " + sub, "#" + both.rank], [best, gold("#" + two.rank)]]),
+          line("Add ", bold(add), " again. Tap ", bold(sub), " twice to push away from it, then Throw. Now ", bold(target), " is the nearest ", unit, "!")],
         ["Can you beat your best?",
           line("The guided round gives you these two throws. In Daily and Practice you get ", bold(soloBalls + " throws"), ". Only your best counts."),
           table(["Your throw", target + " rank"], [[start, "#" + end.startRank], [equation, "#" + one.rank], [best, gold("#" + two.rank)]]),
@@ -98,7 +99,7 @@ const BocceGuide = (() => {
       }
       return [
         ["Which is more like a bat?",
-          line("In Challenge, make two picks for each target. First compare the animals themselves. Then guess which name a language map puts closer to the target."),
+          line("In Challenge, make two picks for each target. First compare the animals themselves. Then guess which name a ", explain("playground", "language map"), " puts closer to the target."),
           demo(line("Target ", gold(bat)), line(bold(options[0]), " or ", bold(options[1]), "?")),
           line("A bat flies like an owl and has fur like a cat. Which shares more traits? You can pick the same answer twice. Each correct pick earns a point.")],
         ["Count the matches",
@@ -146,6 +147,7 @@ const BocceGuide = (() => {
       player.play().catch(error => { if (error.name !== "AbortError") failed(); });
     }
     function show(i, autoplay = !player.paused) {
+      hideTip();
       stop();
       finished = false;
       index = i;

@@ -191,7 +191,7 @@ button:disabled { cursor: not-allowed; }
 .log .ballmark.purple { background: var(--purple); } .log .ballmark.orange { background: var(--orange); } .log .ballmark.teal { background: var(--teal); }
 .log .eq { font: 400 14px var(--mono); overflow-wrap: anywhere; }
 .log .eq .near { font-family: var(--ui); color: var(--ink-soft); }
-.log .eq .near b { color: var(--ink); }
+.log .eq .near .explain { color: var(--ink); }
 .log .score { text-align: right; font: 500 14px var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .log .score small { display: block; font: 700 11px var(--ui); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
 .log li.best .score small { color: var(--ink); }
@@ -268,6 +268,9 @@ dialog::backdrop { background: rgba(10, 20, 16, .55); }
 .tip:hover, .tip:focus-visible { opacity: 1; }
 .endcard button.tip { color: var(--chalk); background: transparent; padding: 0; border: 1px solid currentColor; border-radius: 50%; }
 [data-tip]:not(.tip) { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+button.explain, .pg button.explain {
+  padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit;
+}
 .tipbox { position: fixed; z-index: 50; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; border-radius: 8px;
   background: var(--ink); color: var(--wall); font: 400 14px/1.45 var(--ui); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
 .legend { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }

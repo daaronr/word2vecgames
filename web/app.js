@@ -17,7 +17,7 @@
       // hat → shoe: 249th → "+ foot" 5th → "+ foot − head" 1st
       tut: { start: "hat", target: "shoe", add: "foot", sub: "head", hand: ["hand", "foot", "sock", "head", "walk", "cap"],
         analogy: "A shoe is a bit like a hat that you wear on your foot.",
-        second: "You don't wear shoes on your head, so let's take head away." },
+        second: "You wear a hat on your head and a shoe on your foot. Keep the idea of something you wear, but swap head for foot." },
     },
     text: {
       dir: window.WORD_BOCCE_DATA || "data/", name: "Raw text", label: "raw-text", short: "raw-text", explain: 0,
@@ -26,7 +26,7 @@
       // boat → plane: 30th → "+ sky" 7th → "+ sky − water" 1st
       tut: { start: "boat", target: "plane", add: "sky", sub: "water", hand: ["road", "sky", "fish", "water", "island", "engine"],
         analogy: "A plane is a bit like a boat that travels through the sky.",
-        second: "Planes don't float on water, so let's take water away." },
+        second: "Boats and planes both carry people. To turn a boat into a plane, try swapping water for sky." },
     },
     tokens: {
       dir: "data-tokens/", name: "AI tokens", label: "AI tokens", short: "GPT-2", unit: "tokens", explain: 0.3, tokens: true,
@@ -35,7 +35,7 @@
       // farmer → fisherman: 33rd → "+ fish" 3rd → "+ fish − farm" 1st
       tut: { start: "␣farmer", target: "␣fisherman", add: "␣fish", sub: "␣farm", hand: ["␣boat", "␣fish", "␣tractor", "␣farm", "␣net", "␣field"],
         analogy: "A fisherman is a bit like a farmer who harvests fish.",
-        second: "Fishermen don't work on farms, so let's take ␣farm away." },
+        second: "Think of both jobs as harvesting food. Keep that idea, but swap the farmer’s link to a farm for the fisherman’s link to fish." },
     },
   };
   const PUZZLES_URL = (window.WORD_BOCCE_DATA || "data/") + "puzzles.json";
@@ -181,7 +181,9 @@
     similarity: "Similarity (cosine similarity) compares two word vectors: 1 means pointing the same way, 0 means unrelated, below 0 means opposite. It moves in small steps, so it shows progress even when the rank barely changes. It's the usual way AI systems compare embeddings (the lists of numbers that stand for meanings).",
     par: "Par is a score to aim for. The game ranks up to 50 fixed-tile throws with the highest similarity, favouring clear word links on the Common sense and AI tokens maps. You can beat it. Progress measures distance on the court, where moving from 100th to 10th covers as much ground as 10th to 1st.",
     rings: "Each ring is a rank boundary. Inside the ‘top 10’ ring, the jack is among the 10 words closest to your ball; inside ‘top 100’, among the closest 100; and so on. One ring inward means dividing the rank by ten.",
-    near: "A nearby word gives a clue to where the ball landed. The label usually skips close variants of your words, like boats after boat. They still count toward rank.",
+    playground: "A map is a rule for deciding what counts as close. The first row measures colours, animal traits or city distances. The other rows compare positions learned from language. Common sense includes everyday facts, Raw text uses writing, and AI tokens uses text pieces from GPT-2.",
+    map: "Think of a map where “shoe” is close to “sock” because people use them in similar ways. Each position is a list of numbers. Adding or subtracting tiles changes those numbers. The court shows a simplified view of how close you got to the target.",
+    near: "Your ball can stop between words. The game labels it with a nearby word, like a landmark. Your score is where the target ranks from that spot. The label can skip close copies like “boats” after “boat”, but they still count in the ranking. Each new throw starts back at the original word.",
     party: "Everyone plays the same court at once, three balls each. When every ball is thrown, the player with the ball nearest the jack wins the round and scores a point for each of their balls that beats everyone else's best.",
     versus: "Whoever is farther from the jack throws next. When both sides are out of balls, the side with the closest ball wins the round and scores one point for every ball closer than the other side's best.",
     tiers: "Bacio (Italian for ‘kiss’, a ball touching the jack): rank #1. Close: top 10. In the hunt: top 100. Wide: top 1,000. Long way off: further than that.",
@@ -189,21 +191,37 @@
   function tip(key, label) {
     return h("button", { class: "tip", type: "button", "data-tip": TIPS[key], "aria-label": "Explain: " + (label || key) }, "?");
   }
+  function explain(key, text) {
+    return h("button", { type: "button", class: "explain", "data-tip": TIPS[key] }, text);
+  }
   const tipBox = document.createElement("div");
+  tipBox.id = "wordTip";
   tipBox.className = "tipbox";
   tipBox.setAttribute("role", "tooltip");
   tipBox.hidden = true;
   let tipFor = null;
   function showTip(el) {
+    hideTip();
+    // A modal dialog sits above all regular page elements.
+    const host = el.closest("dialog") || document.body;
+    if (tipBox.parentNode !== host) host.append(tipBox);
     tipFor = el;
+    el.setAttribute("aria-describedby", tipBox.id);
     tipBox.textContent = el.dataset.tip;
     tipBox.hidden = false;
     const r = el.getBoundingClientRect();
     const w = tipBox.offsetWidth, ht = tipBox.offsetHeight;
     tipBox.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
-    tipBox.style.top = (r.bottom + 8 + ht > innerHeight ? r.top - ht - 8 : r.bottom + 8) + "px";
+    const top = r.bottom + 8 + ht > innerHeight ? r.top - ht - 8 : r.bottom + 8;
+    tipBox.style.top = Math.max(8, Math.min(innerHeight - ht - 8, top)) + "px";
   }
-  function hideTip() { tipBox.hidden = true; tipFor = null; }
+  function hideTip() {
+    tipFor?.removeAttribute("aria-describedby");
+    tipBox.hidden = true;
+    tipFor = null;
+  }
+  let pressedTip = null;
+  document.addEventListener("pointerdown", e => { pressedTip = e.pointerType === "mouse" ? null : tipFor; });
   document.addEventListener("pointerover", (e) => {
     const el = e.target.closest && e.target.closest("[data-tip]");
     if (el && e.pointerType === "mouse") showTip(el);
@@ -214,13 +232,16 @@
   });
   document.addEventListener("click", (e) => {
     const el = e.target.closest && e.target.closest("[data-tip]");
-    if (el) { e.preventDefault(); if (tipFor === el && !tipBox.hidden) hideTip(); else showTip(el); }
+    if (el) { e.preventDefault(); if (e.detail && pressedTip === el && tipFor === el) hideTip(); else showTip(el); }
     else if (!tipBox.contains(e.target)) hideTip();
   });
   document.addEventListener("focusin", (e) => { if (e.target.dataset && e.target.dataset.tip) showTip(e.target); });
   document.addEventListener("focusout", (e) => { if (e.target === tipFor) hideTip(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideTip(); });
-  window.addEventListener("scroll", hideTip, { passive: true });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && tipFor) { e.preventDefault(); hideTip(); }
+  });
+  document.addEventListener("close", hideTip, true);
+  window.addEventListener("scroll", hideTip, { passive: true, capture: true });
 
   const dailyNo = (iso) => Math.floor((Date.parse(iso + "T00:00:00Z") - LAUNCH) / 864e5) + 1;
 
@@ -350,7 +371,7 @@
       : `Your ball stopped near “${b.near[0]}”. `;
     if (!inRack(A)) return { text: lead + `${T.second} First tap “${A}” again.`, tile: A };
     if (inRack(A).sign < 0) return { text: fixSign(A), tile: A };
-    if (!inRack(S)) return { text: `Now tap “${S}” twice. One tap adds a word (+); a second tap subtracts it (−).`, tile: S };
+    if (!inRack(S)) return { text: `Keep + ${A}. Tap “${S}” twice to get − ${S}. Subtracting pushes the ball away from the idea of “${S}”.`, tile: S };
     if (inRack(S).sign > 0) return { text: `Right, that added it. Tap “${S}” once more to subtract it.`, tile: S };
     return { text: `Your throw is “${T.start} + ${A} − ${S}”. Throw!`, throw: true };
   }
@@ -754,7 +775,7 @@
       h("span", { class: "from" }, end.start), h("span", { class: "arrow", "aria-hidden": "true" }, "→"),
       h("span", { class: "to", title: "the jack (target word)" }, end.target),
       h("span", { class: "caption" },
-        end.kind === "tutorial" ? "Follow the highlighted steps to land on the yellow jack." :
+        end.kind === "tutorial" ? "Follow the highlighted steps to make the yellow target the closest word." :
           "Aim for yellow. Tap once for +, twice for −, again to remove. Pick up to three tiles, then Throw. ",
         end.kind !== "tutorial" && h("button", { class: "linkish", type: "button", onclick: () => guide.open() }, "Watch the slides")),
       h("span", { class: "caption small" },
@@ -789,7 +810,7 @@
     if (end.kind === "tutorial" && end.intro) {
       bench.append(h("div", { class: "play" }, h("div", { class: "coach intro" },
         h("p", {}, h("b", {}, `Can you turn ${q(end.start)} into ${q(end.target)}?`)),
-        h("p", {}, "Add or subtract word tiles to move from the dashed circle towards the yellow target. Aim for #1, where the target is closest to your ball."),
+        h("p", {}, "On the ", explain("map", "word map"), ", related words sit close together. Use tiles to move towards yellow. Aim for #1, where the target is closest to your ball."),
         h("p", {}, "Watch the example with optional narration, or play it yourself with hints."),
         h("div", { class: "row" },
           h("button", { class: "primary", type: "button", "data-key": "tut-slides", onclick: () => guide.open() }, "Watch the slides"),
@@ -924,7 +945,7 @@
         h("span", { class: `ballmark ${b.side}`, "aria-hidden": "true" }, String(b.n)),
         h("span", { class: "eq" }, who && h("b", { class: "who" }, who),
           hidden ? h("span", { class: "near" }, "words hidden until the round ends ") : eqText(end.start, b.tiles) + " ",
-          h("span", { class: "near" }, "→ by ", h("b", {}, b.near[0])),
+          h("span", { class: "near" }, "→ by ", explain("near", b.near[0])),
           !hidden && " ", !hidden && whyButton(end, b, "why?")),
         h("span", { class: "score" }, h("b", {}, `#${b.rank.toLocaleString()}`),
           h("small", { class: "tierlabel", "data-tip": TIPS.tiers, tabindex: "0" }, t.label),
@@ -2607,6 +2628,8 @@
   function showWordSet(note) {
     const ws = SET();
     $("#wordsName").textContent = ws.name;
+    const { start, target, add, sub, second } = ws.tut;
+    $("#helpStrategy").textContent = `To get from ${q(start)} to ${q(target)}, think about what changes. ${second} Add ${q(add)} to pull the ball towards it. Subtract ${q(sub)} to push the ball away from it. This is a guess you can test by changing just the sign.`;
     $("#helpExample").textContent = `${ws.tut.start} + ${ws.tut.add} − ${ws.tut.sub} → ${ws.tut.target}`;
     $("#wordsCredit").textContent = ws.credit;
     if (G) $("#tagline").textContent = `played on a court of ${G.space.n.toLocaleString()} ${ws.short} ${ws.unit || "words"}`;
@@ -2632,9 +2655,9 @@
     switchMode(mode);
   }
 
-  const playground = Playground.create({ h, s, store, sfx, render, active: () => mode === "playground",
+  const playground = Playground.create({ h, s, explain, store, sfx, render, active: () => mode === "playground",
     setHash, go: switchMode, showGuide: () => guide.open(true) });
-  const guide = BocceGuide.create({ h, $, dealTutorial, placeBall, SET, noun, soloBalls: SOLO_BALLS,
+  const guide = BocceGuide.create({ h, $, explain, hideTip, dealTutorial, placeBall, SET, noun, soloBalls: SOLO_BALLS,
     finish(maps) {
       if (busy) return;
       if (maps) {
@@ -2684,6 +2707,8 @@
     };
     soundBtn.addEventListener("click", () => { sfx.set(!sfx.on); showSound(); sfx.tile(1); });
     showSound();
+    $("#helpMap").replaceChildren(explain("map", "word map"));
+    $("#helpLanding").replaceChildren(explain("near", "land on"));
     const dlg = $("#help");
     $("#helpBtn").addEventListener("click", () => dlg.showModal());
     $("#helpDismiss").addEventListener("click", () => dlg.close());
