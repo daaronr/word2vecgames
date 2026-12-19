@@ -6,6 +6,7 @@ OUT=${1:-dist/artifact}
 mkdir -p "$OUT/data"
 cp web/guide.js "$OUT/"
 cp -R web/guide "$OUT/"
+cp -R web/woodland "$OUT/"
 sed -e '/^<!doctype html>$/d' -e '/^<html/d' -e '/^<\/html>$/d' -e '/^<head>$/d' -e '/^<\/head>$/d' \
     -e '/^<body>$/d' -e '/^<\/body>$/d' -e '/<meta charset/d' -e '/<meta name="viewport"/d' web/index.html > "$OUT/index.html"
 cp web/engine.js web/app.js web/playground.js web/playground-scores.json web/playground-land.svg web/tokens.js web/style.css web/presentation.html "$OUT/"

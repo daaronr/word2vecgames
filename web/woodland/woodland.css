@@ -1,0 +1,63 @@
+* { box-sizing:border-box }
+body { margin:0; background:#e3ecdd; color:#18372d; font:16px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif }
+main { max-width:890px; margin:auto; padding:20px 18px 60px }
+header,.settings,.actions,.score,.stop { display:flex; align-items:center; gap:12px }
+header { flex-wrap:wrap; justify-content:space-between; font-size:15px }
+a,summary { color:#21553f; font-weight:700; text-underline-offset:3px; cursor:pointer }
+header details[open] { width:100%; background:#fffdf4; padding:14px; border-radius:12px }
+h1,h2 { font:bold clamp(34px,5vw,51px)/1.08 Georgia,serif; letter-spacing:-.035em; margin:22px 0 8px }
+h2 { font-size:30px; margin:20px 0 6px }
+h2:focus { outline:none }
+p { margin:0 0 10px }
+.intro { max-width:68ch; font-size:17px }
+button,select { cursor:pointer; font:inherit; font-weight:650; border:1px solid #9cb2a1; background:#fbfcf7; color:inherit; padding:9px 14px; border-radius:10px; min-height:44px }
+:focus-visible { outline:3px solid #1065ac; outline-offset:3px }
+button:disabled { opacity:.48; cursor:default }
+button:not(:disabled):hover,select:hover { border-color:#1d563e; background:#edf6df }
+button.primary,button.primary:hover,button[aria-pressed=true] { background:#194e3b; color:white }
+.settings { margin:18px 0 12px; font-size:14px }
+.settings label { font-weight:700; display:flex; align-items:center; gap:8px; min-width:0 }
+.settings select { max-width:100%; min-width:0; font-size:16px }
+.stage { padding:clamp(12px,3vw,26px); background:#f6f8ef; border:1px solid #c3d3bf; border-radius:22px; scroll-margin:8px }
+.pair { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; background:#194d3a; border-radius:16px; color:white; padding:16px; gap:10px }
+.stop { justify-content:center; min-width:0 }
+.stop svg { width:90px; height:90px; flex-shrink:0; background:#eaf3df; border-radius:50%; padding:5px }
+.stop:last-child svg { background:#ffe399 }
+.stop small,.stop b { display:block }
+.stop small { font-weight:600; color:#dbe8d2 }
+.stop b { font:700 clamp(21px,3.5vw,30px) Georgia,serif }
+.stop:last-child b { color:#ffe08a }
+.arrow { font:32px Georgia,serif; color:#f6cc60 }
+.score { justify-content:space-around; padding:12px 0; border-bottom:1px solid #ccd6c9; font-weight:700; font-size:15px }
+.note { color:#375644; margin-bottom:16px }
+.choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,46%),1fr)); gap:12px }
+.choice { display:flex; flex-direction:column; align-items:center; padding:14px 8px; background:#fffdf8; box-shadow:0 3px #c8d4c1; font-weight:500; line-height:1.3 }
+.choice svg { height:84px; width:84px; margin-bottom:6px }
+.choice strong { display:block; font:bold 24px Georgia,serif; margin-top:3px }
+.choice:active { transform:translateY(2px); box-shadow:none }
+.visited,.scout { display:block; font-size:14px; margin-top:8px; color:#48614f }
+.visited { color:#884611; font-weight:700 }
+.actions { margin-top:20px; flex-wrap:wrap; gap:8px }
+.trail { margin:16px 0 0; overflow-wrap:anywhere }
+.giveup { margin-top:14px; font-size:14px }
+@media(max-width:640px) {
+  main { padding:12px 9px 36px }
+  header,.intro,.note,.trail { font-size:14px }
+  h1 { margin-top:14px }
+  h2 { margin-top:12px; font-size:24px }
+  .settings { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; margin:10px 0 }
+  .settings label { display:grid; gap:2px; font-size:13px }
+  .settings select { font-size:14px; padding:6px 4px; min-height:39px }
+  .pair { padding:10px 3px; gap:1px }
+  .stop { flex-direction:column; gap:2px; text-align:center }
+  .stop b { font-size:20px }
+  .stop svg,.choice svg { width:62px; height:62px }
+  .arrow { font-size:22px }
+  .score { font-size:12px; gap:3px; padding:9px 0 }
+  .choices { gap:8px }
+  .choice { font-size:14px; padding:9px 4px }
+  .choice strong { font-size:20px }
+  .actions button { font-size:14px; padding:8px 10px }
+  .actions { gap:6px; margin-top:14px }
+  .note { margin-bottom:10px }
+}

@@ -17,6 +17,15 @@ The slides in `web/guide.js` score a separate tutorial deal on your current map.
 The optional AI narration in `web/guide/` uses Kokoro (`af_heart`) and loads one clip at a time.
 When changing the examples, check the spoken results against the engine and Playground tests.
 
+## Woodland routes
+
+[Play Woodland routes](https://wordbocce.davidreinstein.org/woodland/) from Playground.
+Each card follows one reversible relationship. The shortest route sets the step
+limit in Expert. Classic adds two steps and Explore has no limit. At the end,
+compare your trail with the shortest routes and a selection of longer walks.
+This standalone game uses the connections in `web/woodland/routes.js`. Run
+`node tests/woodland.test.js` to verify the puzzles.
+
 ## Three word sets ("maps of meaning")
 
 Players choose where word positions come from (the **Words** button, or Help):

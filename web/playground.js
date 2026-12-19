@@ -594,7 +594,9 @@
             button(f ? "Free play" : "Challenge", "free-" + i, () => chooseTheme(theme, f), "", { "aria-pressed": String(free === f) })))),
         h("div", { class: "pg-themes" }, Object.entries(rules).map(([t, [name]]) =>
           button(name, t, () => chooseTheme(t, free), "", { "aria-pressed": String(theme === t) }))),
-        button("Watch the Playground slides", "slides", showGuide, "pg-link"),
+        h("div", { class: "pg-line" },
+          button("Watch the Playground slides", "slides", showGuide, "pg-link"),
+          h("a", { href: "woodland/" }, "Play Woodland routes")),
         introduction(names),
         h("div", { class: "pg-layout" }, left,
           h("div", { class: "pg-side" },

@@ -1,0 +1,56 @@
+.wc-chart {
+  --pine: #1b5945; --ochre: #915011; --paper: #fbfaf1; --twig: var(--pine);
+  background: var(--paper); color: #182f24; border: 1px solid #cfdbcb; border-radius: 18px;
+  padding: clamp(10px, 2vw, 22px); margin-block: 1rem; text-align: left; color-scheme: light;
+}
+.wc-chart h3 { margin: 0; font-size: 1.28rem; }
+.wc-chart p { margin: .45rem 0 .9rem; line-height: 1.4; }
+.wc-chart .wc-choose { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-weight: 700; }
+.wc-chart .wc-picker {
+  font: inherit; font-size: .95rem; min-width: 0; max-width: 100%; color: var(--ochre);
+  background: white; border: 1px solid #ac8548; border-radius: 8px; padding: 9px;
+}
+.wc-chart .wc-other { --twig: var(--ochre); }
+.wc-chart .wc-legend, .wc-chart .wc-fork, .wc-chart .wc-unfinished {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); width: 100%; position: relative;
+}
+.wc-chart .wc-legend, .wc-chart .wc-diagram { max-width: 510px; margin: 14px auto 0; text-align: center; }
+.wc-chart .wc-legend > div {
+  border-top: 4px solid var(--twig); color: var(--twig); padding: 6px 2px 0; font-size: .86rem;
+}
+.wc-chart .wc-legend > :only-child { grid-column: 1/-1; }
+.wc-chart .wc-legend b { display: block; font-size: 1rem; }
+.wc-chart .wc-stop {
+  display: flex; gap: 5px; flex-wrap: wrap; align-items: center; justify-content: center;
+  width: fit-content; min-width: min(120px, 95%); max-width: 95%; padding: 4px 7px;
+  margin-inline: auto; border: 1.5px solid var(--twig); border-radius: 12px;
+  background: white; font-size: .96rem; line-height: 1.15; color: var(--twig); overflow-wrap: anywhere;
+}
+.wc-chart .wc-stop > :first-child { display: block; width: 34px; height: 34px; }
+.wc-chart .wc-diagram > .wc-stop { background: #e3efde; }
+.wc-chart .wc-diagram > .wc-stop:last-child { background: #ffe198; }
+.wc-chart :is(.wc-fork,.wc-unfinished) > div {
+  position: relative; display: flex; flex-direction: column; margin: 12px 0; min-width: 0;
+}
+.wc-chart .wc-unfinished > div { align-self: start; }
+.wc-chart .wc-link {
+  display: flex; flex: 1; align-items: center; justify-content: center; position: relative;
+  min-height: 34px; padding: 4px 0 8px; font-size: .84rem; line-height: 1.15; color: #364630;
+  background: linear-gradient(var(--twig),var(--twig)) center / 2px 100% no-repeat;
+}
+.wc-chart .wc-link span { background: var(--paper); padding: 1px 4px; }
+.wc-chart .wc-link::after {
+  content: ''; position: absolute; bottom: 0; border-top: 6px solid var(--twig);
+  border-inline: 5px solid transparent;
+}
+.wc-chart :is(.wc-fork,.wc-unfinished) > div::before, .wc-chart .wc-fork > div::after {
+  content: ''; position: absolute; left: 50%; width: 50%; height: 12px;
+  background: linear-gradient(var(--twig),var(--twig)) right top / 2px 7px no-repeat,
+    linear-gradient(var(--twig),var(--twig)) center / 100% 2px no-repeat,
+    linear-gradient(var(--twig),var(--twig)) left bottom / 2px 7px no-repeat;
+}
+.wc-chart :is(.wc-fork,.wc-unfinished) > div::before { bottom: 100%; }
+.wc-chart .wc-fork > div::after { top: 100%; transform: scaleY(-1); }
+.wc-chart :is(.wc-fork,.wc-unfinished) > .wc-other::before { left: 0; transform: scaleX(-1); }
+.wc-chart .wc-fork > .wc-other::after { left: 0; transform: scale(-1); }
+.wc-chart .wc-end { padding: 6px 2px; color: var(--ochre); font-weight: bold; }

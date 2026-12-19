@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woodland routes · Word Bocce</title>
+<link rel="stylesheet" href="woodland.css">
+<link rel="stylesheet" href="chart.css">
+</head>
+<body>
+<main>
+  <header><a href="../#playground/animals">‹ Word Bocce Playground</a>
+    <details><summary>How to play</summary>
+      <p>Pick a card to move one step. Read it from your current word. For example, an owl hunts a mouse. From the mouse you can travel back to the owl because a mouse is hunted by an owl. Either direction costs one step.</p>
+      <p>Only the links on the cards count. Think backwards from the target. What might it eat, live in or grow into? <b>Scout ahead</b> lets you see one move beyond each card. <b>Undo</b> takes back a step for free.</p>
+      <p><b>Explore</b> gives unlimited steps. <b>Classic</b> gives two extra steps beyond the shortest route. <b>Expert</b> asks for a shortest route without scouting, hints or undo. Changing level restarts this puzzle.</p>
+      <p>The map connects words by facts. Each link counts equally. A card shows one possibility in nature. Different animals can eat different things. At the finish, compare the forks to see where another choice leads.</p>
+    </details>
+  </header>
+  <h1>Woodland routes</h1>
+  <p class="intro">Pick a card to move to the word in bold. Each link works both ways. Can you reach the target in the fewest steps?</p>
+  <div class="settings">
+    <label>Puzzle <select id="board"></select></label>
+    <label>Level <select id="level"><option value="explore">Explore</option><option value="classic" selected>Classic</option><option value="expert">Expert</option></select></label>
+  </div>
+  <section id="game" aria-label="Your route"></section>
+  <noscript>Enable JavaScript to play Woodland routes.</noscript>
+</main>
+<script src="routes.js"></script>
+<script src="art.js"></script>
+<script src="chart.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
