@@ -61,3 +61,46 @@ button.primary,button.primary:hover,button[aria-pressed=true] { background:#194e
   .actions { gap:6px; margin-top:14px }
   .note { margin-bottom:10px }
 }
+
+[hidden] { display:none !important }
+.maps,.modes,.maps a,.modes a { display:flex; align-items:center }
+.maps,.modes { gap:6px; flex-wrap:wrap; margin:14px 0 }
+.maps a,.modes a { min-height:42px; padding:5px 14px; border-radius:10px; text-decoration:none; justify-content:center; gap:6px }
+.maps svg { height:34px; width:34px; flex:none }
+.maps a { background:#fffdf7; border:1px solid #b6c9b9 }
+.maps a:hover,.modes a:hover { text-decoration:underline }
+.maps a[aria-current],.modes a[aria-current] { background:#194d3a; color:white; border-color:transparent }
+.modes a { padding:5px 12px; min-height:38px }
+#date { margin-left:auto; font-weight:650; font-size:15px }
+.stats,.replay,.copy-status { font-weight:650; margin:8px 0; font-size:15px }
+.copy-status { min-width:0 }
+.manual-copy { display:block; width:100%; height:9em; font:inherit }
+.stop > div,.choice,.fact { min-width:0; max-width:100%; overflow-wrap:anywhere }
+.stop b,.choice strong { text-wrap:balance }
+.news { background:#e4e8f5; color:#1e2c51 }
+.news a,.news summary,.news .note,.news .scout { color:#324773 }
+.news .stage { background:#f7f7ff; border-color:#c2c8dd }
+.news .pair,.news .maps a[aria-current],.news .modes a[aria-current],
+.news button.primary,.news button[aria-pressed=true] { background:#233660; color:white }
+.news .stop:first-child svg { background:#edefFF }
+.news .stop small { color:#dce6ff }
+.news .choice { box-shadow:0 3px #c7cde3 }
+.news button,.news select,.news .maps a { border-color:#aab4cb }
+.news button:hover:not(.primary,[aria-pressed=true]),.news select:hover { background:#edf1ff; border-color:#324773 }
+.news .wc-chart { --pine:#233660; --paper:#f7f7ff; color:#233660 }
+.news .wc-diagram > .wc-stop:not(:last-child) { background:#e6ecff }
+@media(max-width:760px) {
+  .stop { flex-direction:column; text-align:center; gap:3px }
+  .stop b { font-size:clamp(17px,4.9vw,22px) }
+  .choice strong { font-size:clamp(17px,4.9vw,22px) }
+  .maps,.modes { margin:9px 0; gap:4px }
+  .maps a,.modes a { font-size:14px; padding:4px 8px }
+  .maps a { flex:auto; gap:4px }
+  .maps svg { height:28px; width:28px }
+  #date,.stats,.copy-status { font-size:13px }
+}
+@media(max-width:355px) {
+  .maps a { font-size:13px; padding-inline:4px }
+  .score { text-align:center }
+  .news .stop b,.news .choice strong { font-size:16px }
+}

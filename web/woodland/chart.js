@@ -28,7 +28,7 @@
     return node;
   }
 
-  window.WoodlandChart = ({ routes, trail, target }) => {
+  window.WoodlandChart = ({ routes, trail, target, art, neighbours }) => {
     const ordered = [...routes].sort((a,b) => a.length - b.length);
     const own = trail.join('/');
     const shortest = ordered[0].length;
@@ -44,10 +44,10 @@
     };
 
     function stop(word) {
-      return el('div', 'stop', window.WoodlandArt(word), el('strong', '', word));
+      return el('div', 'stop', art(word), el('strong', '', word));
     }
     function link(a, b) {
-      const { relation } = window.Woodland.neighbours(a).find(n => n.to === b);
+      const { relation } = neighbours(a).find(n => n.to === b);
       return el('div', 'link', el('span', '', relation));
     }
     function lane(path, from, to, style) {

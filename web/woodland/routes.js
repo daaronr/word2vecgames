@@ -1,66 +1,140 @@
 // Relationships are reversible for travel. Each direction has its own wording.
 (function (root) {
   "use strict";
-  const edges=[
-    ["oak","acorn","produces","grows on"],["squirrel","acorn","eats","is eaten by"],
-    ["fox","squirrel","hunts","is hunted by"],["fox","woodland","lives in","is home to"],
-    ["oak","woodland","grows in","contains"],["owl","woodland","lives in","is home to"],
-    ["owl","mouse","hunts","is hunted by"],["mouse","seed","eats","is eaten by"],
-    ["sunflower","seed","produces","can grow into"],["sunflower","soil","grows in","supports"],
-    ["oak","leaf","has","can be part of"],["caterpillar","leaf","eats","is eaten by"],
-    ["caterpillar","butterfly","becomes","develops from"],["butterfly","nectar","drinks","feeds"],
-    ["sunflower","nectar","provides","can come from"],["bee","nectar","collects","is collected by"],
-    ["bee","sunflower","pollinates","is pollinated by"],["hedgehog","worm","eats","is eaten by"],
-    ["worm","soil","lives in","is home to"],["hedgehog","woodland","lives in","is home to"],
-    ["frog","fly","eats","is eaten by"],["frog","pond","lives in","is home to"],
-    ["fish","pond","lives in","is home to"],["heron","fish","eats","is eaten by"],
-    ["heron","frog","eats","is eaten by"],["duck","pond","lives in","is home to"],
-    ["duck","egg","lays","is laid by"],["owl","egg","lays","is laid by"],
-    ["duck","feather","has","can be part of"],["owl","feather","has","can be part of"],
-    ["mouse","woodland","can live in","can be home to"],["fly","nectar","can feed on","can feed"]
-  ];
-  function neighbours(word) {
-    return edges.flatMap(([a,b,f,r])=>a===word?[{to:b,relation:f}]:b===word?[{to:a,relation:r}]:[]);
-  }
-  function path(from,to) {
-    const q=[[from]], seen=new Set([from]);
-    while(q.length) {
-      const p=q.shift(), at=p[p.length-1];
-      if(at===to) return p;
-      for(const {to:next} of neighbours(at)) if(!seen.has(next)) {seen.add(next);q.push([...p,next]);}
+  function createRoutes({name, slug, edges, pairs, articles}) {
+    const words = [...new Set(edges.flatMap(([a,b]) => [a,b]))].sort();
+    const links = new Map(words.map(word => [word, []]));
+    for (const [a,b,forward,back] of edges) {
+      links.get(a).push({to:b,relation:forward});
+      links.get(b).push({to:a,relation:back});
     }
-    return null;
-  }
-
-  const boards = [
-    ["squirrel","butterfly"], ["bee","owl"], ["egg","sunflower"],
-    ["heron","soil"], ["frog","owl"], ["acorn","pond"],
-    ["oak","fish"], ["hedgehog","heron"], ["squirrel","heron"]
-  ].map(([start,target]) => ({start, target, par:path(start,target).length-1}));
-
-  // Enumerate loop-free paths breadth first, including all ties at the shortest
-  // distance. The chart compares these with the actual trail, loops included.
-  function alternatives(start,target) {
-    const routes = [], queue = [[start]];
-    for (const route of queue) {
-      if (routes.length >= 8 && route.length > routes[0].length) break;
-      const here = route.at(-1);
-      if (here === target) routes.push(route);
-      else for (const {to} of neighbours(here)) {
-        if (!route.includes(to)) queue.push([...route,to]);
+    // Supply articles separately so the card can emphasize the destination.
+    function phrase(word) {
+      if (articles) return (articles[word] || "") + word;
+      if (["soil","nectar"].includes(word)) return word;
+      return (/^[aeiou]/.test(word) ? "an " : "a ") + word;
+    }
+    function fact(from,relation,to) {
+      const first = phrase(from);
+      const prefix = phrase(to).slice(0,-to.length);
+      return first[0].toUpperCase() + first.slice(1) + " " + relation + " " + prefix;
+    }
+    function neighbours(word) {
+      return links.get(word) || [];
+    }
+    function path(from,to) {
+      const q=[[from]], seen=new Set([from]);
+      while(q.length) {
+        const p=q.shift(), at=p[p.length-1];
+        if(at===to) return p;
+        for(const {to:next} of neighbours(at)) if(!seen.has(next)) {seen.add(next);q.push([...p,next]);}
       }
+      return null;
     }
-    return routes;
+
+    const boards = pairs.map(([start,target]) => ({start, target, par:path(start,target).length-1}));
+
+    // Enumerate loop-free paths breadth first, including all ties at the shortest
+    // distance. The chart compares these with the actual trail, loops included.
+    function alternatives(start,target) {
+      const routes = [], queue = [[start]];
+      for (const route of queue) {
+        if (routes.length >= 8 && route.length > routes[0].length) break;
+        const here = route.at(-1);
+        if (here === target) routes.push(route);
+        else for (const {to} of neighbours(here)) {
+          if (!route.includes(to)) queue.push([...route,to]);
+        }
+      }
+      return routes;
+    }
+
+    function assess(board,trail,level) {
+      const used = trail.length-1, here = trail.at(-1);
+      const limit = {explore:Infinity,classic:board.par+2,expert:board.par}[level];
+      const left = limit-used, remaining = path(here,board.target).length-1;
+      return {used, here, limit, left, remaining, won:remaining===0, ended:remaining===0 || left===0};
+    }
+
+    function today(d = new Date()) {
+      return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-");
+    }
+
+    // Freeze the deck order across devices. Deal each pair once before reversing
+    // direction in the next cycle. Keep the practice puzzles out of the draw.
+    function buildDeck() {
+      const deck = [];
+      let seed = 426;
+      function random() {
+        seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+      for (const a of words) for (const b of words) {
+        if (a >= b || boards.some(({start,target}) =>
+          start === a && target === b || start === b && target === a)) continue;
+        const par = path(a,b).length-1;
+        if (par >= 4) deck.push(random() < .5 ? [a,b,par] : [b,a,par]);
+      }
+      for (let i = deck.length-1; i > 0; i--) {
+        const j = Math.floor(random()*(i+1));
+        [deck[i],deck[j]] = [deck[j],deck[i]];
+      }
+      return deck;
+    }
+    const deck = buildDeck();
+    function url({date,practice} = {}) {
+      const params = new URLSearchParams();
+      if (slug !== "woodland") params.set("map",slug);
+      if (date) params.set("day",date);
+      if (practice) params.set("practice",practice);
+      return params.size ? "?" + params : "./";
+    }
+    function daily(date) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+      const day = Date.parse(date + "T00:00:00Z");
+      if (!Number.isFinite(day) || new Date(day).toISOString().slice(0,10) !== date) return null;
+      const index = Math.floor(day/86400000);
+      const [a,b,par] = deck[((index % deck.length) + deck.length) % deck.length];
+      const reverse = Math.floor(index/deck.length) % 2 !== 0;
+      return {date, start:reverse ? b : a, target:reverse ? a : b, par};
+    }
+
+    function validSave(board, save) {
+      const trail = save?.trail;
+      return Array.isArray(trail) && trail[0] === board.start && save.target === board.target &&
+        trail.length <= board.par+3 && trail.every((word,i) => !i ||
+          (trail[i-1] !== board.target && neighbours(trail[i-1]).some(n => n.to === word))) &&
+        [save.undos,save.hints].every(n => Number.isSafeInteger(n) && n >= 0) &&
+        [save.revealed, save.scouted].every(v => typeof v === "boolean");
+    }
+
+    const count = (n,word) => n + " " + word + (n === 1 ? "" : "s");
+    function stats(save) {
+      return count(save.hints,"hint") + " · " + count(save.undos,"undo") + (save.scouted ? " · Scouted" : "");
+    }
+    function shareText(board, save) {
+      const {used,won,ended} = assess(board,save.trail,"classic");
+      if (!ended && !save.revealed) return "";
+      const result = won ? (used === board.par ? "Shortest route!" : "Made it!") :
+        save.revealed ? "Route revealed" : "Out of steps";
+      return [
+        name + " · " + board.date,
+        result + " " + count(used,"step") + " · Shortest " + board.par,
+        stats(save),
+        "https://wordbocce.davidreinstein.org/woodland/" + url(board)
+      ].join("\n");
+    }
+
+    return {name,slug,words,neighbours,path,boards,alternatives,assess,phrase,fact,today,daily,validSave,stats,shareText,url};
   }
 
-  function assess(board,trail,level) {
-    const used = trail.length-1, here = trail.at(-1);
-    const limit = {explore:Infinity,classic:board.par+2,expert:board.par}[level];
-    const left = limit-used, remaining = path(here,board.target).length-1;
-    return {used, here, limit, left, remaining, won:remaining===0, ended:remaining===0 || left===0};
+  const node = typeof module !== "undefined";
+  const maps = node ? require("./maps") : root.RouteMaps;
+  const woodland = createRoutes(maps.woodland);
+  const headlines = createRoutes(maps.headlines);
+  if (node) module.exports = { ...woodland, headlines };
+  else {
+    root.Woodland = woodland;
+    root.Headlines = headlines;
   }
-
-  const api = {neighbours,path,boards,alternatives,assess};
-  if (typeof module !== "undefined") module.exports = api;
-  else root.Woodland = api;
 })(globalThis);

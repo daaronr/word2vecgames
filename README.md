@@ -17,14 +17,34 @@ The slides in `web/guide.js` score a separate tutorial deal on your current map.
 The optional AI narration in `web/guide/` uses Kokoro (`af_heart`) and loads one clip at a time.
 When changing the examples, check the spoken results against the engine and Playground tests.
 
-## Woodland routes
+## Picture-card routes
 
-[Play Woodland routes](https://wordbocce.davidreinstein.org/woodland/) from Playground.
-Each card follows one reversible relationship. The shortest route sets the step
-limit in Expert. Classic adds two steps and Explore has no limit. At the end,
-compare your trail with the shortest routes and a selection of longer walks.
-This standalone game uses the connections in `web/woodland/routes.js`. Run
-`node tests/woodland.test.js` to verify the puzzles.
+[Woodland Routes](https://wordbocce.davidreinstein.org/woodland/) and
+[Headline Routes](https://wordbocce.davidreinstein.org/woodland/?map=headlines)
+each have a daily puzzle. Pick a card to move along a connection in either
+direction. The daily limit is two steps longer than the shortest route.
+At the end you can compare paths, replay for practice or share a score.
+The shared link opens the same puzzle by date, without the trail.
+
+For a fixed puzzle try [squirrel to butterfly](https://wordbocce.davidreinstein.org/woodland/?practice=1)
+or [Beyoncé to the White House](https://wordbocce.davidreinstein.org/woodland/?map=headlines&practice=1).
+In practice, Classic uses the daily rules, Expert requires a shortest route
+and Explore has no step limit.
+
+The two maps in `web/woodland/maps.js` use hand-written connections. Some
+crossovers come from the [Pulitzer archive](https://www.pulitzer.org/winners/lin-manuel-miranda),
+[White House archive](https://obamawhitehouse.archives.gov/featured-videos/video/2016/03/14/hamilton-white-house/),
+[Academy Awards](https://www.oscars.org/oscars/ceremonies/2013) and
+[NFL](https://www.nfl.com/photos/super-bowl-xlvii-halftime-0ap1000000134538).
+The game runs entirely in the browser. It uses no live news feed.
+
+`web/woodland/routes.js` shuffles eligible pairs deterministically, excluding
+practice pairs and paths under four steps. A local calendar date selects the
+same pair on every device. Each pass through the deck reverses the direction.
+Changing words, links, practice pairs or the shuffle can change old date links.
+Keep the original deck and version the URL and save key before changing them.
+First attempts are saved in local storage by map and date. Replays and practice
+do not overwrite them. Run `node tests/woodland.test.js` to check both decks.
 
 ## Three word sets ("maps of meaning")
 
