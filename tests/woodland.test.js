@@ -100,3 +100,16 @@ for (const map of [woodland,woodland.headlines]) {
   assert(daily("2028-02-29"));
   console.log(map.name,words.size,"words,",boards.length,"practice puzzles,",size,"distinct daily pairs");
 }
+
+// Both games show the same comparison without loading vectors on the Routes page.
+const fs = require("node:fs");
+const data = name => fs.readFileSync(require.resolve("../web/data-sense/" + name));
+const sense = new (require("../web/engine").Space)(data("vocab.txt").toString().split("\n"),
+  new Int8Array(data("vectors.bin")),JSON.parse(data("pools.json")).dim);
+const rank = word => sense.score("hedgehog","mouse",[{word,sign:1}]).rank;
+assert.deepEqual(require("../web/woodland/compare"), {
+  start:sense.survey(sense.row("hedgehog"),"mouse",["hedgehog"],1).rank,
+  woodland:rank("woodland"), worm:rank("worm")
+});
+assert.deepEqual(woodland.path("hedgehog","mouse"),["hedgehog","woodland","mouse"]);
+assert.deepEqual(woodland.path("worm","mouse"),["worm","hedgehog","woodland","mouse"]);

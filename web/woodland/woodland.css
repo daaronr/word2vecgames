@@ -104,3 +104,8 @@ button.primary,button.primary:hover,button[aria-pressed=true] { background:#194e
   .score { text-align:center }
   .news .stop b,.news .choice strong { font-size:16px }
 }
+#compareRoutes { font-size:15px; max-width:72ch }
+#compareRoutes[open] { background:#fffdf7; padding:14px; border-radius:12px }
+#compareRoutes summary { font-size:14px }
+#compareRoutes[open] summary { margin-bottom:10px }
+#compareRoutes ul { margin:8px 0 12px; padding-left:22px }
