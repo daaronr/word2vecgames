@@ -159,6 +159,11 @@ button:disabled { cursor: not-allowed; }
 .court .whatif-label { font: 700 calc(13px * var(--lb, 1)) var(--ui); fill: var(--purple); paint-order: stroke; stroke: var(--gravel); stroke-width: 4px; }
 .court .ball-num { font: 700 11px var(--mono); fill: #fff; }
 .court .measure { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .7; }
+.court .trail { fill: none; stroke-width: 2.2; stroke-linecap: round; opacity: .5; }
+.bowler { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.bowler rect { stroke: none; }
+.bowler .head { fill: var(--ink); stroke: none; }
+.bowler .held { fill: var(--red); stroke: none; }
 .court .puff { fill: none; stroke: var(--chalk); stroke-width: 1.5; }
 
 /* ---------- bench (controls) ---------- */
@@ -299,7 +304,7 @@ button.explain, .pg button.explain {
   padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit;
 }
 .tipbox { position: fixed; z-index: 50; max-width: min(320px, calc(100vw - 16px)); padding: 10px 12px; border-radius: 8px;
-  background: var(--ink); color: var(--wall); font: 400 14px/1.45 var(--ui); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+  white-space: pre-line; background: var(--ink); color: var(--wall); font: 400 14px/1.45 var(--ui); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
 .legend { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
 .log li.head { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); padding-block: 6px; }
 .log li.head .score { font: inherit; }
@@ -533,8 +538,6 @@ button.explain, .pg button.explain {
 .vrow.ball span, .vrow.jack span { font-weight: 500; }
 .vrow.ball { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 /* the token map: token IDs on tiles, word pieces, a tapped tile's neighbourhood */
-.tile .tid { display: block; margin-top: 2px; font: 400 10.5px var(--mono); color: var(--ink-soft); }
-.tile.plus .tid, .tile.minus .tid { color: rgba(255, 255, 255, .8); }
 .tile.piece { font-family: var(--mono); font-weight: 500; }
 .tile.piece::after { content: "piece"; position: absolute; right: 6px; bottom: 4px; font: 400 9.5px var(--ui); letter-spacing: .04em;
   text-transform: uppercase; color: var(--ink-soft); }
@@ -543,7 +546,7 @@ button.explain, .pg button.explain {
   background: color-mix(in srgb, var(--jack) 14%, var(--panel)); border: 1px solid color-mix(in srgb, var(--jack) 45%, transparent); }
 .tokcard p { margin: 0; }
 .tokcard b { font: 500 13.5px var(--mono); }
-@media (max-width: 859px) { .play .tile .tid { display: none; } .tokcard { font-size: 13px; padding: 6px 8px; } .tokcard .long { display: none; } }
+@media (max-width: 859px) { .tokcard { font-size: 13px; padding: 6px 8px; } .tokcard .long { display: none; } }
 .meaning { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
 .meaning li { display: grid; grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); gap: 10px; align-items: baseline; }
 .meaning b, .meaning-out b { font: 500 13.5px var(--mono); overflow-wrap: anywhere; }
@@ -805,7 +808,7 @@ button.explain, .pg button.explain {
 #helpDismiss { margin-left: auto; }
 #help details { font-size: 16px; }
 #help details p { margin-top: 8px; }
-.coach.intro button { font-size: 15px; padding: 10px 12px; }
+.coach.intro button:not(.explain) { font-size: 15px; padding: 10px 12px; }
 #tour {
   width: 590px; max-width: calc(100% - 16px); max-height: calc(100dvh - 24px);
   color: var(--ink); background: var(--panel); overflow: hidden;
@@ -850,6 +853,15 @@ button.explain, .pg button.explain {
 }
 .tour-track::before { border: 2px dashed var(--chalk); background: var(--board); }
 .tour-track::after { left: 100%; margin-left: 24px; background: var(--jack); width: 18px; height: 18px; }
+.tour-bowler { position: absolute; left: -46px; bottom: 2px; width: 28px; height: 45px; }
+.tour-bowler .bowler { stroke: var(--chalk); }
+.tour-bowler .head { fill: var(--chalk); }
+.tour-compass { width: min(260px, 100%); height: auto; }
+.tour-compass path { fill: none; stroke: var(--chalk); stroke-width: 3; }
+.tour-compass marker path { fill: var(--chalk); stroke: none; }
+.tour-compass path.sum { stroke: var(--jack); stroke-dasharray: 6 5; }
+.tour-compass text { fill: var(--chalk); font: 700 16px var(--ui); }
+.tour-compass text.sum { fill: var(--jack); }
 .tour-ball { background: #da362d; animation: tour-roll .7s ease-out; }
 .tour-track::after, .tour-ball { box-shadow: inset -3px -4px 3px #0003, inset 3px 3px 3px #fff5; }
 @keyframes tour-roll { from { left: 0; } }
@@ -874,6 +886,7 @@ button.explain, .pg button.explain {
   #tour table { font-size: 14px; }
   .tour-note { font-size: 13px; }
   .tour-demo { padding: 12px; font-size: 18px; }
+  .tour-compass { width: 225px; }
   .tour-ends { font-size: 15px; }
   .tour-ends b { font-size: 17px; }
 }

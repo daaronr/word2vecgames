@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap">
 <!-- bump ?v= when these files change, so browsers don't pair new HTML with cached old scripts -->
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 <!-- discoverability tags added by seo_kit.py -->
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -95,7 +95,8 @@
     <p id="helpMapIntro" hidden>In Playground you make two picks. First compare the things themselves. Then predict which name the featured language map puts closer to the target. In Free play you can change the choices and compare the scores straight away.</p>
     <h3>On the court</h3>
     <ol>
-      <li>Every throw starts at the dashed circle. On the <span id="helpMap">word map</span>, try to get your ball as close as you can to the yellow target, or <b>jack</b>.</li>
+      <li>A computer has put thousands of words on a <span id="helpMap">map</span>. The closer two words are in meaning and use, the closer they sit. Try to get your ball as close as you can to the yellow target, or <b>jack</b>.</li>
+      <li><b>Every throw starts from the same word</b>, at the dashed circle where the bowler stands. Your next throw doesn’t carry on from where the last ball stopped. To build on a throw you like, tap <b>build on it</b> beside it, then add or change a tile.</li>
       <li><b>What would you swap?</b> <span id="helpStrategy"></span></li>
       <li>Tap a tile once to <b>add</b> (+), twice to <b>subtract</b> (−), a third time to remove it. Choose up to three, then tap <b>Throw</b>.
         <div class="eg" id="helpExample">hat + foot − head → shoe</div></li>
@@ -118,7 +119,8 @@
     <p>Or predict which throw wins in <button class="linkish" id="helpPredict" type="button">Call the shot</button>. Compare the same throws on all three maps.</p>
     <details>
       <summary>Why does adding words work?</summary>
-      <p>The game stores each word as a long list of numbers: its position on a map of meaning. Words with similar meanings get similar lists. A throw adds and subtracts those lists, so the ball moves through meaning.</p>
+      <p>Think of a compass. Go north, then west, and you end up to the northwest. Each word is a push in some direction, too. This map just has a lot more directions.</p>
+      <p>The game stores each word as a long list of numbers: its position on the map. Words with similar meanings get similar lists. A throw adds and subtracts those lists. Nobody chose the numbers by hand. A computer worked them out, mostly from how people use words.</p>
       <p>You can choose which map the game uses: <button class="linkish" id="helpWords" type="button">common sense, raw text, or a real AI's tokens</button>.</p>
     </details>
     <details>
@@ -192,14 +194,14 @@
   </div>
 </dialog>
 
-<script src="engine.js?v=22"></script>
+<script src="engine.js?v=23"></script>
 <script src="net.js?v=21"></script>
 <script src="tokens.js?v=21"></script>
 <script src="playground.js?v=6"></script>
-<script src="guide.js?v=2"></script>
+<script src="guide.js?v=3"></script>
 <script src="woodland/art.js?v=1"></script>
 <script src="woodland/compare.js?v=1"></script>
-<script src="app.js?v=26"></script>
+<script src="app.js?v=27"></script>
 <script src="https://hypothes.is/embed.js" async></script>
 </body>
 </html>

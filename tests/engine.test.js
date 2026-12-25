@@ -169,8 +169,26 @@ assert(f0 > 20 && f1 < f0 && f2 === 1, `token tutorial ranks ${f0} → ${f1} →
 assert.deepStrictEqual([tut1.near[0], tut1.rank], ["ship", 7]);
 assert.deepStrictEqual([sense.score("hat", "shoe", [{ word: "foot", sign: 1 }]).near[0], h1], ["toe", 5]);
 assert.deepStrictEqual([tok.score(T("farmer"), T("fisherman"), [{ word: T("fish"), sign: 1 }]).near[0], f1], [T("fisherman"), 3]);
-for (const key of ["sense", "text", "tokens", "maps", "round"]) {
-  const clips = key === "round" ? [key] : [1, 2, 3, 4].map(n => key + "-" + n);
+// Slide 1 says spelling doesn't matter: the first pair is far closer than the lookalikes (WORD_SETS[..].tut.close).
+for (const [sp, w, near, lookalike] of [[sense, "shoe", "boot", "shove"], [space, "plane", "jet", "plan"]]) {
+  const rank = (x) => sp.survey(sp.row(w), x, [w], 1).rank;
+  assert(rank(near) <= 10 && rank(lookalike) > 1000, `${w}: ${near} #${rank(near)}, ${lookalike} #${rank(lookalike)}`);
+}
+// The map tip makes the same claim on every map.
+for (const [sp, k] of [[sense, (w) => w], [space, (w) => w], [tok, T]]) assert(sp.sim(k("shoe"), k("boot")) > sp.sim(k("shoe"), k("shove")));
+// Practice hints (add one tile, subtract another) always help on a sample of deals.
+for (const [sp, pl, explain] of [[sense, sensePools, EXPLAIN], [space, pools, 0], [tok, tokPools, EXPLAIN]]) {
+  for (let i = 0; i < 12; i++) {
+    const d = B.deal(sp, pl, "hint" + i, { explain }), { add, sub } = B.hint(sp, d.start, d.target, d.hand);
+    const before = sp.survey(sp.row(d.start), d.target, [d.start], 1).rank;
+    const after = sp.score(d.start, d.target, [{ word: add, sign: 1 }, { word: sub, sign: -1 }]).rank;
+    assert(after < before, `hint ${d.start} + ${add} − ${sub} → ${d.target}: ${before} → ${after}`);
+    // Its wording: each tile really does sit closer to the word the hint names.
+    assert(sp.sim(add, d.target) > sp.sim(add, d.start) && sp.sim(sub, d.start) > sp.sim(sub, d.target));
+  }
+}
+for (const key of ["sense", "text", "tokens", "maps", "round", "compass"]) {
+  const clips = ["round", "compass"].includes(key) ? [key] : [1, 2, 3, 4].map(n => key + "-" + n);
   for (const clip of clips) assert(fs.statSync(path.join(D, "../guide", clip + ".mp3")).size > 0);
 }
 for (const w of ["boat", "fish", "tractor", "farm", "net", "field"]) assert(tok.has(T(w)), `token tutorial word ${w}`);

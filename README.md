@@ -16,6 +16,8 @@ Choose **Play with voice** for automatic playback or use Back and Next to read a
 The slides in `web/guide.js` score a separate tutorial deal on your current map.
 The optional AI narration in `web/guide/` uses Kokoro (`af_heart`) and loads one clip at a time.
 When changing the examples, check the spoken results against the engine and Playground tests.
+`tools/build_guide_audio.py` records the clips listed in `tools/guide_script.json`
+(the first slide on each map and the compass slide so far).
 
 ## Picture-card routes
 
@@ -85,8 +87,11 @@ are active on the token map). An online room uses the host's set.
 
 - **Daily**: one court per day, the same for everyone. Four balls; the best
   counts. Copy an emoji summary to share.
-- **Practice** offers endless freshly dealt courts. In solo play, **Edit best**
-  copies the best throw back to the rack so you can change one tile or sign.
+- **Practice** offers endless freshly dealt courts, with a **Hint** that names one
+  tile to add and one to subtract (`hint()` in `engine.js`). In solo play, **Edit best**
+  or **build on it** beside any throw copies its tiles back to the rack so you can
+  add or change one. Every throw starts from the start word: the bowler on the court
+  stands there, and a faint trail runs from there to each ball.
 - **[Call the shot](https://wordbocce.davidreinstein.org/#predict)** is a
   five-question prediction game under Practice. Pick the better of two throws
   that differ by one tile. **Compare maps** scores the same pair across all
@@ -131,6 +136,8 @@ are active on the token map). An online room uses the host's set.
   and next steps for teaching how AI works: `docs/learning-ai.md`.
 
 **Why?** replays the throw with each tile omitted in turn (`Space.withoutEach`).
+Hover over it (or focus it with the keyboard) for a short version, including which
+end of the court each tile leans to. Click or tap for the full breakdown.
 Each replay uses the usual exclusions, so a dropped tile can enter the ranking.
 These effects depend on the other tiles. The separate similarity breakdown
 (`Space.explainThrow`) shows additive shares and the vector strips show the

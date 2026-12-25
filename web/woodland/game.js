@@ -132,10 +132,15 @@
     hint = revealed = false;
     render("heading");
   }
+  // New stops first, so going back never looks like the obvious next step.
+  function onwardFirst(here) {
+    const links = neighbours(here), fresh = n => !trail.includes(n.to);
+    return [...links.filter(fresh), ...links.filter(n => !fresh(n))];
+  }
   function card(here,{to,relation}) {
     const node = button(art(to), () => move(to), "choice");
     node.append(el("span","fact", fact(here,relation,to), el("strong","",to)));
-    if (trail.includes(to)) node.append(el("small","visited","Visited"));
+    if (trail.includes(to)) node.append(el("small","visited",to === trail.at(-2) ? "Back the way you came" : "Visited"));
     if (scout) {
       const onward = neighbours(to).map(n=>n.to).filter(w=>w!==here);
       node.append(el("small","scout","Next • " + (onward.join(", ") || "back only")));
@@ -156,7 +161,7 @@
     const previous = trail.at(-2);
     const sentence = fact(previous,neighbours(previous).find(n=>n.to===here).relation,here) + here + ".";
     if (expert) return sentence;
-    if (remaining > left) return "Too far to finish with the steps left. Undo a move or finish to see the forks.";
+    if (remaining > left) return "You can’t reach " + map.phrase(target) + " in the steps left. Undo takes back a move and its step.";
     const delta = path(previous,target).length-1-remaining;
     return sentence + (delta > 0 ? " One step closer." : delta < 0 ? " One step farther away." : " Just as far as before.");
   }
@@ -199,9 +204,9 @@
     if (!over) {
       const note = el("p","note",status(state,expert));
       note.setAttribute("role","status");
-      content.append(note,el("div","choices",...neighbours(here).map(n=>card(here,n))));
+      content.append(note,el("div","choices",...onwardFirst(here).map(n=>card(here,n))));
       if (!expert) {
-        const back = button("Undo",undo);
+        const back = button("Undo",undo,state.remaining > left ? "primary" : "");
         back.disabled = !used;
         const look = button(scout ? "Hide next stops" : "Scout ahead",()=>{
           scout = !scout;

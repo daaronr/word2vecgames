@@ -216,6 +216,13 @@
       : space.sim(t.word, start) >= threshold && space.sim(t.word, start) > space.sim(t.word, target)));
   }
 
+  /** The tile that leans most to the jack (worth adding) and the one that leans most to the start (worth subtracting). */
+  function hint(space, start, target, hand) {
+    const lean = (w) => space.sim(w, target) - space.sim(w, start);
+    const byLean = hand.filter((w) => space.has(w)).sort((a, b) => lean(b) - lean(a));
+    return { add: byLean[0], sub: byLean[byLean.length - 1] };
+  }
+
   function dealOnce(space, pools, seed) {
     const R = rng(seed);
     const targets = pools.targets.filter((w) => space.has(w));
@@ -542,7 +549,7 @@
     return { start, target, balls };
   }
 
-  const api = { MAX_TILES, HAND_SIZE, related, explainable, rng, hashSeed, Space, Terrain, deal, courtBasis, tier, load,
+  const api = { MAX_TILES, HAND_SIZE, related, explainable, rng, hashSeed, Space, Terrain, deal, hint, courtBasis, tier, load,
     roundResult, shots, shotPair };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Bocce = api;

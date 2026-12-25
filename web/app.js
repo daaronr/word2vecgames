@@ -15,7 +15,7 @@
       dailySeed: "daily-sense-", dailyKey: "daily-sense:", retired: "retired_sense",
       credit: "Words: ConceptNet Numberbatch 19.08 (CC BY-SA 4.0), everyday words only.",
       // hat → shoe: 249th → "+ foot" 5th → "+ foot − head" 1st
-      tut: { start: "hat", target: "shoe", add: "foot", sub: "head", hand: ["hand", "foot", "sock", "head", "walk", "cap"],
+      tut: { start: "hat", target: "shoe", close: ["shoe", "boot", "shove"], add: "foot", sub: "head", hand: ["hand", "foot", "sock", "head", "walk", "cap"],
         analogy: "A shoe is a bit like a hat that you wear on your foot.",
         second: "You wear a hat on your head and a shoe on your foot. Keep the idea of something you wear, but swap head for foot." },
     },
@@ -24,7 +24,7 @@
       dailySeed: "daily-", dailyKey: "daily:", retired: "retired", vectorsFile: window.WORD_BOCCE_VECTORS,
       credit: "Words: GloVe 6B, 100 dimensions (public domain).",
       // boat → plane: 30th → "+ sky" 7th → "+ sky − water" 1st
-      tut: { start: "boat", target: "plane", add: "sky", sub: "water", hand: ["road", "sky", "fish", "water", "island", "engine"],
+      tut: { start: "boat", target: "plane", close: ["plane", "jet", "plan"], add: "sky", sub: "water", hand: ["road", "sky", "fish", "water", "island", "engine"],
         analogy: "A plane is a bit like a boat that travels through the sky.",
         second: "Boats and planes both carry people. To turn a boat into a plane, try swapping water for sky." },
     },
@@ -182,7 +182,8 @@
     par: "Par is a score to aim for. The game ranks up to 50 fixed-tile throws with the highest similarity, favouring clear word links on the Common sense and AI tokens maps. You can beat it. Progress measures distance on the court, where moving from 100th to 10th covers as much ground as 10th to 1st.",
     rings: "Each ring is a rank boundary. Inside the ‘top 10’ ring, the jack is among the 10 words closest to your ball; inside ‘top 100’, among the closest 100; and so on. One ring inward means dividing the rank by ten.",
     playground: "A map is a rule for deciding what counts as close. The first row measures colours, animal traits or city distances. The other rows compare positions learned from language. Common sense includes everyday facts, Raw text uses writing, and AI tokens uses text pieces from GPT-2.",
-    map: "Think of a map where “shoe” is close to “sock” because people use them in similar ways. Each position is a list of numbers. Adding or subtracting tiles changes those numbers. The court shows a simplified view of how close you got to the target.",
+    map: "Close means close in meaning and use. Spelling doesn’t matter: “shoe” is closer to “boot” than to “shove”. Nobody placed the words by hand. A computer worked out the positions, mostly from how people use words in huge amounts of text. A word gets one spot for all its meanings, so “shop” the place and “shop” the verb share one.",
+    start: "You throw from here every time, like a bowler at the line. Your next throw won’t start from where the last ball stopped, and earlier throws don’t affect it. To carry on from a ball you like, tap “build on it” beside that throw. Its tiles go back in your hand so you can add or change one.",
     near: "Your ball can stop between words. The game labels it with a nearby word, like a landmark. Your score is where the target ranks from that spot. The label can skip close copies like “boats” after “boat”, but they still count in the ranking. Each new throw starts back at the original word.",
     party: "Everyone plays the same court at once, three balls each. When every ball is thrown, the player with the ball nearest the jack wins the round and scores a point for each of their balls that beats everyone else's best.",
     versus: "Whoever is farther from the jack throws next. When both sides are out of balls, the side with the closest ball wins the round and scores one point for every ball closer than the other side's best.",
@@ -207,7 +208,7 @@
     if (tipBox.parentNode !== host) host.append(tipBox);
     tipFor = el;
     el.setAttribute("aria-describedby", tipBox.id);
-    tipBox.textContent = el.dataset.tip;
+    tipBox.textContent = el.tipText ? el.tipText() : el.dataset.tip;
     tipBox.hidden = false;
     const r = el.getBoundingClientRect();
     const w = tipBox.offsetWidth, ht = tipBox.offsetHeight;
@@ -235,7 +236,10 @@
     if (el) { e.preventDefault(); if (e.detail && pressedTip === el && tipFor === el) hideTip(); else showTip(el); }
     else if (!tipBox.contains(e.target)) hideTip();
   });
-  document.addEventListener("focusin", (e) => { if (e.target.dataset && e.target.dataset.tip) showTip(e.target); });
+  document.addEventListener("focusin", (e) => {
+    // A "why?" link opens a dialog, which hands focus back on closing: only show its tip for keyboard focus.
+    if (e.target.tipText ? e.target.matches(":focus-visible") : e.target.dataset && e.target.dataset.tip) showTip(e.target);
+  });
   document.addEventListener("focusout", (e) => { if (e.target === tipFor) hideTip(); });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && tipFor) { e.preventDefault(); hideTip(); }
@@ -367,7 +371,7 @@
     }
     const b = landed[0];
     const lead = b.rank < end.startRank
-      ? `Closer! Your ball stopped near “${b.near[0]}”. “${T.target}” went from the ${ordinal(end.startRank)} nearest ${noun()} to the ${ordinal(b.rank)}. A perfect throw makes it 1st. `
+      ? `Closer! Your ball stopped near “${b.near[0]}”, but your next throw starts from “${T.start}” again. “${T.target}” went from the ${ordinal(end.startRank)} nearest ${noun()} to the ${ordinal(b.rank)}. A perfect throw makes it 1st. `
       : `Your ball stopped near “${b.near[0]}”. `;
     if (!inRack(A)) return { text: lead + `${T.second} First tap “${A}” again.`, tile: A };
     if (inRack(A).sign < 0) return { text: fixSign(A), tile: A };
@@ -483,14 +487,16 @@
     svg.append(s("text", { class: "foul-label", x: 20, y: SY + 42 }, "foul line"));
 
     const measure = s("g", {});
+    const trails = s("g", {});
     const ghosts = s("g", {});
     const balls = s("g", {});
     const labels = s("g", {});
     const mapLayer = s("g", { class: "map" });
     svg.append(mapLayer, measure, ghosts);
 
-    // start ball (ghost) and jack
+    // the start: a dashed circle with a bowler standing by it all round, since every throw begins here
     const st = toXY({ theta: 0 }, end.startRank);
+    svg.append(trails, bowler({ transform: `translate(${(st.x - 27).toFixed(1)} ${(st.y + 13).toFixed(1)})`, "data-tip": TIPS.start }));
     svg.append(s("circle", { cx: st.x, cy: st.y, r: 12, style: "fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3" }));
     svg.append(balls);
     svg.append(s("ellipse", { cx: JX + 2, cy: JY + 7, rx: 8, ry: 3, style: "fill:#000;opacity:.18" }));
@@ -501,9 +507,9 @@
 
     // Everything drawn claims a box, so later words can avoid it (see placeText).
     const boxes = [textBox(JX, JY - 18 * labelBoost, end.target, 24 * labelBoost, "middle", 0.66), circleBox(JX, JY, 10),
-      circleBox(st.x, st.y, 13)];
+      circleBox(st.x, st.y, 13), { x1: st.x - 38, x2: st.x - 13, y1: st.y - 29, y2: st.y + 14 }];
     for (const el of rings.querySelectorAll(".ring-label")) boxes.push(textBox(+el.getAttribute("x"), +el.getAttribute("y"), el.textContent, 9.5, "start", 0.62));
-    courtEls = { svg, measure, ghosts, balls, labels, end, boxes, labelled: [] };
+    courtEls = { svg, measure, trails, ghosts, balls, labels, end, boxes, labelled: [] };
     const shown = end.balls.filter((b) => !b.pending);
     for (const b of shown) drawBall(b);
     // Reserve the landed balls before placing the start label. A small change in rank
@@ -516,6 +522,15 @@
     if (end.whatIf) drawWhatIf(end);
     if (mapShown(end)) drawMap(end, mapLayer);
     return svg;
+  }
+
+  /** A little bowler, feet at (0, 0), about 40 units tall, with a ball held out to the right. */
+  function bowler(attrs) {
+    return s("g", { class: "bowler", ...attrs },
+      s("rect", { x: -11, y: -42, width: 25, height: 43, fill: "transparent" }), // easier to hover and tap
+      s("circle", { class: "head", cx: 0, cy: -36, r: 5 }),
+      s("path", { d: "M0 -30 V-14 M0 -14 L-6 0 M0 -14 L6 0 M0 -26 L-7 -18 M0 -26 L9 -21" }),
+      s("circle", { class: "held", cx: 11, cy: -20, r: 3.6 }));
   }
 
   // ---------- court label layout ----------
@@ -590,7 +605,15 @@
     g.append(s("text", { class: "ball-num", "text-anchor": "middle", y: 4 }, String(b.n)));
     return g;
   }
+  /** The path a ball took. Every path starts at the dashed circle, as every throw does. */
+  function drawTrail(b) {
+    const from = toXY({ theta: 0 }, courtEls.end.startRank), to = toXY(b.place, b.rank);
+    const cx = (from.x + to.x) / 2 + (to.x - from.x) * 0.36, cy = (from.y + to.y) / 2; // the curve animateBall rolls along
+    courtEls.trails.append(s("path", { class: "trail", style: `stroke:var(--${b.side})`,
+      d: `M${from.x.toFixed(1)} ${from.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}` }));
+  }
   function drawBall(b) {
+    drawTrail(b);
     const { x, y } = toXY(b.place, b.rank);
     const g = ballNode(b);
     g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
@@ -609,7 +632,8 @@
     const m = courtEls.measure;
     m.replaceChildren();
     const best = bestBall(end);
-    if (!best) return;
+    // Solo, wait for the end of the round: a line from ball to jack looks like the next throw's path.
+    if (!best || (SOLO.includes(end.kind) && !end.done)) return;
     const { x, y } = toXY(best.place, best.rank);
     m.append(s("line", { class: "measure", x1: JX, y1: JY, x2: x, y2: y }));
   }
@@ -781,12 +805,14 @@
       h("span", { class: "to", title: "the jack (target word)" }, end.target),
       h("span", { class: "caption" },
         end.kind === "tutorial" ? "Follow the highlighted steps to make the yellow target the closest word." :
+          end.balls.length && !end.done ? ["Your next throw starts from ", h("b", {}, end.start), " again, not from where a ball stopped. ", tip("start", "where throws start"), " "] :
           "Aim for yellow. Tap once for +, twice for −, again to remove. Pick up to three tiles, then Throw. ",
         end.kind !== "tutorial" && h("button", { class: "linkish", type: "button", onclick: () => guide.open() }, "Watch the slides")),
       h("span", { class: "caption small" },
-        `At the start, ${q(end.target)} ranks ${ordinal(end.startRank)}. Aim for 1st. `, tip("rank", "rank")),
+        `At the start, ${q(end.target)} ranks ${ordinal(end.startRank)}. Aim for 1st. `, tip("rank", "rank"),
+        !end.balls.length && [` Every throw starts from ${q(end.start)}. `, tip("start", "where throws start")]),
       asTokens(end) && h("span", { class: "caption small toks-line" }, "As GPT-2 tokens: ",
-        tokenChips(" " + end.start, true), " → ", tokenChips(" " + end.target, true)));
+        tokenChips(" " + end.start), " → ", tokenChips(" " + end.target)));
   }
 
   function renderBench(end) {
@@ -815,7 +841,8 @@
     if (end.kind === "tutorial" && end.intro) {
       bench.append(h("div", { class: "play" }, h("div", { class: "coach intro" },
         h("p", {}, h("b", {}, `Can you turn ${q(end.start)} into ${q(end.target)}?`)),
-        h("p", {}, "On the ", explain("map", "word map"), ", related words sit close together. Use tiles to move towards yellow. Aim for #1, where the target is closest to your ball."),
+        h("p", {}, "A computer has put thousands of ", noun() + "s", " on a ", explain("map", "map"), ". The closer they are in meaning and use, the closer they sit. Can you guess how it thinks?"),
+        h("p", {}, "You throw from ", h("b", {}, end.start), ". Add and subtract words to push your ball towards yellow. Aim for #1, where the target is closest to your ball."),
         h("p", {}, "Watch the example with optional narration, or play it yourself with hints."),
         h("div", { class: "row" },
           h("button", { class: "primary", type: "button", "data-key": "tut-slides", onclick: () => guide.open() }, "Watch the slides"),
@@ -832,14 +859,10 @@
       // rack
       const rack = h("div", { class: "rack", "aria-live": "polite" }, h("span", { class: "base" }, wordFace(end, end.start)));
       if (!end.rack.length) {
-        const best = ["daily", "practice", "puzzle"].includes(end.kind) && bestBall(end);
+        const best = SOLO.includes(end.kind) && bestBall(end);
         if (best && !busy) {
-          rack.append(h("button", { type: "button", class: "linkish", "data-key": "edit-best", onclick: () => {
-            end.rack = best.tiles.map((t) => ({ ...t }));
-            const wild = end.rack.find((t) => !end.hand.includes(t.word));
-            if (wild) end.wildWord = wild.word;
-            setStatus("Change a tile or tap its sign to flip it. Your best ball stays on the court.");
-          } }, `Edit best (${rankLabel(best.rank)})`));
+          rack.append(h("button", { type: "button", class: "linkish", "data-key": "edit-best", onclick: () => buildOn(end, best) },
+            `Edit best (${rankLabel(best.rank)})`));
         } else rack.append(h("span", { class: "hint" }, "tap tiles below"));
       }
       for (const t of end.rack) {
@@ -856,15 +879,15 @@
         end.kind !== "tutorial" && h("button", { class: "ghost", type: "button", "data-key": "clear", disabled: busy || !end.rack.length,
           onclick: () => { end.rack = []; setStatus(""); render(); } }, "Clear"),
         end.kind === "practice" && h("button", { class: "ghost", type: "button", "data-key": "redeal",
-          disabled: busy, onclick: () => { ends.practice = dealPractice(); setStatus(""); render(); } }, "Deal a new court"),
-        end.kind === "puzzle" && h("button", { class: "ghost", type: "button", "data-key": "hint",
-          onclick: () => { end.showHint = true; render(); } }, "Hint"),
+          disabled: busy, onclick: () => { ends.practice = dealPractice(); setStatus(""); render(); } }, "New court"),
+        (end.kind === "puzzle" || end.kind === "practice") && h("button", { class: "ghost", type: "button", "data-key": "hint", disabled: busy,
+          onclick: () => { end.showHint = true; statusMsg = { text: "", warn: false }; render(); } }, "Hint"),
         end.kind === "puzzle" && h("button", { class: "ghost", type: "button", "data-key": "back",
           onclick: () => { ends.puzzle = null; render(); } }, "All puzzles")));
       if (!tut) {
         const why = statusMsg.why && end.balls.includes(statusMsg.why) ? statusMsg.why : null;
         play.append(h("div", { class: `status ${statusMsg.warn ? "warn" : ""}`, role: "status" },
-          end.kind === "puzzle" && end.showHint && !statusMsg.text ? "Hint: " + end.puzzle.hint : statusMsg.text,
+          end.showHint && !statusMsg.text ? hintFor(end) : statusMsg.text,
           why && " ", why && whyButton(end, why, "Why?")));
       }
 
@@ -879,7 +902,7 @@
           "aria-pressed": inRack ? "true" : "false", disabled: busy || botTurn || (end.kind === "tutorial" && !wanted),
           "aria-label": inRack ? `${w}, ${inRack.sign > 0 ? "added" : "subtracted"}` : w,
           onclick: () => cycleTile(end, w) },
-          wordFace(end, w), SET().tokens && tokenId(w) != null ? h("small", { class: "tid" }, "#" + tokenId(w)) : null,
+          wordFace(end, w),
           h("span", { class: "sign", "aria-hidden": "true" }, inRack ? signChar(inRack.sign) : "")));
       }
       if (end.wild) {
@@ -894,7 +917,7 @@
       } else if (end.kind !== "tutorial") {
         play.append(h("p", { class: `hand-help ${tokenView ? "on" : ""}` },
           h("span", { class: "help-text" }, tokenView
-            ? "AI tokens: how GPT-2 reads each word (␣ is a space; numbers are token IDs). The court still uses whole words. "
+            ? "AI tokens: how GPT-2 reads each word (␣ is a space). The court still uses whole words. "
             : end.balls.length ? "Try changing just one tile. Tap a sign in your throw to flip it. " :
               "Start with one tile that reminds you of the jack. You can reuse it on your next throw. "),
           h("button", { class: "linkish", type: "button", "data-key": "tokview", "aria-pressed": String(tokenView), onclick: () => setTokenView(!tokenView) },
@@ -912,6 +935,27 @@
     }
     bench.append(renderLog(end));
     return bench;
+  }
+
+  const SOLO = ["daily", "practice", "puzzle"];
+  /** Put a thrown ball's tiles back in the rack, so the next throw can carry on from that one. */
+  function buildOn(end, ball) {
+    if (busy || end.done) return;
+    end.rack = ball.tiles.map((t) => ({ ...t }));
+    const wild = end.rack.find((t) => !end.hand.includes(t.word));
+    if (wild) end.wildWord = wild.word;
+    setStatus((end.rack.length < B.MAX_TILES ? "Add another tile, or tap a sign to flip it." : "Swap a tile, or tap a sign to flip it.") +
+      ` Ball ${ball.n} stays on the court.`);
+  }
+  /**
+   * Practice hint: the tile that leans most to the jack, and the one that leans most to the start.
+   * Adding one and subtracting the other improved the rank in every sample deal we tried
+   * (tests/engine.test.js), though it's rarely the best throw.
+   */
+  function hintFor(end) {
+    if (end.puzzle) return "Hint: " + end.puzzle.hint;
+    const { add, sub } = B.hint(G.space, end.start, end.target, end.hand);
+    return `Hint: ${q(add)} sits closer to ${q(end.target)}, so try adding it. ${q(sub)} sits closer to ${q(end.start)}, so try subtracting it.`;
   }
 
   function renderWildForm(end) {
@@ -950,8 +994,10 @@
         h("span", { class: `ballmark ${b.side}`, "aria-hidden": "true" }, String(b.n)),
         h("span", { class: "eq" }, who && h("b", { class: "who" }, who),
           hidden ? h("span", { class: "near" }, "words hidden until the round ends ") : eqText(end.start, b.tiles) + " ",
-          h("span", { class: "near" }, "→ by ", explain("near", b.near[0])),
-          !hidden && " ", !hidden && whyButton(end, b, "why?")),
+          h("span", { class: "near" }, "→ stopped near ", explain("near", b.near[0])),
+          !hidden && " ", !hidden && whyButton(end, b, "why?"),
+          SOLO.includes(end.kind) && !end.done && [" ", h("button", { class: "linkish why", type: "button", "data-key": "build-" + b.n, disabled: busy,
+            "aria-label": `Build on ball ${b.n}`, onclick: () => buildOn(end, b) }, "build on it")]),
         h("span", { class: "score" }, h("b", {}, `#${b.rank.toLocaleString()}`),
           h("small", { class: "tierlabel", "data-tip": TIPS.tiers, tabindex: "0" }, t.label),
           h("small", { class: "sim", "data-tip": TIPS.similarity, tabindex: "0" }, `similarity ${fmt(b.sim)}`))));
@@ -988,8 +1034,29 @@
         `The ball is the start word plus the added words minus the subtracted ones, scaled back to a standard length. The more its pattern matches the jack's, the higher the similarity.`),
       h("div", { class: "vrows" }, rows.map(([label, v, cls]) => h("div", { class: `vrow ${cls}` }, h("span", {}, label), vecStrip(v, top)))));
   }
+  /** What one tile did to the rank, and which end of the court it leans to when that fits the result. */
+  function tileEffect(end, ball, i) {
+    const { ex, omissions } = readThrow(end, ball);
+    const { tile, rank } = omissions[i], { toJack, toStart } = ex.parts[i + 1];
+    const label = rank > ball.rank ? "helped" : rank < ball.rank ? "hurt" : "left the rank unchanged";
+    const start = q(end.start), jack = q(end.target);
+    const nearJack = `It sits closer to ${jack} than to ${start}`, nearStart = `It sits closer to ${start} than to ${jack}`;
+    let reason = "";
+    if (label === "helped") reason = tile.sign > 0 ? toJack > toStart && nearJack + "." : toStart > toJack && nearStart + ", so taking it away moved you off the start.";
+    if (label === "hurt") reason = tile.sign > 0 ? toStart > toJack && nearStart + ", so it held you back." : toJack > toStart && nearJack + ", so taking it away pushed you off target.";
+    return { label, reason: reason || "" };
+  }
+  function whySummary(end, ball) {
+    const { omissions } = readThrow(end, ball);
+    return omissions.map(({ tile, rank }, i) => {
+      const { label, reason } = tileEffect(end, ball, i);
+      return `${signChar(tile.sign)} ${tile.word} ${label}${rank === ball.rank ? "" : ` (${rankLabel(rank)} without it, ${rankLabel(ball.rank)} with it)`}. ${reason}`.trim();
+    }).join("\n") + "\nClick for more.";
+  }
   function whyButton(end, ball, label) {
-    return h("button", { class: "linkish why", type: "button", onclick: (e) => { e.stopPropagation(); openWhy(end, ball); } }, label);
+    const b = h("button", { class: "linkish why", type: "button", "data-tip": "", onclick: (e) => { e.stopPropagation(); hideTip(); openWhy(end, ball); } }, label);
+    b.tipText = () => whySummary(end, ball);
+    return b;
   }
   function openWhy(end, ball) {
     const { ex, omissions, leaders } = readThrow(end, ball);
@@ -1004,12 +1071,12 @@
         ball.rank === 1 ? "Bacio! Nothing finished ahead of it." :
           `${leaders.slice(0, ball.rank - 1).map(q).join(", ")} finished ahead of it.`),
       h("h3", {}, "What if you left one tile out?"),
-      h("ul", { class: "why-edits" }, omissions.map((without) => {
+      h("ul", { class: "why-edits" }, omissions.map((without, i) => {
         const { tile, rank } = without;
-        const label = rank > ball.rank ? "helped" : rank < ball.rank ? "hurt" : "left the rank unchanged";
+        const { label, reason } = tileEffect(end, ball, i);
         return h("li", {}, h("b", {}, `${signChar(tile.sign)} ${tile.word}`), ` ${label}. `,
           rank === ball.rank ? `Both throws rank ${rankLabel(rank)}.` :
-            `Without it, ${rankLabel(rank)}. With it, ${rankLabel(ball.rank)}.`, tradeoff(without, ball));
+            `Without it, ${rankLabel(rank)}. With it, ${rankLabel(ball.rank)}.`, reason && " " + reason, tradeoff(without, ball));
       })),
       h("p", { class: "hint" }, "Each replay keeps the other tiles fixed. Rank counts every rival ahead of the jack, plus one. The start and the tiles used in that replay sit out."),
       h("details", {}, h("summary", {}, `How the similarity adds up (${fmt(ball.sim)})`),
@@ -1136,6 +1203,7 @@
       h("ul", {},
         h("li", {}, "Add words that point toward the jack."),
         h("li", {}, "Subtract words that drag you back toward the start."),
+        h("li", {}, "Every throw starts from the same word. Tap “build on it” to carry on from a throw you like."),
         h("li", {}, "You get four balls. Your best one counts.")),
       h("p", {}, "Try changing one tile at a time. Tap Why? to see which tiles improved your rank. At the end you’ll see par, a strong throw you might beat."),
       h("div", { class: "row" },
@@ -1378,7 +1446,7 @@
     statusMsg = { text: ball.rank === 1
       ? `Bacio! ${q(end.target)} is the nearest ${noun()} to ball ${ball.n}.`
       : `${verdict} ${q(end.target)} ranks ${ordinal(ball.rank)}. ` +
-        (mine.length ? `Previous best ${rankLabel(before)}.` : `Started at ${rankLabel(before)}.`) + ` Landed by ${q(ball.near[0])}.`, warn: false, why: ball };
+        (mine.length ? `Previous best ${rankLabel(before)}.` : `Started at ${rankLabel(before)}.`) + ` It stopped near ${q(ball.near[0])}.`, warn: false, why: ball };
     if (end.kind === "tutorial") statusMsg = { text: "", warn: false };
     if (end.kind === "party") {
       // Other players' throws that arrived while this ball was rolling.
@@ -2317,7 +2385,7 @@
         h("span", {}, t.text), ids ? h("small", {}, String(t.id)) : null)));
   }
   /** A word in the hand: as itself, or (token view) as GPT-2 reads it mid-sentence, space in front. */
-  const wordFace = (end, w) => (asTokens(end) ? tokenChips(" " + w, true) : w);
+  const wordFace = (end, w) => (asTokens(end) ? tokenChips(" " + w) : w);
 
   /** One vector as a strip of colour: green above zero, purple below, stronger for bigger numbers. */
   function cssRGB(name) {
@@ -2662,7 +2730,7 @@
 
   const playground = Playground.create({ h, s, explain, store, sfx, render, active: () => mode === "playground",
     setHash, go: switchMode, showGuide: () => guide.open(true) });
-  const guide = BocceGuide.create({ h, $, explain, hideTip, dealTutorial, placeBall, SET, noun, soloBalls: SOLO_BALLS,
+  const guide = BocceGuide.create({ h, $, explain, hideTip, dealTutorial, placeBall, SET, noun, s, bowler, soloBalls: SOLO_BALLS,
     finish(maps) {
       if (busy) return;
       if (maps) {

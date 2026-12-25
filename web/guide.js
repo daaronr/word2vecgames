@@ -2,7 +2,7 @@
 const BocceGuide = (() => {
   "use strict";
 
-  function create({ h, $, explain, hideTip, dealTutorial, placeBall, SET, noun, soloBalls, finish }) {
+  function create({ h, $, explain, hideTip, dealTutorial, placeBall, SET, noun, s, bowler, soloBalls, finish }) {
     const dialog = $("#tour"), body = $("#tourSlide"), voice = $("#tourVoice");
     const prev = $("#tourPrev"), next = $("#tourNext"), status = $("#tourStatus");
     const gold = text => h("mark", { class: "pg-winner" }, text);
@@ -18,16 +18,23 @@ const BocceGuide = (() => {
     }
 
     function courtSlides() {
-      const end = dealTutorial(), { start, target, add, sub, analogy, second } = end.tut;
+      const end = dealTutorial(), { start, target, add, sub, analogy, second, close } = end.tut;
       const plus = { word: add, sign: 1 };
       const one = placeBall(end, "red", [plus]);
       const two = placeBall(end, "red", [plus, { word: sub, sign: -1 }]);
       const both = placeBall(end, "red", [plus, { word: sub, sign: 1 }]);
       const unit = noun();
+      const you = () => s("svg", { class: "tour-bowler", viewBox: "-12 -43 28 45" }, bowler());
+      // North, then west, drawn as two pushes and where they lead.
+      const arrow = (d, cls) => s("path", { class: cls, d, "marker-end": "url(#tourArrow)" });
+      const compass = () => s("svg", { class: "tour-compass", viewBox: "0 0 220 128", role: "img", "aria-label": "Going north and then west takes you northwest" },
+        s("defs", {}, s("marker", { id: "tourArrow", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto" }, s("path", { d: "M0 0 L10 5 L0 10 z" }))),
+        arrow("M150 116 V26"), arrow("M146 20 H62"), arrow("M144 114 L62 30", "sum"),
+        s("text", { x: 160, y: 76 }, "north"), s("text", { x: 104, y: 14, "text-anchor": "middle" }, "west"), s("text", { class: "sum", x: 92, y: 88, "text-anchor": "end" }, "northwest"));
       // A side view of the court. Use the same log scale as the rings.
       function court(rank) {
         const progress = 1 - Math.log(rank) / Math.log(end.startRank);
-        return demo(h("div", { class: "tour-track", "aria-hidden": "true" },
+        return demo(h("div", { class: "tour-track", "aria-hidden": "true" }, you(),
           h("i", { class: "tour-ball", style: `left:${progress * 100}%` })),
           h("div", { class: "tour-ends" }, h("span", {}, "Start ", bold(start)), h("span", {}, "Target ", gold(target))));
       }
@@ -46,10 +53,16 @@ const BocceGuide = (() => {
       }
       return [
         [`Can you get to ${target}?`,
-          line("Each throw starts at ", bold(start), ", the dashed circle. Move your red ball as close as you can to ", gold(target), ", the yellow target (the jack)."),
+          line("A computer has put thousands of ", unit + "s", " on a ", explain("map", "map"), ". ", SET().tokens ?
+            "Each one is a piece of text GPT-2 reads (␣ means a space before the word). Tokens used in similar ways tend to sit close together." :
+            ["The closer they are in meaning and use, the closer they sit. Spelling doesn’t matter, so ", bold(close[0]), " is close to ", bold(close[1]), " and a long way from ", bold(close[2]), "."]),
           court(end.startRank),
-          line("On this ", explain("map", "map"), SET().tokens ? " each token is a piece of text GPT-2 reads. The ␣ means a space before the word." :
-            " related words tend to sit close together. You move by adding and subtracting words.")],
+          line("You’re standing at ", bold(start), ". You throw from there ", bold("every time"), ". Land as close as you can to ", gold(target), ", the yellow target (the jack).")],
+        ["What does adding a word do?",
+          line("Go north, then west, and you end up to the northwest. Each word is a push in some direction, too."),
+          demo(compass()),
+          line(bold("Add"), " a word to push the ball towards it. ", bold("Subtract"), " a word to push the ball away."),
+          line("This map has a lot more directions than a compass, so you’ll have to guess where you’ll land. That’s the game.")],
         [`Add ${add}`,
           line(analogy, " Tap the tile once for ", bold("+"), ", twice for ", bold("−"), " and a third time to remove it."),
           tryTile(),
@@ -62,12 +75,12 @@ const BocceGuide = (() => {
         [`Subtract ${sub}`,
           line(second, " What happens if you change just the sign on ", bold(sub), "?"),
           table(["Your throw", target + " rank"], [[equation + " + " + sub, "#" + both.rank], [best, gold("#" + two.rank)]]),
-          line("Add ", bold(add), " again. Tap ", bold(sub), " twice to push away from it, then Throw. Now ", bold(target), " is the nearest ", unit, "!")],
+          line("You’re back at ", bold(start), ", so add ", bold(add), " again. Tap ", bold(sub), " twice to push away from it, then Throw. Now ", bold(target), " is the nearest ", unit, "!")],
         ["Can you beat your best?",
           line("The guided round gives you these two throws. In Daily and Practice you get ", bold(soloBalls + " throws"), ". Only your best counts."),
           table(["Your throw", target + " rank"], [[start, "#" + end.startRank], [equation, "#" + one.rank], [best, gold("#" + two.rank)]]),
-          line("Tap ", bold("Edit best"), " to copy a throw. Change one tile. Tap ", bold("Why?"), " to see how it helped or hurt. At the end, compare your best with ", bold("par"), ", a strong throw the game found.")]
-      ].map((content, i) => ({ content, clip: i === 4 ? "round" : end.set + "-" + (i + 1) }));
+          line("Tap ", bold("Edit best"), " to copy your best throw, or ", bold("build on it"), " beside any other. Change one tile. Tap ", bold("Why?"), " to see how it helped or hurt. At the end, compare your best with ", bold("par"), ", a strong throw the game found.")]
+      ].map((content, i) => ({ content, clip: [end.set + "-1", "compass", end.set + "-2", end.set + "-3", end.set + "-4", "round"][i] }));
     }
 
     function mapSlides() {
