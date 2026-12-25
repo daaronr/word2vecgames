@@ -716,7 +716,12 @@
     svg.style.width = "";
     if (pinned) {
       const top = svg.getBoundingClientRect().top + scrollY;
-      const room = Math.max(210, innerHeight - p.offsetHeight - top - 10);
+      // Leave the Woodland link visible on a fresh court when space allows.
+      const opening = !current()?.balls.length && !current()?.rack.length;
+      const maxScroll = $(".woodland-tab").getBoundingClientRect().top + scrollY - 4;
+      const available = innerHeight - p.offsetHeight - top - 10;
+      const minimum = opening ? Math.max(165, Math.min(210, available + maxScroll)) : 210;
+      const room = Math.max(minimum, available);
       svg.style.width = Math.min(svg.parentElement.clientWidth, (room * 400) / 560) + "px";
       // Small screens can run out of room, especially with a token preview.
       // Let the header scroll out of the way while keeping the court in view.
@@ -2680,7 +2685,6 @@
     if (m === "practice" && !ends.practice) ends.practice = dealPractice();
     if (m === "tutorial") ends.tutorial = dealTutorial();
     if (m === "playground") {
-      store.set("seenPlayground", true);
       const [, theme, view] = (route || playground.route()).split("/");
       playground.select(theme, view === "free");
     }
@@ -2690,7 +2694,6 @@
     $("#tagline").hidden = m === "playground";
     $("#wordsCredit").hidden = m === "playground";
     $("#playgroundCredit").hidden = m !== "playground";
-    $("#newsbar").hidden = !["daily", "puzzles"].includes(m) || store.get("seenPlayground", false);
     if (m === "chase" && !chase) { mode = m; setHash(m); return startChase("bot"); }
     if (m !== "playground") setHash(m === "party" && (party && party.code || partyJoinCode) ? "room=" + (party && party.code || partyJoinCode) : m);
     render();
@@ -2699,6 +2702,8 @@
 
   async function boot() {
     document.body.append(tipBox);
+    document.fonts?.ready.then(() => { if (G) fitDrawer(); });
+    if (window.WoodlandArt) $(".woodland-tab").prepend(WoodlandArt("squirrel"));
     for (const b of document.querySelectorAll(".modes button")) b.addEventListener("click", () => switchMode(b.dataset.mode));
     const soundBtn = $("#soundBtn");
     const showSound = () => {
@@ -2732,13 +2737,6 @@
     }
     for (const el of document.querySelectorAll("[data-wordset] > button")) {
       el.addEventListener("click", () => switchWordSet(el.closest("[data-wordset]").dataset.wordset));
-    }
-    // The Playground tab stays available after the announcement is dismissed.
-    const news = $("#newsbar");
-    const hideNews = () => { news.hidden = true; store.set("seenPlayground", true); fitDrawer(); };
-    if (news) {
-      $("#newsClose").addEventListener("click", hideNews);
-      $("#newsPlay").addEventListener("click", (e) => { e.preventDefault(); hideNews(); switchMode("playground"); });
     }
     const wanted = store.get("wordSet", "sense");
     try {

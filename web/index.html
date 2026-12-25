@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap">
 <!-- bump ?v= when these files change, so browsers don't pair new HTML with cached old scripts -->
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 <!-- discoverability tags added by seo_kit.py -->
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -30,20 +30,25 @@
       <h1>Word Bocce<span class="dot" aria-hidden="true"></span></h1>
       <p id="tagline">played on a court of 40,000 words</p>
     </div>
-    <nav class="modes" role="tablist" aria-label="Game mode">
-      <button role="tab" id="tab-daily" data-mode="daily" aria-selected="true">Daily</button>
-      <button role="tab" id="tab-practice" data-mode="practice" aria-selected="false">Practice</button>
-      <button role="tab" id="tab-puzzles" data-mode="puzzles" aria-selected="false">Puzzles</button>
-      <button role="tab" id="tab-playground" data-mode="playground" aria-selected="false">Playground</button>
-      <button role="tab" id="tab-versus" data-mode="versus" aria-selected="false">Versus</button>
-      <button role="tab" id="tab-tokens" data-mode="tokens" aria-selected="false">Tokens</button>
-    </nav>
     <button class="iconbtn words-btn" id="wordsBtn" type="button" aria-haspopup="dialog">Words: <b id="wordsName">Common sense</b></button>
     <button class="iconbtn" id="soundBtn" type="button" aria-pressed="true">Sound on</button>
     <button class="iconbtn" id="helpBtn" type="button" aria-haspopup="dialog">How to play</button>
+    <nav class="games" aria-label="Games">
+      <div class="modes" role="tablist" aria-label="Word Bocce modes">
+        <button role="tab" id="tab-daily" data-mode="daily" aria-selected="true">Daily</button>
+        <button role="tab" id="tab-practice" data-mode="practice" aria-selected="false">Practice</button>
+        <button role="tab" id="tab-puzzles" data-mode="puzzles" aria-selected="false">Puzzles</button>
+        <button role="tab" id="tab-playground" data-mode="playground" aria-selected="false">Playground</button>
+        <button role="tab" id="tab-versus" data-mode="versus" aria-selected="false">Versus</button>
+        <button role="tab" id="tab-tokens" data-mode="tokens" aria-selected="false">Tokens</button>
+      </div>
+      <a class="woodland-tab" href="woodland/">
+        <strong>Woodland Routes</strong>
+        <span>Easy start</span>
+      </a>
+    </nav>
   </header>
 
-  <p class="newsbar" id="newsbar" hidden><b>Map playground</b> · Is blue closer to navy or yellow? <a href="#playground" id="newsPlay">Make your picks</a> <button class="linkish" type="button" id="newsClose" aria-label="Hide this note">×</button></p>
   <main id="main">
     <div class="loading" id="loading"><b>Raking the court…</b>Loading the words (a few MB, once).</div>
   </main>
@@ -104,7 +109,8 @@
     </details>
     <details>
       <summary>Which game should I try?</summary>
-      <p>Start with <b>Practice</b> for as many fresh courts as you like. <b>Daily</b> saves today’s throws in this browser for each map. In <b>Puzzles</b>, try a themed hand and use Hint if you get stuck.</p>
+      <p>For an easier start, try <a href="woodland/">Woodland Routes</a>. Follow picture cards from a squirrel to a butterfly. Each card shows how the two words connect.</p>
+      <p>Use <b>Practice</b> for as many fresh courts as you like. <b>Daily</b> saves today’s throws in this browser for each map. In <b>Puzzles</b>, try a themed hand and use Hint if you get stuck.</p>
       <p>Try <b>Playground</b> to compare maps, or <b>Tokens</b> to see how GPT-2 splits your text into pieces. <b>Versus</b> lets you play a bot or a friend.</p>
     </details>
     <p>In the <button class="linkish" id="helpPlayground" type="button">map playground</button>, pick the closer colour, animal or city, then guess which name a language map puts closer. Switch to Free play to change the choices.</p>
@@ -190,7 +196,8 @@
 <script src="tokens.js?v=21"></script>
 <script src="playground.js?v=5"></script>
 <script src="guide.js?v=2"></script>
-<script src="app.js?v=25"></script>
+<script src="woodland/art.js?v=1"></script>
+<script src="app.js?v=26"></script>
 <script src="https://hypothes.is/embed.js" async></script>
 </body>
 </html>

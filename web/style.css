@@ -65,7 +65,7 @@ button:disabled { cursor: not-allowed; }
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding-block: 6px 14px; }
 .brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
 .brand h1 { font: 400 clamp(26px, 4vw, 34px)/1 var(--display); margin: 0; letter-spacing: 0.01em; white-space: nowrap; }
-@media (max-width: 560px) { .brand p { display: none; } .top { gap: 8px; } .modes { order: 3; width: 100%; justify-content: space-between; }
+@media (max-width: 560px) { .brand p { display: none; } .top { gap: 8px; } .modes { justify-content: space-between; }
   .brand h1 { font-size: 24px; } .iconbtn { padding: 5px 9px; font-size: 13px; }
   .top .iconbtn .wide { display: none; } .top .iconbtn .narrow { display: inline; } }
 .iconbtn .narrow { display: none; }
@@ -87,12 +87,39 @@ button:disabled { cursor: not-allowed; }
   .top { gap: 6px; }
 }
 
+/* Woodland Routes is a separate game, so its tab is a regular link. */
+.games, .woodland-tab { display: flex; align-items: center; gap: 8px; }
+.woodland-tab {
+  justify-content: center; padding: 4px 11px 4px 7px; min-height: 40px;
+  color: #193d2c; background: #fff4cf; border: 1px solid #c99837;
+  border-radius: 999px; font-size: 15px; text-decoration: none; white-space: nowrap;
+}
+.woodland-tab svg { width: 32px; height: 32px; }
+.woodland-tab span { color: #513600; font-size: 13px; font-weight: 700; border-left: 1px solid #c99837; padding-left: 8px; }
+.woodland-tab:is(:hover,:focus-visible) { background: #ffe59a; }
+.woodland-tab:hover strong { text-decoration: underline; }
+.games { width: 100%; }
+.modes { flex: 1; justify-content: space-between; }
+.modes button { flex: 1; padding-inline: 6px; }
+@media (max-width: 859px) {
+  .play .status:empty { display: none; }
+  .games { min-width: 0; }
+}
+@media (min-width: 860px) {
+  .top .brand { flex-direction: row; align-items: baseline; }
+}
+@media (max-width: 740px) {
+  .games { flex-direction: column; align-items: stretch; gap: 6px; }
+  .woodland-tab { padding-block: 2px; }
+  .modes button { flex: 1 1 auto; }
+}
+
 /* ---------- table layout ---------- */
 .table { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 @media (min-width: 860px) {
   /* The court column is as wide as the tallest court that fits the window (up to 640px);
      the start → jack header sits beside it so the court gets the full height. */
-  .table { grid-template-columns: minmax(0, min(640px, calc((100vh - 150px) * 400 / 560))) minmax(0, 1fr);
+  .table { grid-template-columns: minmax(0, min(640px, calc((100vh - 190px) * 400 / 560))) minmax(0, 1fr);
     grid-template-areas: "court matchup" "court bench"; grid-template-rows: auto 1fr; align-items: start; column-gap: 24px; row-gap: 12px; }
   .table > .matchup { grid-area: matchup; }
   .table > .court-col { grid-area: court; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
@@ -546,10 +573,6 @@ button.explain, .pg button.explain {
 @media (min-width: 860px) { .chase .table { grid-template-columns: minmax(0, min(560px, calc(100vh - 150px))) minmax(0, 1fr); } }
 .ghost.on { background: var(--orange); color: #fff; border-color: var(--orange); }
 
-.newsbar { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; font-size: 14.5px;
-  background: color-mix(in srgb, var(--jack) 24%, var(--panel)); border: 1px solid color-mix(in srgb, var(--jack) 55%, transparent); }
-.newsbar a { color: var(--blue); font-weight: 700; margin-left: 4px; }
-.newsbar button { float: right; font-size: 18px; line-height: 1; text-decoration: none; color: var(--ink-soft); }
 .quickhow { flex-basis: 100%; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 14.5px; }
 .quickhow p { margin: 0; } .quickhow ol { margin: 6px 0 4px; padding-left: 1.3em; display: flex; flex-direction: column; gap: 3px; }
 .quickhow details { margin-top: 4px; } .quickhow summary { cursor: pointer; font-weight: 700; font-size: 14px; }
