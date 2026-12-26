@@ -33,8 +33,14 @@ or [Beyoncé to the White House](https://wordbocce.davidreinstein.org/woodland/?
 In practice, Classic uses the daily rules, Expert requires a shortest route
 and Explore has no step limit.
 
-The two maps in `web/woodland/maps.js` use hand-written connections. Some
-crossovers come from the [Pulitzer archive](https://www.pulitzer.org/winners/lin-manuel-miranda),
+The two maps in `web/woodland/maps.js` use hand-written connections. Woodland
+offers at least two ways forward at every stop, besides the way back. Every
+daily and practice puzzle has multiple openings that can reach the target
+within the Classic budget. Open **Other cards** on the finish diagram to see
+the choices at a stop. Woodland shares now include `v=2`. Older dated links
+through 26 December 2026 use the original map and its own saved attempts.
+
+Some crossovers come from the [Pulitzer archive](https://www.pulitzer.org/winners/lin-manuel-miranda),
 [White House archive](https://obamawhitehouse.archives.gov/featured-videos/video/2016/03/14/hamilton-white-house/),
 [Academy Awards](https://www.oscars.org/oscars/ceremonies/2013) and
 [NFL](https://www.nfl.com/photos/super-bowl-xlvii-halftime-0ap1000000134538).

@@ -2,13 +2,17 @@
   "use strict";
   const params = new URLSearchParams(location.search);
   const headlines = params.get("map") === "headlines";
-  const map = headlines ? Headlines : Woodland;
+  // Older shared links used only the date. New shares pin the expanded map.
+  const requestedDay = params.get("day");
+  const practice = Number(params.get("practice"));
+  const original = !headlines && !practice && requestedDay && !params.has("v") &&
+    requestedDay <= "2026-12-26" && !!OriginalWoodland.daily(requestedDay);
+  const map = headlines ? Headlines : original ? OriginalWoodland : Woodland;
   const {boards,neighbours,path,assess,alternatives,fact,today} = map;
   const art = headlines ? window.HeadlineArt : window.WoodlandArt;
-  const practice = Number(params.get("practice"));
   const daily = Number.isInteger(practice) && boards[practice-1] ? null :
-    map.daily(params.get("day")) || map.daily(today());
-  const key = daily && "routes:v1:" + map.slug + ":" + daily.date;
+    map.daily(requestedDay) || map.daily(today());
+  const key = daily && "routes:v" + map.version + ":" + map.slug + ":" + daily.date;
   const dateLabel = document.querySelector("#date");
   document.body.classList.toggle("news", headlines);
   document.title = map.name + " · Word Bocce";
@@ -22,7 +26,7 @@
   document.querySelector("#woodland").prepend(WoodlandArt("squirrel"));
   document.querySelector("#headlines").prepend(HeadlineArt("newspaper"));
   for (const edition of [Woodland,Headlines]) {
-    document.getElementById(edition.slug).href = edition.url(daily || {practice:1});
+    document.getElementById(edition.slug).href = (edition === Woodland && original ? map : edition).url(daily || {practice:1});
   }
   document.querySelector("#daily").href = map.url();
   document.querySelector("#practice").href = map.url({practice:1});
@@ -31,9 +35,9 @@
     if (!daily) return;
     dateLabel.textContent = new Date(daily.date + "T12:00:00").toLocaleDateString("en-US",
       {month:"short",day:"numeric",year:"numeric"});
-    if (daily.date !== today()) {
-      const link = el("a","","Play today");
-      link.href = map.url();
+    if (original || daily.date !== today()) {
+      const link = el("a","",original ? "Play expanded map" : "Play today");
+      link.href = original ? Woodland.url(daily) : map.url();
       dateLabel.append(" · ",link);
     }
   }
@@ -143,15 +147,17 @@
     if (trail.includes(to)) node.append(el("small","visited",to === trail.at(-2) ? "Back the way you came" : "Visited"));
     if (scout) {
       const onward = neighbours(to).map(n=>n.to).filter(w=>w!==here);
-      node.append(el("small","scout","Next • " + (onward.join(", ") || "back only")));
+      const preview = to === board.target ? "Finish here" : "Next • " + (onward.join(", ") || "back only");
+      node.append(el("small","scout",preview));
     }
     return node;
   }
   function status({here,used,remaining,left},expert) {
     const {target} = board;
     if (hint) {
-      const next = path(here,target)[1];
-      return `Try ${next}. That leaves ${steps(remaining-1)} on a shortest route from here.`;
+      const best = neighbours(here).filter(n => path(n.to,target).length === remaining);
+      const names = best.map(n => n.to).join(" or ");
+      return `Try ${names}. That leaves ${steps(remaining-1)} on a shortest route from here.`;
     }
     if (!used) {
       if (expert) return "Match the shortest route. Plan before you move.";
@@ -256,7 +262,8 @@
       content.append(actions);
     }
     game.replaceChildren(content);
-    if (over) game.append(WoodlandChart({routes:alternatives(start,target),trail,target,art,neighbours}));
+    if (over) game.append(WoodlandChart({routes:alternatives(start,target),trail,target,art,neighbours,
+      showChoices:map.version === 2}));
     if (focus) document.getElementById(focus).focus({preventScroll:true});
     if (focus === "heading" && content.getBoundingClientRect().top < 0) content.scrollIntoView({block:"start"});
   }

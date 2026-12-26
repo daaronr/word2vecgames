@@ -25,6 +25,23 @@
     ["oak","fish"], ["hedgehog","heron"], ["squirrel","heron"]
   ];
 
+  // Keep the original graph for already shared puzzles. On the expanded map
+  // every stop has at least three neighbours, including the way back.
+  const moreWoodlandEdges = [
+    ["mouse","acorn","can eat","can be eaten by"],
+    ["fox","hedgehog","can prey on","can be hunted by"],
+    ["squirrel","woodland","can live in","can be home to"],
+    ["bee","leaf","can cut a piece from","can be cut by"],
+    ["butterfly","sunflower","can feed on nectar from","can feed"],
+    ["duck","caterpillar","can eat","can be eaten by"],
+    ["fish","fly","can catch","can be caught by"],
+    ["heron","feather","has","can come from"],
+    ["seed","soil","can sprout in","can contain"],
+    ["worm","leaf","can eat","can be eaten by"],
+    ["heron","egg","lays","can be laid by"],
+    ["fish","egg","can hatch from","can hatch into"]
+  ];
+
   const headlineEdges = [
     ["Beyoncé","Super Bowl","sang at halftime during","featured a halftime show by"],
     ["Beyoncé","Grammys","has won multiple awards at","have honored"],
@@ -76,6 +93,7 @@
   ];
   const maps = {
     woodland: {name:"Woodland Routes", slug:"woodland", edges:woodlandEdges, pairs:woodlandPairs},
+    expanded: {name:"Woodland Routes", slug:"woodland", edges:[...woodlandEdges,...moreWoodlandEdges], pairs:woodlandPairs},
     headlines: {
       name:"Headline Routes", slug:"headlines", edges:headlineEdges, pairs:headlinePairs,
       articles: {

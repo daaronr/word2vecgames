@@ -5,11 +5,17 @@ assert.equal(woodland.words.length,25);
 assert.equal(woodland.today(new Date(2026,0,1,0,1)), "2026-01-01");
 assert.equal(woodland.today(new Date(2026,11,31,23,59)), "2026-12-31");
 
-for (const map of [woodland,woodland.headlines]) {
+// Old shares must still open the puzzle that was played.
+assert.deepEqual(woodland.original.daily("2026-12-26"),
+  {date:"2026-12-26",start:"worm",target:"egg",par:4});
+assert.equal(woodland.original.url({date:"2026-12-26"}),"?day=2026-12-26");
+
+for (const map of [woodland,woodland.headlines,woodland.original]) {
   const {boards,path,neighbours,alternatives,assess,daily,validSave,shareText} = map;
   const words = new Set([boards[0].start]);
   for (const word of words) {
     const links = neighbours(word);
+    if (map === woodland) assert(links.length >= 3, word + " needs two ways forward after arriving");
     assert.equal(new Set(links.map(n => n.to)).size, links.length);
     for (const {to, relation} of links) {
       assert(relation && neighbours(to).some(n => n.to === word && n.relation));
@@ -18,7 +24,18 @@ for (const map of [woodland,woodland.headlines]) {
   }
   assert.deepEqual([...words].sort(), map.words);
 
+  function checkFork(board) {
+    const {start,target,par} = board;
+    const options = alternatives(start,target).filter(route => route.length-1 <= par+2);
+    assert(new Set(options.map(route => route[1])).size >= 2, start+" to "+target);
+    for (const route of options) {
+      for (let i=1; i<route.length-1; i++) {
+        assert(neighbours(route[i]).filter(n => n.to !== route[i-1]).length >= 2);
+      }
+    }
+  }
   for (const board of boards) {
+    if (map === woodland) checkFork(board);
     const {start,target,par} = board;
     // Independent exhaustive check including ties that split and rejoin.
     const all = [];
@@ -58,11 +75,15 @@ for (const map of [woodland,woodland.headlines]) {
   for (const i of indices) for (const j of indices) {
     if (i < j && distances[i][j] >= 4) eligible.set(pair(map.words[i],map.words[j]),distances[i][j]);
   }
-  for (const {start,target} of boards) assert(eligible.delete(pair(start,target)));
+  for (const {start,target,par} of boards) if (par >= 4) assert(eligible.delete(pair(start,target)));
   const size = eligible.size;
   const date = i => new Date(i*86400000).toISOString().slice(0,10);
   for (let i=0; i<size; i++) {
     const board = daily(date(i));
+    if (map === woodland) {
+      checkFork(board);
+      checkFork(daily(date(i+size)));
+    }
     const {start,target,par} = board;
     assert.equal(eligible.get(pair(start,target)),par);
     eligible.delete(pair(start,target));
@@ -82,7 +103,9 @@ for (const map of [woodland,woodland.headlines]) {
     // "woodland" is both a stop and a fixed part of the game name and URL.
     const score = message.split("\n").slice(1,-1).join(" ");
     for (const word of trail) assert(!score.includes(word),word);
-    assert.deepEqual([...link.searchParams.keys()],map.slug==="woodland" ? ["day"] : ["map","day"]);
+    assert.deepEqual([...link.searchParams.keys()],map === woodland ? ["v","day"] :
+      map.slug==="woodland" ? ["day"] : ["map","day"]);
+    if (map === woodland) assert.equal(link.searchParams.get("v"),"2");
     const incomplete = {...save,trail:[start]};
     assert.equal(shareText(board,incomplete),"");
     assert.match(shareText(board,{...incomplete,revealed:true}),/Route revealed/);

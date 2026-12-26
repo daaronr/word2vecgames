@@ -54,3 +54,6 @@
 .wc-chart :is(.wc-fork,.wc-unfinished) > .wc-other::before { left: 0; transform: scaleX(-1); }
 .wc-chart .wc-fork > .wc-other::after { left: 0; transform: scale(-1); }
 .wc-chart .wc-end { padding: 6px 2px; color: var(--ochre); font-weight: bold; }
+.wc-chart .wc-turns { flex-basis:100%; font-size:.84rem; line-height:1.35; color:#364630 }
+.wc-chart .wc-turns summary { padding:3px 0; color:var(--twig); text-decoration:underline }
+.wc-chart .wc-turns div { padding:4px 0; border-top:1px solid #cfdbcb }

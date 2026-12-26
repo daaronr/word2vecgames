@@ -1,7 +1,7 @@
 // Relationships are reversible for travel. Each direction has its own wording.
 (function (root) {
   "use strict";
-  function createRoutes({name, slug, edges, pairs, articles}) {
+  function createRoutes({name, slug, edges, pairs, articles}, version = 1) {
     const words = [...new Set(edges.flatMap(([a,b]) => [a,b]))].sort();
     const links = new Map(words.map(word => [word, []]));
     for (const [a,b,forward,back] of edges) {
@@ -11,7 +11,7 @@
     // Supply articles separately so the card can emphasize the destination.
     function phrase(word) {
       if (articles) return (articles[word] || "") + word;
-      if (["soil","nectar"].includes(word)) return word;
+      if (["soil","nectar","woodland"].includes(word)) return word;
       return (/^[aeiou]/.test(word) ? "an " : "a ") + word;
     }
     function fact(from,relation,to) {
@@ -39,10 +39,17 @@
     function alternatives(start,target) {
       const routes = [], queue = [[start]];
       for (const route of queue) {
-        if (routes.length >= 8 && route.length > routes[0].length) break;
+        if (routes.length >= 8 && route.length > routes[0].length) {
+          if (version === 1 || routes.some(p => p[1] !== routes[0][1])) break;
+          // Include a different opening even if the first eight share a start.
+          if (route.length > routes[0].length + 2) break;
+        }
         const here = route.at(-1);
-        if (here === target) routes.push(route);
-        else for (const {to} of neighbours(here)) {
+        if (here === target) {
+          if (routes.length < 8 || route.length === routes[0].length || route[1] !== routes[0][1]) routes.push(route);
+          continue;
+        }
+        for (const {to} of neighbours(here)) {
           if (!route.includes(to)) queue.push([...route,to]);
         }
       }
@@ -85,6 +92,7 @@
     function url({date,practice} = {}) {
       const params = new URLSearchParams();
       if (slug !== "woodland") params.set("map",slug);
+      if (date && version > 1) params.set("v",version);
       if (date) params.set("day",date);
       if (practice) params.set("practice",practice);
       return params.size ? "?" + params : "./";
@@ -125,16 +133,18 @@
       ].join("\n");
     }
 
-    return {name,slug,words,neighbours,path,boards,alternatives,assess,phrase,fact,today,daily,validSave,stats,shareText,url};
+    return {name,slug,version,words,neighbours,path,boards,alternatives,assess,phrase,fact,today,daily,validSave,stats,shareText,url};
   }
 
   const node = typeof module !== "undefined";
   const maps = node ? require("./maps") : root.RouteMaps;
-  const woodland = createRoutes(maps.woodland);
+  const original = createRoutes(maps.woodland);
+  const woodland = createRoutes(maps.expanded, 2);
   const headlines = createRoutes(maps.headlines);
-  if (node) module.exports = { ...woodland, headlines };
+  if (node) module.exports = { ...woodland, headlines, original };
   else {
     root.Woodland = woodland;
+    root.OriginalWoodland = original;
     root.Headlines = headlines;
   }
 })(globalThis);
