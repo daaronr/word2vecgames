@@ -1,0 +1,119 @@
+{
+  "retrieved_utc_date": "2026-10-04",
+  "note": "Public sources. Ignored raw CSLB file includes study identifiers; diagnostics never include those columns. No photos, correspondence, or private game suggestions fetched. Hash failures indicate input drift; do not silently replace benchmark inputs.",
+  "files": [
+    {
+      "file": "things66.txt",
+      "url": "https://osf.io/download/nfbp3/",
+      "bytes": 3303874,
+      "sha256": "6a485922fe22c10b2eb920140198488451d44ac6de0c6be5e8ee8eec8a2007cc"
+    },
+    {
+      "file": "things-ids.txt",
+      "url": "https://osf.io/download/7zuah/",
+      "bytes": 15201,
+      "sha256": "e2e59d02197e89776034938e7a73940a0823cacac4b6084b56b1d8959816ff76"
+    },
+    {
+      "file": "things-labels.txt",
+      "url": "https://osf.io/download/jeg63/",
+      "bytes": 1336,
+      "sha256": "79804d385db7170083b7b94ba516383b2f57238fe1eaf8abb717e82272123b6f"
+    },
+    {
+      "file": "things-readme.txt",
+      "url": "https://osf.io/download/jp5cm/",
+      "bytes": 1632,
+      "sha256": "145c45cb5fd5b4137875e36e322939916de73155b67183f7e9bf44abc8392a9f"
+    },
+    {
+      "file": "things-license.txt",
+      "url": "https://osf.io/download/5wcte/",
+      "bytes": 5921,
+      "sha256": "2be3f263504864f50238c25744877a71008da48cb1319434964bfc9f23571fcd"
+    },
+    {
+      "file": "cslb-readme.txt",
+      "url": "https://raw.githubusercontent.com/ViCCo-Group/semantic_features_gpt_3/main/data/cslb/readme.txt",
+      "bytes": 3769,
+      "sha256": "67f886bd63ebebfd54ba9da006e368504d3332536017d7ecc27f84832d1e98b3"
+    },
+    {
+      "file": "cslb-norms.dat",
+      "url": "https://raw.githubusercontent.com/ViCCo-Group/semantic_features_gpt_3/main/data/cslb/norms.dat",
+      "bytes": 2507833,
+      "sha256": "d81d512028acada062947a1ea1b588db3a2875ce14bd5052d6e9b0ccb55b6197"
+    },
+    {
+      "file": "live-engine.js",
+      "url": "https://wordbocce.davidreinstein.org/engine.js",
+      "bytes": 22127,
+      "sha256": "8a9ce33cec05530eeaefe957715f70b2ad4579158107bac2b113c5216ea5ee56"
+    },
+    {
+      "file": "live-app.js",
+      "url": "https://wordbocce.davidreinstein.org/app.js",
+      "bytes": 161854,
+      "sha256": "827b232f14f2d85eaa4a152a2559296b65fa9978015a9bcdbc388ee354cb121c"
+    },
+    {
+      "file": "live-chase-terrains.json",
+      "url": "https://wordbocce.davidreinstein.org/chase/terrains.json",
+      "bytes": 14650,
+      "sha256": "a4570b2c10565b4979ee5886517c70bc1392b12babd53aa3e568bb63e991ba8e"
+    },
+    {
+      "file": "data-tokens-pools.json",
+      "url": "https://wordbocce.davidreinstein.org/data-tokens/pools.json",
+      "bytes": 110799,
+      "sha256": "8228cc57e784b13ec33815134b7f2a9421184ea9d2f0ae8009b5706d1b4ac87f"
+    }
+  ],
+  "live_vector_checks": [
+    {
+      "path": "web/data/vocab.txt",
+      "live_sha256": "9442580cc121fb483fe3f57a72a6213908b731720014ad538b3a113dc2863238",
+      "same_as_checkout": true
+    },
+    {
+      "path": "web/data/vectors.bin",
+      "live_sha256": "d32983b2282f577856acac3b3e222250c1fd5cecb8e212d652a80a8256890170",
+      "same_as_checkout": true
+    },
+    {
+      "path": "web/data/pools.json",
+      "live_sha256": "d3cd6b4bddc96728d687ae0c280747297b4f56a3efe2c06cfa10b7c817ea727e",
+      "same_as_checkout": true
+    },
+    {
+      "path": "web/data-sense/vocab.txt",
+      "live_sha256": "d73daf2774fee115e9b14c1ddf508dd8901ad30112626fac546b9f5528437d70",
+      "same_as_checkout": true
+    },
+    {
+      "path": "web/data-sense/vectors.bin",
+      "live_sha256": "4f731fc92f0ba4d06905ff80ad8447b950d895f65b698f3eae4d4f97da668990",
+      "same_as_checkout": true
+    },
+    {
+      "path": "web/data-sense/pools.json",
+      "live_sha256": "14e0aa69bbee1de7fb5281b8c6289028d418e626f703828a46e6c42f97ef5868",
+      "same_as_checkout": true
+    },
+    {
+      "path": "web/data-tokens/vocab.txt",
+      "live_sha256": "549399b3df103a1acbda6276ff0dd356474b0d4e678366b16b5e76b70ed51418",
+      "same_as_checkout": true
+    },
+    {
+      "path": "web/data-tokens/vectors.bin",
+      "live_sha256": "1cd27ce7ad5eaa87ec931c1b951d21f9164fd7b9ebe32848475bde9d2c9d310f",
+      "same_as_checkout": true
+    },
+    {
+      "path": "web/data-tokens/pools.json",
+      "live_sha256": "8228cc57e784b13ec33815134b7f2a9421184ea9d2f0ae8009b5706d1b4ac87f",
+      "same_as_checkout": false
+    }
+  ]
+}

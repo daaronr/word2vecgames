@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Bocce · Intuitive maps lab</title>
+<link rel="stylesheet" href="lab.css">
+<body>
+<main>
+  <header><p class="eyebrow">Word Bocce · local experiments</p><h1>Moves you can reason about</h1>
+    <p>Three small games with explicit rules, plus a map learned from human judgments. Play a few rounds and see which surprises feel fair.</p>
+  </header>
+  <nav aria-label="Experiment">
+    <button data-mode="colour" aria-pressed="true">Colour bocce</button>
+    <button data-mode="features" aria-pressed="false">Vehicle workshop</button>
+    <button data-mode="graph" aria-pressed="false">Woodland routes</button>
+    <button data-mode="human" aria-pressed="false">Human similarity</button>
+  </nav>
+  <section id="game" aria-live="polite"></section>
+  <footer><p>Research prototypes, 4 October 2026. The current game is unchanged. All play stays in this browser.</p>
+    <p><a href="README.md">Findings and reproducibility</a> · <a href="https://wordbocce.davidreinstein.org/">Current Word Bocce</a></p>
+  </footer>
+</main>
+<script src="maps.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+{
+  "note": "Fixed assistant-authored examples. Distances compare declared named swatches, not sampled human ratings. Oklab averaging is not a physical paint or light model. Out-of-gamut averages remain flagged and are not presented as legal prototype moves.",
+  "palette": {
+    "red": "#ff0000",
+    "maroon": "#800000",
+    "green": "#008000",
+    "blue": "#0000ff",
+    "navy": "#000080",
+    "orange": "#ffa500",
+    "pink": "#ffc0cb",
+    "black": "#000000",
+    "white": "#ffffff",
+    "cream": "#fffdd0",
+    "lime": "#00ff00",
+    "purple": "#800080",
+    "gray": "#808080",
+    "silver": "#c0c0c0",
+    "teal": "#008080",
+    "yellow": "#ffff00"
+  },
+  "triplets": [
+    {
+      "anchor": "red",
+      "near": "maroon",
+      "far": "green",
+      "near_distance": 0.27159566647852695,
+      "far_distance": 0.3812924455385362,
+      "passes": true
+    },
+    {
+      "anchor": "blue",
+      "near": "navy",
+      "far": "orange",
+      "near_distance": 0.2200418252471543,
+      "far_distance": 0.5896090396591321,
+      "passes": true
+    },
+    {
+      "anchor": "pink",
+      "near": "red",
+      "far": "black",
+      "near_distance": 0.30692123604205457,
+      "far_distance": 0.8708492607825032,
+      "passes": true
+    },
+    {
+      "anchor": "white",
+      "near": "cream",
+      "far": "black",
+      "near_distance": 0.060055144439221414,
+      "far_distance": 0.9999999934735468,
+      "passes": true
+    },
+    {
+      "anchor": "green",
+      "near": "lime",
+      "far": "purple",
+      "near_distance": 0.3662090947668635,
+      "far_distance": 0.38280645282174725,
+      "passes": true
+    },
+    {
+      "anchor": "gray",
+      "near": "silver",
+      "far": "red",
+      "near_distance": 0.20792543086525753,
+      "far_distance": 0.25920922800954693,
+      "passes": true
+    }
+  ],
+  "moves": [
+    {
+      "start": "red",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "start_distance": 0.30692123604205457,
+      "end_distance": 0.08571243749343983,
+      "nearest": [
+        "pink",
+        "orange",
+        "silver"
+      ],
+      "in_gamut": false
+    },
+    {
+      "start": "black",
+      "target": "gray",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "start_distance": 0.5998708017071182,
+      "end_distance": 0.09987080497034469,
+      "nearest": [
+        "gray",
+        "teal",
+        "green"
+      ],
+      "in_gamut": true
+    },
+    {
+      "start": "blue",
+      "target": "purple",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "start_distance": 0.2897644977024425,
+      "end_distance": 0.13764007103763973,
+      "nearest": [
+        "purple",
+        "gray",
+        "teal"
+      ],
+      "in_gamut": true
+    },
+    {
+      "start": "yellow",
+      "target": "orange",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "start_distance": 0.22020394969743284,
+      "end_distance": 0.020832979046022267,
+      "nearest": [
+        "orange",
+        "pink",
+        "silver"
+      ],
+      "in_gamut": false
+    },
+    {
+      "start": "blue",
+      "target": "teal",
+      "tiles": [
+        [
+          "green",
+          1
+        ]
+      ],
+      "start_distance": 0.3073347997858984,
+      "end_distance": 0.09703997718007976,
+      "nearest": [
+        "teal",
+        "gray",
+        "navy"
+      ],
+      "in_gamut": false
+    },
+    {
+      "start": "maroon",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "start_distance": 0.4993704064286799,
+      "end_distance": 0.18175395195136462,
+      "nearest": [
+        "gray",
+        "silver",
+        "orange"
+      ],
+      "in_gamut": true
+    }
+  ],
+  "triplets_pass": 6,
+  "mixes_in_gamut": 3,
+  "mixes_target_nearest": 5
+}

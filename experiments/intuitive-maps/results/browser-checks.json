@@ -1,0 +1,62 @@
+{
+  "checked_date": "2026-10-04",
+  "scope": "Agent-operated browser trials, not a human player study.",
+  "colour": {
+    "start": "rose",
+    "target": "pale pink",
+    "start_distance_x100": 15.21,
+    "observed_throw_distance_x100": 1.19,
+    "cards": [
+      "+ lighter",
+      "+ slightly lighter",
+      "- slightly rosier"
+    ]
+  },
+  "features": {
+    "start": "rowboat",
+    "target": "airliner",
+    "observed_final_mismatches": 0,
+    "cards": [
+      "give it wings",
+      "add an engine",
+      "fit a passenger cabin"
+    ]
+  },
+  "graph": {
+    "route": [
+      "acorn",
+      "oak",
+      "woodland",
+      "owl",
+      "egg",
+      "duck",
+      "pond"
+    ],
+    "observed_steps": 6,
+    "observed_par_steps": 6
+  },
+  "human": {
+    "anchor": "cat",
+    "selected": "lion",
+    "alternative": "shark",
+    "observed_native_scores": [
+      5.59,
+      4.2
+    ]
+  },
+  "responsive": {
+    "checked_width_px": 390,
+    "colour_document_width_px": 390,
+    "human_document_width_px": 390
+  },
+  "baseline_validation": {
+    "engine_tests": "passed",
+    "tokenizer_tests": "passed",
+    "diagnostic_moves_matched_against_javascript": 89
+  },
+  "bar_length_audit": {
+    "desktop_max_ratio_error_percent": 0.0372812982525339,
+    "mobile_max_ratio_error_percent": 0.1915584287671579,
+    "tolerance_percent": 2
+  }
+}

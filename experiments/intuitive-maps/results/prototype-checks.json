@@ -1,0 +1,13 @@
+{
+  "colour_boards": 9,
+  "colour_legal_throws_checked": 6283,
+  "colour_signed_combinations_before_gamut_filter": 7506,
+  "feature_boards": 6,
+  "feature_boards_exactly_solvable": 6,
+  "graph_boards": 6,
+  "graph_nodes": 25,
+  "graph_edges": 32,
+  "graph_ordered_pairs_checked": 625,
+  "human_concepts": 33,
+  "human_dimensions": 66
+}

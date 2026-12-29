@@ -1,0 +1,6759 @@
+{
+  "caveat": "Author-authored diagnostic examples, fixed before results. These are hypotheses about ordinary readings, not collected human judgments or a representative benchmark. Colour addition probes use everyday paint/tint expectations. Keep ambiguous failures visible.",
+  "triplets": [
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "anchor": "red",
+      "expected_near": "maroon",
+      "expected_far": "green",
+      "missing": [],
+      "near": 0.6108218870715938,
+      "far": 0.6206233210731353,
+      "passes": false
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "anchor": "blue",
+      "expected_near": "navy",
+      "expected_far": "orange",
+      "missing": [],
+      "near": 0.34847349352114104,
+      "far": 0.5467003127826793,
+      "passes": false
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "anchor": "pink",
+      "expected_near": "red",
+      "expected_far": "black",
+      "missing": [],
+      "near": 0.670373995239579,
+      "far": 0.38847308172009315,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "anchor": "white",
+      "expected_near": "cream",
+      "expected_far": "black",
+      "missing": [],
+      "near": 0.2672185723351379,
+      "far": 0.7308869979911278,
+      "passes": false
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "anchor": "green",
+      "expected_near": "lime",
+      "expected_far": "purple",
+      "missing": [],
+      "near": 0.3685884646309792,
+      "far": 0.5870505802181497,
+      "passes": false
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "anchor": "gray",
+      "expected_near": "silver",
+      "expected_far": "red",
+      "missing": [],
+      "near": 0.34371609036315465,
+      "far": 0.48375481307929397,
+      "passes": false
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "anchor": "cat",
+      "expected_near": "lion",
+      "expected_far": "fish",
+      "missing": [],
+      "near": 0.3164662995942954,
+      "far": 0.15148932327900186,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "anchor": "dog",
+      "expected_near": "wolf",
+      "expected_far": "salmon",
+      "missing": [],
+      "near": 0.30889149891573137,
+      "far": 0.041354514435855964,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "anchor": "duck",
+      "expected_near": "goose",
+      "expected_far": "lizard",
+      "missing": [],
+      "near": 0.6374665745471415,
+      "far": 0.07863316509299316,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "anchor": "shark",
+      "expected_near": "salmon",
+      "expected_far": "pigeon",
+      "missing": [],
+      "near": 0.34301978644911285,
+      "far": 0.05715457631431127,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "anchor": "horse",
+      "expected_near": "donkey",
+      "expected_far": "spider",
+      "missing": [],
+      "near": 0.5697936346309029,
+      "far": -0.0015930507794288326,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "anchor": "bee",
+      "expected_near": "wasp",
+      "expected_far": "cow",
+      "missing": [],
+      "near": 0.5827433408142085,
+      "far": 0.13780294485447575,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "anchor": "lemon",
+      "expected_near": "lime",
+      "expected_far": "bread",
+      "missing": [],
+      "near": 0.6762129717857082,
+      "far": 0.22328774472378315,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "anchor": "cheddar",
+      "expected_near": "cheese",
+      "expected_far": "banana",
+      "missing": [],
+      "near": 0.8296419989303728,
+      "far": 0.17641696441141538,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "anchor": "apple",
+      "expected_near": "pear",
+      "expected_far": "salmon",
+      "missing": [],
+      "near": 0.5503314116948377,
+      "far": 0.1645080553514979,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "anchor": "carrot",
+      "expected_near": "potato",
+      "expected_far": "beef",
+      "missing": [],
+      "near": 0.5087449193572646,
+      "far": 0.2581571701343256,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "anchor": "tea",
+      "expected_near": "coffee",
+      "expected_far": "steak",
+      "missing": [],
+      "near": 0.6655005164169878,
+      "far": 0.04125922208162776,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "anchor": "bread",
+      "expected_near": "toast",
+      "expected_far": "grape",
+      "missing": [],
+      "near": 0.5227446270875189,
+      "far": 0.15824993715699615,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "anchor": "trumpet",
+      "expected_near": "trombone",
+      "expected_far": "violin",
+      "missing": [],
+      "near": 0.7971931475154632,
+      "far": 0.5857243821979342,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "anchor": "piano",
+      "expected_near": "harpsichord",
+      "expected_far": "flute",
+      "missing": [
+        "harpsichord"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "anchor": "violin",
+      "expected_near": "cello",
+      "expected_far": "drum",
+      "missing": [],
+      "near": 0.8985950913775529,
+      "far": 0.41855608486026674,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "anchor": "guitar",
+      "expected_near": "banjo",
+      "expected_far": "tuba",
+      "missing": [],
+      "near": 0.7386351182922372,
+      "far": 0.5813796197981453,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "anchor": "flute",
+      "expected_near": "clarinet",
+      "expected_far": "drum",
+      "missing": [],
+      "near": 0.7741182613117159,
+      "far": 0.46301427320082716,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "anchor": "cymbal",
+      "expected_near": "gong",
+      "expected_far": "saxophone",
+      "missing": [
+        "cymbal"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "anchor": "glass",
+      "expected_near": "crystal",
+      "expected_far": "wool",
+      "missing": [],
+      "near": 0.44330945946573175,
+      "far": 0.07201076886749186,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "anchor": "steel",
+      "expected_near": "iron",
+      "expected_far": "cotton",
+      "missing": [],
+      "near": 0.5854733489131978,
+      "far": 0.18411536476564622,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "anchor": "wood",
+      "expected_near": "timber",
+      "expected_far": "metal",
+      "missing": [],
+      "near": 0.7794158370618107,
+      "far": 0.3122222312054502,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "anchor": "velvet",
+      "expected_near": "silk",
+      "expected_far": "concrete",
+      "missing": [],
+      "near": 0.6000945967635075,
+      "far": 0.07843554064381363,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "anchor": "rubber",
+      "expected_near": "plastic",
+      "expected_far": "diamond",
+      "missing": [],
+      "near": 0.4769299661729736,
+      "far": 0.15450694882467972,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "anchor": "sand",
+      "expected_near": "gravel",
+      "expected_far": "silk",
+      "missing": [],
+      "near": 0.6039565615354203,
+      "far": 0.0489271313693712,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "anchor": "car",
+      "expected_near": "bus",
+      "expected_far": "boat",
+      "missing": [],
+      "near": 0.41777524025978696,
+      "far": 0.312160171541749,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "anchor": "airplane",
+      "expected_near": "helicopter",
+      "expected_far": "canoe",
+      "missing": [],
+      "near": 0.6509064134356267,
+      "far": 0.2031048850080029,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "anchor": "bicycle",
+      "expected_near": "motorcycle",
+      "expected_far": "yacht",
+      "missing": [],
+      "near": 0.7617577521608847,
+      "far": 0.08899496484274148,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "anchor": "train",
+      "expected_near": "tram",
+      "expected_far": "canoe",
+      "missing": [
+        "tram"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "anchor": "ship",
+      "expected_near": "boat",
+      "expected_far": "truck",
+      "missing": [],
+      "near": 0.6914589860843873,
+      "far": 0.23238461650294107,
+      "passes": true
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "anchor": "scooter",
+      "expected_near": "bicycle",
+      "expected_far": "ferry",
+      "missing": [],
+      "near": 0.6994689390522977,
+      "far": 0.1915387550790129,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "anchor": "red",
+      "expected_near": "maroon",
+      "expected_far": "green",
+      "missing": [],
+      "near": 0.5736521008217043,
+      "far": 0.8199785410604421,
+      "passes": false
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "anchor": "blue",
+      "expected_near": "navy",
+      "expected_far": "orange",
+      "missing": [],
+      "near": 0.3771282700612744,
+      "far": 0.7113953541817828,
+      "passes": false
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "anchor": "pink",
+      "expected_near": "red",
+      "expected_far": "black",
+      "missing": [],
+      "near": 0.7492530138518524,
+      "far": 0.6912684502181188,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "anchor": "white",
+      "expected_near": "cream",
+      "expected_far": "black",
+      "missing": [],
+      "near": 0.38396853000903586,
+      "far": 0.8649151792109069,
+      "passes": false
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "anchor": "green",
+      "expected_near": "lime",
+      "expected_far": "purple",
+      "missing": [],
+      "near": 0.4619838599524478,
+      "far": 0.725867152036533,
+      "passes": false
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "anchor": "gray",
+      "expected_near": "silver",
+      "expected_far": "red",
+      "missing": [],
+      "near": 0.45071186142272157,
+      "far": 0.6909690666426686,
+      "passes": false
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "anchor": "cat",
+      "expected_near": "lion",
+      "expected_far": "fish",
+      "missing": [],
+      "near": 0.5955204410836958,
+      "far": 0.4912447463791926,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "anchor": "dog",
+      "expected_near": "wolf",
+      "expected_far": "salmon",
+      "missing": [],
+      "near": 0.5361456414127115,
+      "far": 0.32211551608706007,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "anchor": "duck",
+      "expected_near": "goose",
+      "expected_far": "lizard",
+      "missing": [],
+      "near": 0.6232818288379709,
+      "far": 0.2894794530336631,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "anchor": "shark",
+      "expected_near": "salmon",
+      "expected_far": "pigeon",
+      "missing": [],
+      "near": 0.5035634674793287,
+      "far": 0.3463964768943827,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "anchor": "horse",
+      "expected_near": "donkey",
+      "expected_far": "spider",
+      "missing": [],
+      "near": 0.5212823843837282,
+      "far": 0.37621446644173046,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "anchor": "bee",
+      "expected_near": "wasp",
+      "expected_far": "cow",
+      "missing": [],
+      "near": 0.36625715456072183,
+      "far": 0.31542059192773697,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "anchor": "lemon",
+      "expected_near": "lime",
+      "expected_far": "bread",
+      "missing": [],
+      "near": 0.8361680365193944,
+      "far": 0.5620997099271837,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "anchor": "cheddar",
+      "expected_near": "cheese",
+      "expected_far": "banana",
+      "missing": [],
+      "near": 0.7331444889449956,
+      "far": 0.29912992599056765,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "anchor": "apple",
+      "expected_near": "pear",
+      "expected_far": "salmon",
+      "missing": [],
+      "near": 0.5890596848703127,
+      "far": 0.3271412729731228,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "anchor": "carrot",
+      "expected_near": "potato",
+      "expected_far": "beef",
+      "missing": [],
+      "near": 0.6020950902454223,
+      "far": 0.3267680593519059,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "anchor": "tea",
+      "expected_near": "coffee",
+      "expected_far": "steak",
+      "missing": [],
+      "near": 0.772952034954757,
+      "far": 0.3339198730652929,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "anchor": "bread",
+      "expected_near": "toast",
+      "expected_far": "grape",
+      "missing": [],
+      "near": 0.7387342939360741,
+      "far": 0.4179369372364151,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "anchor": "trumpet",
+      "expected_near": "trombone",
+      "expected_far": "violin",
+      "missing": [],
+      "near": 0.8366617022537437,
+      "far": 0.7020120486284882,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "anchor": "piano",
+      "expected_near": "harpsichord",
+      "expected_far": "flute",
+      "missing": [],
+      "near": 0.7167238966152473,
+      "far": 0.7705824058028483,
+      "passes": false
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "anchor": "violin",
+      "expected_near": "cello",
+      "expected_far": "drum",
+      "missing": [],
+      "near": 0.9246985904101137,
+      "far": 0.5099798022774723,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "anchor": "guitar",
+      "expected_near": "banjo",
+      "expected_far": "tuba",
+      "missing": [],
+      "near": 0.7433524977957584,
+      "far": 0.4652221424490104,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "anchor": "flute",
+      "expected_near": "clarinet",
+      "expected_far": "drum",
+      "missing": [],
+      "near": 0.8792536932935409,
+      "far": 0.602632130985744,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "anchor": "cymbal",
+      "expected_near": "gong",
+      "expected_far": "saxophone",
+      "missing": [
+        "cymbal"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "anchor": "glass",
+      "expected_near": "crystal",
+      "expected_far": "wool",
+      "missing": [],
+      "near": 0.6151937647543793,
+      "far": 0.33052886414540555,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "anchor": "steel",
+      "expected_near": "iron",
+      "expected_far": "cotton",
+      "missing": [],
+      "near": 0.7973461643238753,
+      "far": 0.4295684060094934,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "anchor": "wood",
+      "expected_near": "timber",
+      "expected_far": "metal",
+      "missing": [],
+      "near": 0.6380635920144025,
+      "far": 0.5814782572593502,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "anchor": "velvet",
+      "expected_near": "silk",
+      "expected_far": "concrete",
+      "missing": [],
+      "near": 0.5810335632530093,
+      "far": 0.20336001799851483,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "anchor": "rubber",
+      "expected_near": "plastic",
+      "expected_far": "diamond",
+      "missing": [],
+      "near": 0.7146614765399949,
+      "far": 0.42358122487420424,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "anchor": "sand",
+      "expected_near": "gravel",
+      "expected_far": "silk",
+      "missing": [],
+      "near": 0.7123791786785284,
+      "far": 0.379376219335292,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "anchor": "car",
+      "expected_near": "bus",
+      "expected_far": "boat",
+      "missing": [],
+      "near": 0.7379093050990939,
+      "far": 0.5237698734553139,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "anchor": "airplane",
+      "expected_near": "helicopter",
+      "expected_far": "canoe",
+      "missing": [],
+      "near": 0.6734999815245213,
+      "far": 0.22616811865300607,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "anchor": "bicycle",
+      "expected_near": "motorcycle",
+      "expected_far": "yacht",
+      "missing": [],
+      "near": 0.797497489419341,
+      "far": 0.41147123426704607,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "anchor": "train",
+      "expected_near": "tram",
+      "expected_far": "canoe",
+      "missing": [],
+      "near": 0.6541014723941725,
+      "far": 0.31526544096882775,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "anchor": "ship",
+      "expected_near": "boat",
+      "expected_far": "truck",
+      "missing": [],
+      "near": 0.8248085296959877,
+      "far": 0.49535271707986517,
+      "passes": true
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "anchor": "scooter",
+      "expected_near": "bicycle",
+      "expected_far": "ferry",
+      "missing": [],
+      "near": 0.4964052472634789,
+      "far": 0.11099388195587906,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "anchor": "red",
+      "expected_near": "maroon",
+      "expected_far": "green",
+      "missing": [
+        "maroon"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "anchor": "blue",
+      "expected_near": "navy",
+      "expected_far": "orange",
+      "missing": [],
+      "near": 0.3034101398041712,
+      "far": 0.6313295713803742,
+      "passes": false
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "anchor": "pink",
+      "expected_near": "red",
+      "expected_far": "black",
+      "missing": [],
+      "near": 0.5547489868666629,
+      "far": 0.49029095619154783,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "anchor": "white",
+      "expected_near": "cream",
+      "expected_far": "black",
+      "missing": [],
+      "near": 0.3436427235826835,
+      "far": 0.8290725476470018,
+      "passes": false
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "anchor": "green",
+      "expected_near": "lime",
+      "expected_far": "purple",
+      "missing": [],
+      "near": 0.3551700002354855,
+      "far": 0.5253290124583246,
+      "passes": false
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "anchor": "gray",
+      "expected_near": "silver",
+      "expected_far": "red",
+      "missing": [],
+      "near": 0.40139452653950675,
+      "far": 0.5159614444351804,
+      "passes": false
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "anchor": "cat",
+      "expected_near": "lion",
+      "expected_far": "fish",
+      "missing": [],
+      "near": 0.35972803219070715,
+      "far": 0.46437914463795843,
+      "passes": false
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "anchor": "dog",
+      "expected_near": "wolf",
+      "expected_far": "salmon",
+      "missing": [],
+      "near": 0.4844367866483401,
+      "far": 0.13060497486263645,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "anchor": "duck",
+      "expected_near": "goose",
+      "expected_far": "lizard",
+      "missing": [],
+      "near": 0.545458690615783,
+      "far": 0.33068108490103065,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "anchor": "shark",
+      "expected_near": "salmon",
+      "expected_far": "pigeon",
+      "missing": [],
+      "near": 0.45172842402635693,
+      "far": 0.20574247480033606,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "anchor": "horse",
+      "expected_near": "donkey",
+      "expected_far": "spider",
+      "missing": [],
+      "near": 0.47849436851881316,
+      "far": 0.2607330860888023,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "anchor": "bee",
+      "expected_near": "wasp",
+      "expected_far": "cow",
+      "missing": [
+        "wasp"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "anchor": "lemon",
+      "expected_near": "lime",
+      "expected_far": "bread",
+      "missing": [],
+      "near": 0.5854727248539008,
+      "far": 0.2462876453641552,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "anchor": "cheddar",
+      "expected_near": "cheese",
+      "expected_far": "banana",
+      "missing": [
+        "cheddar"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "anchor": "apple",
+      "expected_near": "pear",
+      "expected_far": "salmon",
+      "missing": [],
+      "near": 0.4536631888127615,
+      "far": 0.2556996354062645,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "anchor": "carrot",
+      "expected_near": "potato",
+      "expected_far": "beef",
+      "missing": [],
+      "near": 0.4071015561775102,
+      "far": 0.25298077474055647,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "anchor": "tea",
+      "expected_near": "coffee",
+      "expected_far": "steak",
+      "missing": [],
+      "near": 0.5948832195380203,
+      "far": 0.28842624566616815,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "anchor": "bread",
+      "expected_near": "toast",
+      "expected_far": "grape",
+      "missing": [],
+      "near": 0.48887844825906485,
+      "far": 0.2954271530864592,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "anchor": "trumpet",
+      "expected_near": "trombone",
+      "expected_far": "violin",
+      "missing": [
+        "trombone"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "anchor": "piano",
+      "expected_near": "harpsichord",
+      "expected_far": "flute",
+      "missing": [
+        "harpsichord",
+        "flute"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "anchor": "violin",
+      "expected_near": "cello",
+      "expected_far": "drum",
+      "missing": [
+        "cello"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "anchor": "guitar",
+      "expected_near": "banjo",
+      "expected_far": "tuba",
+      "missing": [
+        "banjo",
+        "tuba"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "anchor": "flute",
+      "expected_near": "clarinet",
+      "expected_far": "drum",
+      "missing": [
+        "flute",
+        "clarinet"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "anchor": "cymbal",
+      "expected_near": "gong",
+      "expected_far": "saxophone",
+      "missing": [
+        "cymbal",
+        "gong",
+        "saxophone"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "anchor": "glass",
+      "expected_near": "crystal",
+      "expected_far": "wool",
+      "missing": [],
+      "near": 0.45082543870191755,
+      "far": 0.18394664591482926,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "anchor": "steel",
+      "expected_near": "iron",
+      "expected_far": "cotton",
+      "missing": [],
+      "near": 0.6167814249340547,
+      "far": 0.3698733077748201,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "anchor": "wood",
+      "expected_near": "timber",
+      "expected_far": "metal",
+      "missing": [],
+      "near": 0.6430624429023717,
+      "far": 0.4756668425530202,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "anchor": "velvet",
+      "expected_near": "silk",
+      "expected_far": "concrete",
+      "missing": [],
+      "near": 0.6035988099934684,
+      "far": 0.10710680239286965,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "anchor": "rubber",
+      "expected_near": "plastic",
+      "expected_far": "diamond",
+      "missing": [],
+      "near": 0.5321226196002854,
+      "far": 0.31740389728344676,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "anchor": "sand",
+      "expected_near": "gravel",
+      "expected_far": "silk",
+      "missing": [],
+      "near": 0.42751708845795666,
+      "far": 0.27069752676286274,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "anchor": "car",
+      "expected_near": "bus",
+      "expected_far": "boat",
+      "missing": [],
+      "near": 0.5887548011039757,
+      "far": 0.41410881913253994,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "anchor": "airplane",
+      "expected_near": "helicopter",
+      "expected_far": "canoe",
+      "missing": [],
+      "near": 0.5091254976582729,
+      "far": 0.3175033133281952,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "anchor": "bicycle",
+      "expected_near": "motorcycle",
+      "expected_far": "yacht",
+      "missing": [],
+      "near": 0.6375744066242692,
+      "far": 0.2470421144023759,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "anchor": "train",
+      "expected_near": "tram",
+      "expected_far": "canoe",
+      "missing": [],
+      "near": 0.2200213049301486,
+      "far": 0.0601772567014557,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "anchor": "ship",
+      "expected_near": "boat",
+      "expected_far": "truck",
+      "missing": [],
+      "near": 0.6389327553605504,
+      "far": 0.3314239450863864,
+      "passes": true
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "anchor": "scooter",
+      "expected_near": "bicycle",
+      "expected_far": "ferry",
+      "missing": [
+        "scooter"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "anchor": "red",
+      "expected_near": "maroon",
+      "expected_far": "green",
+      "missing": [
+        "red",
+        "maroon",
+        "green"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "anchor": "blue",
+      "expected_near": "navy",
+      "expected_far": "orange",
+      "missing": [
+        "blue",
+        "navy"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "anchor": "pink",
+      "expected_near": "red",
+      "expected_far": "black",
+      "missing": [
+        "pink",
+        "red",
+        "black"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "anchor": "white",
+      "expected_near": "cream",
+      "expected_far": "black",
+      "missing": [
+        "white",
+        "black"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "anchor": "green",
+      "expected_near": "lime",
+      "expected_far": "purple",
+      "missing": [
+        "green",
+        "purple"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "anchor": "gray",
+      "expected_near": "silver",
+      "expected_far": "red",
+      "missing": [
+        "gray",
+        "silver",
+        "red"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "anchor": "cat",
+      "expected_near": "lion",
+      "expected_far": "fish",
+      "missing": [],
+      "near": 0.9069198441844812,
+      "far": 0.6542486251234634,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "anchor": "dog",
+      "expected_near": "wolf",
+      "expected_far": "salmon",
+      "missing": [
+        "salmon"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "anchor": "duck",
+      "expected_near": "goose",
+      "expected_far": "lizard",
+      "missing": [],
+      "near": 0.9379306203331628,
+      "far": 0.8119188611061454,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "anchor": "shark",
+      "expected_near": "salmon",
+      "expected_far": "pigeon",
+      "missing": [
+        "salmon"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "anchor": "horse",
+      "expected_near": "donkey",
+      "expected_far": "spider",
+      "missing": [],
+      "near": 0.9593640469201817,
+      "far": 0.5815321899054382,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "anchor": "bee",
+      "expected_near": "wasp",
+      "expected_far": "cow",
+      "missing": [],
+      "near": 0.9304616634208072,
+      "far": 0.6449636330763813,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "anchor": "lemon",
+      "expected_near": "lime",
+      "expected_far": "bread",
+      "missing": [],
+      "near": 0.6964777140828525,
+      "far": 0.6722925992674752,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "anchor": "cheddar",
+      "expected_near": "cheese",
+      "expected_far": "banana",
+      "missing": [
+        "cheddar"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "anchor": "apple",
+      "expected_near": "pear",
+      "expected_far": "salmon",
+      "missing": [
+        "salmon"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "anchor": "carrot",
+      "expected_near": "potato",
+      "expected_far": "beef",
+      "missing": [
+        "beef"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "anchor": "tea",
+      "expected_near": "coffee",
+      "expected_far": "steak",
+      "missing": [],
+      "near": 0.8915464139756758,
+      "far": 0.5991642266279504,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "anchor": "bread",
+      "expected_near": "toast",
+      "expected_far": "grape",
+      "missing": [],
+      "near": 0.9473722469801746,
+      "far": 0.5469891083453754,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "anchor": "trumpet",
+      "expected_near": "trombone",
+      "expected_far": "violin",
+      "missing": [],
+      "near": 0.921740150809712,
+      "far": 0.85663667363204,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "anchor": "piano",
+      "expected_near": "harpsichord",
+      "expected_far": "flute",
+      "missing": [
+        "harpsichord"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "anchor": "violin",
+      "expected_near": "cello",
+      "expected_far": "drum",
+      "missing": [],
+      "near": 0.9435771092125789,
+      "far": 0.7582380603384288,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "anchor": "guitar",
+      "expected_near": "banjo",
+      "expected_far": "tuba",
+      "missing": [],
+      "near": 0.8981531593400823,
+      "far": 0.8293235706553834,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "anchor": "flute",
+      "expected_near": "clarinet",
+      "expected_far": "drum",
+      "missing": [],
+      "near": 0.8994890733189809,
+      "far": 0.6965543081698476,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "anchor": "cymbal",
+      "expected_near": "gong",
+      "expected_far": "saxophone",
+      "missing": [],
+      "near": 0.9129299057837519,
+      "far": 0.7852715063892248,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "anchor": "glass",
+      "expected_near": "crystal",
+      "expected_far": "wool",
+      "missing": [
+        "crystal",
+        "wool"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "anchor": "steel",
+      "expected_near": "iron",
+      "expected_far": "cotton",
+      "missing": [
+        "steel",
+        "cotton"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "anchor": "wood",
+      "expected_near": "timber",
+      "expected_far": "metal",
+      "missing": [
+        "timber",
+        "metal"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "anchor": "velvet",
+      "expected_near": "silk",
+      "expected_far": "concrete",
+      "missing": [
+        "velvet",
+        "silk",
+        "concrete"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "anchor": "rubber",
+      "expected_near": "plastic",
+      "expected_far": "diamond",
+      "missing": [
+        "rubber",
+        "plastic"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "anchor": "sand",
+      "expected_near": "gravel",
+      "expected_far": "silk",
+      "missing": [
+        "silk"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "anchor": "car",
+      "expected_near": "bus",
+      "expected_far": "boat",
+      "missing": [],
+      "near": 0.9214020084037453,
+      "far": 0.6054968573238682,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "anchor": "airplane",
+      "expected_near": "helicopter",
+      "expected_far": "canoe",
+      "missing": [],
+      "near": 0.9438219036813588,
+      "far": 0.6806895373208048,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "anchor": "bicycle",
+      "expected_near": "motorcycle",
+      "expected_far": "yacht",
+      "missing": [
+        "bicycle"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "anchor": "train",
+      "expected_near": "tram",
+      "expected_far": "canoe",
+      "missing": [
+        "tram"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "anchor": "ship",
+      "expected_near": "boat",
+      "expected_far": "truck",
+      "missing": [],
+      "near": 0.8937835161809611,
+      "far": 0.5938777911747439,
+      "passes": true,
+      "native_dot_passes": true
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "anchor": "scooter",
+      "expected_near": "bicycle",
+      "expected_far": "ferry",
+      "missing": [
+        "bicycle"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "anchor": "red",
+      "expected_near": "maroon",
+      "expected_far": "green",
+      "missing": [
+        "red",
+        "maroon",
+        "green"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "anchor": "blue",
+      "expected_near": "navy",
+      "expected_far": "orange",
+      "missing": [
+        "blue",
+        "navy"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "anchor": "pink",
+      "expected_near": "red",
+      "expected_far": "black",
+      "missing": [
+        "pink",
+        "red",
+        "black"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "anchor": "white",
+      "expected_near": "cream",
+      "expected_far": "black",
+      "missing": [
+        "white",
+        "cream",
+        "black"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "anchor": "green",
+      "expected_near": "lime",
+      "expected_far": "purple",
+      "missing": [
+        "green",
+        "purple"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "anchor": "gray",
+      "expected_near": "silver",
+      "expected_far": "red",
+      "missing": [
+        "gray",
+        "silver",
+        "red"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "anchor": "cat",
+      "expected_near": "lion",
+      "expected_far": "fish",
+      "missing": [
+        "fish"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "anchor": "dog",
+      "expected_near": "wolf",
+      "expected_far": "salmon",
+      "missing": [],
+      "near": 0.42620272525589376,
+      "far": 0.06487373881553958,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "anchor": "duck",
+      "expected_near": "goose",
+      "expected_far": "lizard",
+      "missing": [],
+      "near": 0.6761851273818393,
+      "far": 0.032804808038155046,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "anchor": "shark",
+      "expected_near": "salmon",
+      "expected_far": "pigeon",
+      "missing": [],
+      "near": 0.4661775155261044,
+      "far": 0.12371115259863834,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "anchor": "horse",
+      "expected_near": "donkey",
+      "expected_far": "spider",
+      "missing": [],
+      "near": 0.533346208779146,
+      "far": 0.25411563598299614,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "anchor": "bee",
+      "expected_near": "wasp",
+      "expected_far": "cow",
+      "missing": [],
+      "near": 0.8452859352978476,
+      "far": 0.13595856230950454,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "anchor": "lemon",
+      "expected_near": "lime",
+      "expected_far": "bread",
+      "missing": [],
+      "near": 0.6362681611489174,
+      "far": 0.027600740392442265,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "anchor": "cheddar",
+      "expected_near": "cheese",
+      "expected_far": "banana",
+      "missing": [
+        "cheddar"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "anchor": "apple",
+      "expected_near": "pear",
+      "expected_far": "salmon",
+      "missing": [],
+      "near": 0.8535468142550292,
+      "far": 0.08833697675321109,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "anchor": "carrot",
+      "expected_near": "potato",
+      "expected_far": "beef",
+      "missing": [
+        "beef"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "anchor": "tea",
+      "expected_near": "coffee",
+      "expected_far": "steak",
+      "missing": [
+        "steak"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "anchor": "bread",
+      "expected_near": "toast",
+      "expected_far": "grape",
+      "missing": [
+        "toast"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "anchor": "trumpet",
+      "expected_near": "trombone",
+      "expected_far": "violin",
+      "missing": [],
+      "near": 0.8431252134821997,
+      "far": 0.31636711675244744,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "anchor": "piano",
+      "expected_near": "harpsichord",
+      "expected_far": "flute",
+      "missing": [],
+      "near": 0.6937090029649238,
+      "far": 0.43061932923549906,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "anchor": "violin",
+      "expected_near": "cello",
+      "expected_far": "drum",
+      "missing": [],
+      "near": 0.9018570996781282,
+      "far": 0.30834629127386454,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "anchor": "guitar",
+      "expected_near": "banjo",
+      "expected_far": "tuba",
+      "missing": [],
+      "near": 0.7872133713280921,
+      "far": 0.29580283282649633,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "anchor": "flute",
+      "expected_near": "clarinet",
+      "expected_far": "drum",
+      "missing": [],
+      "near": 0.7388392393689451,
+      "far": 0.37789134269147673,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "anchor": "cymbal",
+      "expected_near": "gong",
+      "expected_far": "saxophone",
+      "missing": [],
+      "near": 0.7441498084707568,
+      "far": 0.5190717036630946,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "anchor": "glass",
+      "expected_near": "crystal",
+      "expected_far": "wool",
+      "missing": [
+        "glass",
+        "crystal",
+        "wool"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "anchor": "steel",
+      "expected_near": "iron",
+      "expected_far": "cotton",
+      "missing": [
+        "steel",
+        "iron",
+        "cotton"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "anchor": "wood",
+      "expected_near": "timber",
+      "expected_far": "metal",
+      "missing": [
+        "wood",
+        "timber",
+        "metal"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "anchor": "velvet",
+      "expected_near": "silk",
+      "expected_far": "concrete",
+      "missing": [
+        "velvet",
+        "silk",
+        "concrete"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "anchor": "rubber",
+      "expected_near": "plastic",
+      "expected_far": "diamond",
+      "missing": [
+        "rubber",
+        "plastic",
+        "diamond"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "anchor": "sand",
+      "expected_near": "gravel",
+      "expected_far": "silk",
+      "missing": [
+        "sand",
+        "gravel",
+        "silk"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "anchor": "car",
+      "expected_near": "bus",
+      "expected_far": "boat",
+      "missing": [],
+      "near": 0.7207982643911257,
+      "far": 0.2985808506516342,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "anchor": "airplane",
+      "expected_near": "helicopter",
+      "expected_far": "canoe",
+      "missing": [
+        "airplane"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "anchor": "bicycle",
+      "expected_near": "motorcycle",
+      "expected_far": "yacht",
+      "missing": [],
+      "near": 0.7179843708209873,
+      "far": 0.09809677204340211,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "anchor": "train",
+      "expected_near": "tram",
+      "expected_far": "canoe",
+      "missing": [
+        "tram"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "anchor": "ship",
+      "expected_near": "boat",
+      "expected_far": "truck",
+      "missing": [],
+      "near": 0.7097245633033215,
+      "far": 0.457727769506286,
+      "passes": true
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "anchor": "scooter",
+      "expected_near": "bicycle",
+      "expected_far": "ferry",
+      "missing": [
+        "scooter"
+      ]
+    }
+  ],
+  "moves": [
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "start": "red",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten red toward pink.",
+      "missing": [],
+      "start_cos": 0.670373995239579,
+      "end_cos": 0.6769044502427111,
+      "delta": 0.006530455003132096,
+      "improves_cos": true,
+      "start_rank": 7,
+      "start_domain_rank": 4,
+      "full_rank": 6,
+      "domain_rank": 5,
+      "near": [
+        "blue",
+        "yellow",
+        "black",
+        "purple"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "start": "black",
+      "target": "gray",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "Black and white should approach gray.",
+      "missing": [],
+      "start_cos": 0.6129960457956173,
+      "end_cos": 0.6632619223439655,
+      "delta": 0.05026587654834824,
+      "improves_cos": true,
+      "start_rank": 3,
+      "start_domain_rank": 2,
+      "full_rank": 2,
+      "domain_rank": 1,
+      "near": [
+        "blacks",
+        "gray",
+        "blue",
+        "grey"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "start": "blue",
+      "target": "purple",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Blue plus red is expected to approach purple in a paint-like reading.",
+      "missing": [],
+      "start_cos": 0.7536636945346854,
+      "end_cos": 0.7870037940785044,
+      "delta": 0.033340099543819,
+      "improves_cos": true,
+      "start_rank": 2,
+      "start_domain_rank": 2,
+      "full_rank": 2,
+      "domain_rank": 2,
+      "near": [
+        "yellow",
+        "purple",
+        "reds",
+        "pink"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "start": "yellow",
+      "target": "orange",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Yellow plus red is expected to approach orange.",
+      "missing": [],
+      "start_cos": 0.6046144271253542,
+      "end_cos": 0.6213473424784675,
+      "delta": 0.016732915353113276,
+      "improves_cos": true,
+      "start_rank": 8,
+      "start_domain_rank": 5,
+      "full_rank": 13,
+      "domain_rank": 7,
+      "near": [
+        "blue",
+        "purple",
+        "reds",
+        "yellowish"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "start": "blue",
+      "target": "teal",
+      "tiles": [
+        [
+          "green",
+          1
+        ]
+      ],
+      "reason": "Blue plus green is expected to approach teal.",
+      "missing": [],
+      "start_cos": 0.6410935057653342,
+      "end_cos": 0.639849772809161,
+      "delta": -0.0012437329561731936,
+      "improves_cos": false,
+      "start_rank": 8,
+      "start_domain_rank": 7,
+      "full_rank": 6,
+      "domain_rank": 5,
+      "near": [
+        "red",
+        "yellow",
+        "purple",
+        "greenish"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "colour",
+      "start": "maroon",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten maroon toward pink.",
+      "missing": [],
+      "start_cos": 0.5275269078552312,
+      "end_cos": 0.6271940094695563,
+      "delta": 0.09966710161432513,
+      "improves_cos": true,
+      "start_rank": 11,
+      "start_domain_rank": 6,
+      "full_rank": 9,
+      "domain_rank": 7,
+      "near": [
+        "blue",
+        "maroons",
+        "black",
+        "red"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "start": "lion",
+      "target": "lioness",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "lioness"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "start": "bull",
+      "target": "cow",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [],
+      "start_cos": 0.52967114135666,
+      "end_cos": 0.47761939120422336,
+      "delta": -0.05205175015243668,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 1,
+      "full_rank": 2,
+      "domain_rank": 1,
+      "near": [
+        "bulls",
+        "cow",
+        "cattle",
+        "bovine"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "start": "rooster",
+      "target": "hen",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [],
+      "start_cos": 0.640003505480174,
+      "end_cos": 0.5628904684456186,
+      "delta": -0.07711303703455541,
+      "improves_cos": false,
+      "start_rank": 4,
+      "start_domain_rank": 1,
+      "full_rank": 5,
+      "domain_rank": 1,
+      "near": [
+        "roosters",
+        "hens",
+        "chickens",
+        "chicken"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "start": "dog",
+      "target": "puppy",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [],
+      "start_cos": 0.84120206274848,
+      "end_cos": 0.6186834371457837,
+      "delta": -0.2225186256026963,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 1,
+      "full_rank": 1,
+      "domain_rank": 1,
+      "near": [
+        "puppy",
+        "dogs",
+        "pup",
+        "pups"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "start": "cat",
+      "target": "kitten",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [],
+      "start_cos": 0.8485484195147197,
+      "end_cos": 0.578117568409557,
+      "delta": -0.27043085110516274,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 1,
+      "full_rank": 1,
+      "domain_rank": 1,
+      "near": [
+        "kitten",
+        "cats",
+        "kitty",
+        "feline"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "animals",
+      "start": "horse",
+      "target": "foal",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "foal"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "start": "lemon",
+      "target": "lemonade",
+      "tiles": [
+        [
+          "water",
+          1
+        ],
+        [
+          "sugar",
+          1
+        ]
+      ],
+      "reason": "Add water and sugar to lemon.",
+      "missing": [],
+      "start_cos": 0.6312855649408456,
+      "end_cos": 0.5760189475255244,
+      "delta": -0.05526661741532124,
+      "improves_cos": false,
+      "start_rank": 4,
+      "start_domain_rank": 2,
+      "full_rank": 7,
+      "domain_rank": 2,
+      "near": [
+        "lemons",
+        "juice",
+        "syrup",
+        "sugars"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "start": "bread",
+      "target": "toast",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating bread can make toast.",
+      "missing": [],
+      "start_cos": 0.5227446270875189,
+      "end_cos": 0.47383618066595384,
+      "delta": -0.048908446421565055,
+      "improves_cos": false,
+      "start_rank": 30,
+      "start_domain_rank": 2,
+      "full_rank": 29,
+      "domain_rank": 1,
+      "near": [
+        "breads",
+        "heats",
+        "ovens",
+        "oven"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "start": "milk",
+      "target": "cheese",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Fermentation is one step toward cheese; this is deliberately approximate.",
+      "missing": [],
+      "start_cos": 0.4674510278919485,
+      "end_cos": 0.422184471659397,
+      "delta": -0.04526655623255149,
+      "improves_cos": false,
+      "start_rank": 13,
+      "start_domain_rank": 1,
+      "full_rank": 26,
+      "domain_rank": 2,
+      "near": [
+        "dairy",
+        "yeast",
+        "yogurt",
+        "buttermilk"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "start": "grape",
+      "target": "wine",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Ferment grapes into wine.",
+      "missing": [],
+      "start_cos": 0.6904066110405024,
+      "end_cos": 0.672502843361674,
+      "delta": -0.017903767678828397,
+      "improves_cos": false,
+      "start_rank": 5,
+      "start_domain_rank": 1,
+      "full_rank": 3,
+      "domain_rank": 1,
+      "near": [
+        "grapes",
+        "winemaking",
+        "wine",
+        "wines"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "start": "cucumber",
+      "target": "pickle",
+      "tiles": [
+        [
+          "vinegar",
+          1
+        ]
+      ],
+      "reason": "Pickle cucumber in vinegar.",
+      "missing": [],
+      "start_cos": 0.5763297206954006,
+      "end_cos": 0.6338252356745825,
+      "delta": 0.05749551497918193,
+      "improves_cos": true,
+      "start_rank": 11,
+      "start_domain_rank": 1,
+      "full_rank": 4,
+      "domain_rank": 1,
+      "near": [
+        "cucumbers",
+        "vinaigrette",
+        "pickled",
+        "pickle"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "food",
+      "start": "potato",
+      "target": "fries",
+      "tiles": [
+        [
+          "oil",
+          1
+        ],
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Fry potato in hot oil; cutting is omitted.",
+      "missing": [],
+      "start_cos": 0.5958897329676556,
+      "end_cos": 0.4555066545181268,
+      "delta": -0.1403830784495288,
+      "improves_cos": false,
+      "start_rank": 7,
+      "start_domain_rank": 1,
+      "full_rank": 15,
+      "domain_rank": 1,
+      "near": [
+        "potatoes",
+        "heats",
+        "oils",
+        "canola"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "trombone",
+      "tiles": [
+        [
+          "valve",
+          -1
+        ],
+        [
+          "slide",
+          1
+        ]
+      ],
+      "reason": "Replace valves with a slide; ignores other construction differences.",
+      "missing": [],
+      "start_cos": 0.7971931475154632,
+      "end_cos": 0.47706256254370716,
+      "delta": -0.32013058497175606,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 1,
+      "full_rank": 2,
+      "domain_rank": 1,
+      "near": [
+        "slides",
+        "trombone",
+        "saxophone",
+        "slid"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "start": "violin",
+      "target": "cello",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger violin-family instrument.",
+      "missing": [],
+      "start_cos": 0.8985950913775529,
+      "end_cos": 0.7159076521294298,
+      "delta": -0.18268743924812314,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 1,
+      "full_rank": 1,
+      "domain_rank": 1,
+      "near": [
+        "cello",
+        "violins",
+        "violinist",
+        "piano"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "start": "guitar",
+      "target": "banjo",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "skin",
+          1
+        ]
+      ],
+      "reason": "Swap wooden soundboard for a skin; approximate construction analogy.",
+      "missing": [],
+      "start_cos": 0.7386351182922372,
+      "end_cos": 0.4005327369849699,
+      "delta": -0.3381023813072673,
+      "improves_cos": false,
+      "start_rank": 5,
+      "start_domain_rank": 1,
+      "full_rank": 9,
+      "domain_rank": 2,
+      "near": [
+        "guitars",
+        "guitarists",
+        "guitarist",
+        "skins"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "start": "piano",
+      "target": "harpsichord",
+      "tiles": [
+        [
+          "hammer",
+          -1
+        ],
+        [
+          "pluck",
+          1
+        ]
+      ],
+      "reason": "Replace hammer action with plucking.",
+      "missing": [
+        "harpsichord"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "start": "clarinet",
+      "target": "saxophone",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "brass",
+          1
+        ]
+      ],
+      "reason": "Similar reed instruments, changed material; approximate.",
+      "missing": [],
+      "start_cos": 0.8510833622636451,
+      "end_cos": 0.6715866369390906,
+      "delta": -0.17949672532455452,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 1,
+      "full_rank": 3,
+      "domain_rank": 3,
+      "near": [
+        "trombone",
+        "tuba",
+        "saxophone",
+        "trumpet"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "tuba",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger brass-family instrument.",
+      "missing": [],
+      "start_cos": 0.7495179150159881,
+      "end_cos": 0.6111768845517962,
+      "delta": -0.13834103046419188,
+      "improves_cos": false,
+      "start_rank": 4,
+      "start_domain_rank": 2,
+      "full_rank": 4,
+      "domain_rank": 2,
+      "near": [
+        "trumpets",
+        "trumpeter",
+        "trombone",
+        "tuba"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "start": "water",
+      "target": "ice",
+      "tiles": [
+        [
+          "cold",
+          1
+        ]
+      ],
+      "reason": "Cooling water toward ice.",
+      "missing": [],
+      "start_cos": 0.28534026309353827,
+      "end_cos": 0.5080721472364151,
+      "delta": 0.22273188414287687,
+      "improves_cos": true,
+      "start_rank": 281,
+      "start_domain_rank": 3,
+      "full_rank": 15,
+      "domain_rank": 1,
+      "near": [
+        "chilly",
+        "frigid",
+        "colds",
+        "chilled"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "start": "ice",
+      "target": "water",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating ice toward water.",
+      "missing": [],
+      "start_cos": 0.28534026309353827,
+      "end_cos": 0.3642080201132978,
+      "delta": 0.07886775701975951,
+      "improves_cos": true,
+      "start_rank": 116,
+      "start_domain_rank": 3,
+      "full_rank": 97,
+      "domain_rank": 2,
+      "near": [
+        "heats",
+        "icy",
+        "cold",
+        "frigid"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "start": "glass",
+      "target": "crystal",
+      "tiles": [
+        [
+          "transparent",
+          1
+        ]
+      ],
+      "reason": "More transparent glass-like material; crystal is an imperfect target.",
+      "missing": [],
+      "start_cos": 0.44330945946573175,
+      "end_cos": 0.46339458607591966,
+      "delta": 0.02008512661018791,
+      "improves_cos": true,
+      "start_rank": 16,
+      "start_domain_rank": 1,
+      "full_rank": 5,
+      "domain_rank": 1,
+      "near": [
+        "translucent",
+        "opaque",
+        "transparency",
+        "glazed"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "start": "wood",
+      "target": "charcoal",
+      "tiles": [
+        [
+          "fire",
+          1
+        ]
+      ],
+      "reason": "Burning wood toward charcoal; excludes complete combustion.",
+      "missing": [],
+      "start_cos": 0.3859955812179061,
+      "end_cos": 0.4594346471144495,
+      "delta": 0.07343906589654337,
+      "improves_cos": true,
+      "start_rank": 55,
+      "start_domain_rank": 2,
+      "full_rank": 39,
+      "domain_rank": 2,
+      "near": [
+        "fires",
+        "flames",
+        "fireplaces",
+        "timber"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "start": "sand",
+      "target": "glass",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heat sand toward glass; ignores temperature and composition.",
+      "missing": [],
+      "start_cos": 0.0936975272699248,
+      "end_cos": 0.1278334730883959,
+      "delta": 0.03413594581847111,
+      "improves_cos": true,
+      "start_rank": 2466,
+      "start_domain_rank": 15,
+      "full_rank": 1760,
+      "domain_rank": 16,
+      "near": [
+        "heats",
+        "sands",
+        "warmth",
+        "warm"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "materials",
+      "start": "iron",
+      "target": "rust",
+      "tiles": [
+        [
+          "oxygen",
+          1
+        ]
+      ],
+      "reason": "Oxidation of iron; water omitted.",
+      "missing": [],
+      "start_cos": 0.3282430247105623,
+      "end_cos": 0.25929462667572567,
+      "delta": -0.06894839803483666,
+      "improves_cos": false,
+      "start_rank": 50,
+      "start_domain_rank": 4,
+      "full_rank": 122,
+      "domain_rank": 5,
+      "near": [
+        "magnesium",
+        "aluminum",
+        "hydrogen",
+        "calcium"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "start": "boat",
+      "target": "airplane",
+      "tiles": [
+        [
+          "water",
+          -1
+        ],
+        [
+          "air",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from water to air.",
+      "missing": [],
+      "start_cos": 0.3236492348980157,
+      "end_cos": 0.5018539036513643,
+      "delta": 0.17820466875334856,
+      "improves_cos": true,
+      "start_rank": 204,
+      "start_domain_rank": 8,
+      "full_rank": 2,
+      "domain_rank": 1,
+      "near": [
+        "aircraft",
+        "airplane",
+        "ship",
+        "boats"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "start": "car",
+      "target": "boat",
+      "tiles": [
+        [
+          "road",
+          -1
+        ],
+        [
+          "water",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from road to water.",
+      "missing": [],
+      "start_cos": 0.312160171541749,
+      "end_cos": 0.37653533623706237,
+      "delta": 0.06437516469531335,
+      "improves_cos": true,
+      "start_rank": 190,
+      "start_domain_rank": 8,
+      "full_rank": 8,
+      "domain_rank": 1,
+      "near": [
+        "seawater",
+        "floodwaters",
+        "automobile",
+        "subcompact"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "start": "car",
+      "target": "bicycle",
+      "tiles": [
+        [
+          "engine",
+          -1
+        ],
+        [
+          "pedal",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from engine to pedals.",
+      "missing": [],
+      "start_cos": 0.4155584810784896,
+      "end_cos": 0.5608687260603045,
+      "delta": 0.14531024498181488,
+      "improves_cos": true,
+      "start_rank": 98,
+      "start_domain_rank": 6,
+      "full_rank": 3,
+      "domain_rank": 1,
+      "near": [
+        "pedals",
+        "bicycles",
+        "bicycle",
+        "bike"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "start": "bicycle",
+      "target": "motorcycle",
+      "tiles": [
+        [
+          "pedal",
+          -1
+        ],
+        [
+          "engine",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from pedals to engine.",
+      "missing": [],
+      "start_cos": 0.7617577521608847,
+      "end_cos": 0.5863177117109359,
+      "delta": -0.17544004044994876,
+      "improves_cos": false,
+      "start_rank": 4,
+      "start_domain_rank": 1,
+      "full_rank": 2,
+      "domain_rank": 1,
+      "near": [
+        "engines",
+        "motorcycle",
+        "motorcycles",
+        "motorbike"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "start": "train",
+      "target": "tram",
+      "tiles": [
+        [
+          "railway",
+          -1
+        ],
+        [
+          "street",
+          1
+        ]
+      ],
+      "reason": "Move a rail vehicle onto streets; approximate.",
+      "missing": [
+        "tram"
+      ]
+    },
+    {
+      "map": "Numberbatch",
+      "domain": "transport",
+      "start": "boat",
+      "target": "submarine",
+      "tiles": [
+        [
+          "underwater",
+          1
+        ]
+      ],
+      "reason": "Add underwater travel.",
+      "missing": [],
+      "start_cos": 0.5356510353020227,
+      "end_cos": 0.7136809077740954,
+      "delta": 0.1780298724720727,
+      "improves_cos": true,
+      "start_rank": 41,
+      "start_domain_rank": 5,
+      "full_rank": 2,
+      "domain_rank": 1,
+      "near": [
+        "boats",
+        "submarine",
+        "submarines",
+        "sailboat"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "start": "red",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten red toward pink.",
+      "missing": [],
+      "start_cos": 0.7492530138518524,
+      "end_cos": 0.7568386362131192,
+      "delta": 0.007585622361266808,
+      "improves_cos": true,
+      "start_rank": 7,
+      "start_domain_rank": 7,
+      "full_rank": 7,
+      "domain_rank": 6,
+      "near": [
+        "black",
+        "green",
+        "blue",
+        "yellow"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "start": "black",
+      "target": "gray",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "Black and white should approach gray.",
+      "missing": [],
+      "start_cos": 0.7697875791047631,
+      "end_cos": 0.8047313284468414,
+      "delta": 0.03494374934207822,
+      "improves_cos": true,
+      "start_rank": 3,
+      "start_domain_rank": 3,
+      "full_rank": 1,
+      "domain_rank": 1,
+      "near": [
+        "gray",
+        "brown",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "start": "blue",
+      "target": "purple",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Blue plus red is expected to approach purple in a paint-like reading.",
+      "missing": [],
+      "start_cos": 0.7836751692985211,
+      "end_cos": 0.8075323689561209,
+      "delta": 0.023857199657599804,
+      "improves_cos": true,
+      "start_rank": 5,
+      "start_domain_rank": 5,
+      "full_rank": 4,
+      "domain_rank": 4,
+      "near": [
+        "yellow",
+        "green",
+        "black",
+        "purple"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "start": "yellow",
+      "target": "orange",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Yellow plus red is expected to approach orange.",
+      "missing": [],
+      "start_cos": 0.7357616794001391,
+      "end_cos": 0.7512453890456938,
+      "delta": 0.015483709645554677,
+      "improves_cos": true,
+      "start_rank": 6,
+      "start_domain_rank": 6,
+      "full_rank": 6,
+      "domain_rank": 6,
+      "near": [
+        "blue",
+        "purple",
+        "green",
+        "pink"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "start": "blue",
+      "target": "teal",
+      "tiles": [
+        [
+          "green",
+          1
+        ]
+      ],
+      "reason": "Blue plus green is expected to approach teal.",
+      "missing": [],
+      "start_cos": 0.4324895524211749,
+      "end_cos": 0.403041496296766,
+      "delta": -0.029448056124408928,
+      "improves_cos": false,
+      "start_rank": 456,
+      "start_domain_rank": 12,
+      "full_rank": 948,
+      "domain_rank": 13,
+      "near": [
+        "red",
+        "yellow",
+        "black",
+        "gray"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "colour",
+      "start": "maroon",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten maroon toward pink.",
+      "missing": [],
+      "start_cos": 0.6097724233009691,
+      "end_cos": 0.7479782814162953,
+      "delta": 0.13820585811532615,
+      "improves_cos": true,
+      "start_rank": 10,
+      "start_domain_rank": 4,
+      "full_rank": 7,
+      "domain_rank": 7,
+      "near": [
+        "black",
+        "blue",
+        "red",
+        "gray"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "start": "lion",
+      "target": "lioness",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "lioness"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "start": "bull",
+      "target": "cow",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [],
+      "start_cos": 0.525518301802406,
+      "end_cos": 0.5278751324431963,
+      "delta": 0.002356830640790286,
+      "improves_cos": true,
+      "start_rank": 12,
+      "start_domain_rank": 5,
+      "full_rank": 5,
+      "domain_rank": 4,
+      "near": [
+        "horse",
+        "rider",
+        "lion",
+        "wolf"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "start": "rooster",
+      "target": "hen",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [],
+      "start_cos": 0.5015885863809904,
+      "end_cos": 0.49813206520640974,
+      "delta": -0.003456521174580618,
+      "improves_cos": false,
+      "start_rank": 10,
+      "start_domain_rank": 3,
+      "full_rank": 4,
+      "domain_rank": 2,
+      "near": [
+        "puppy",
+        "bulldog",
+        "crows",
+        "hen"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "start": "dog",
+      "target": "puppy",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [],
+      "start_cos": 0.7237827853975647,
+      "end_cos": 0.5246360147173471,
+      "delta": -0.19914677068021758,
+      "improves_cos": false,
+      "start_rank": 4,
+      "start_domain_rank": 2,
+      "full_rank": 33,
+      "domain_rank": 3,
+      "near": [
+        "man",
+        "cat",
+        "friend",
+        "dogs"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "start": "cat",
+      "target": "kitten",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [],
+      "start_cos": 0.5574457944458134,
+      "end_cos": 0.3591963180413127,
+      "delta": -0.19824947640450075,
+      "improves_cos": false,
+      "start_rank": 47,
+      "start_domain_rank": 9,
+      "full_rank": 728,
+      "domain_rank": 16,
+      "near": [
+        "dog",
+        "man",
+        "boy",
+        "friend"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "animals",
+      "start": "horse",
+      "target": "foal",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "foal"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "start": "lemon",
+      "target": "lemonade",
+      "tiles": [
+        [
+          "water",
+          1
+        ],
+        [
+          "sugar",
+          1
+        ]
+      ],
+      "reason": "Add water and sugar to lemon.",
+      "missing": [],
+      "start_cos": 0.5742950630313368,
+      "end_cos": 0.4456051162671164,
+      "delta": -0.1286899467642204,
+      "improves_cos": false,
+      "start_rank": 99,
+      "start_domain_rank": 8,
+      "full_rank": 474,
+      "domain_rank": 21,
+      "near": [
+        "juice",
+        "salt",
+        "milk",
+        "lime"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "start": "bread",
+      "target": "toast",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating bread can make toast.",
+      "missing": [],
+      "start_cos": 0.7387342939360741,
+      "end_cos": 0.6222756100359497,
+      "delta": -0.11645868390012448,
+      "improves_cos": false,
+      "start_rank": 5,
+      "start_domain_rank": 1,
+      "full_rank": 47,
+      "domain_rank": 6,
+      "near": [
+        "butter",
+        "flour",
+        "mixture",
+        "cooking"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "start": "milk",
+      "target": "cheese",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Fermentation is one step toward cheese; this is deliberately approximate.",
+      "missing": [],
+      "start_cos": 0.6530937727608271,
+      "end_cos": 0.5326336331355018,
+      "delta": -0.12046013962532531,
+      "improves_cos": false,
+      "start_rank": 16,
+      "start_domain_rank": 2,
+      "full_rank": 74,
+      "domain_rank": 7,
+      "near": [
+        "yeast",
+        "fermented",
+        "meat",
+        "sugar"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "start": "grape",
+      "target": "wine",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Ferment grapes into wine.",
+      "missing": [],
+      "start_cos": 0.7126176530339565,
+      "end_cos": 0.663042873131463,
+      "delta": -0.04957477990249348,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 1,
+      "full_rank": 3,
+      "domain_rank": 1,
+      "near": [
+        "grapes",
+        "fermented",
+        "wine",
+        "wines"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "start": "cucumber",
+      "target": "pickle",
+      "tiles": [
+        [
+          "vinegar",
+          1
+        ]
+      ],
+      "reason": "Pickle cucumber in vinegar.",
+      "missing": [],
+      "start_cos": 0.6035421001077736,
+      "end_cos": 0.6445887053733024,
+      "delta": 0.041046605265528724,
+      "improves_cos": true,
+      "start_rank": 40,
+      "start_domain_rank": 5,
+      "full_rank": 55,
+      "domain_rank": 4,
+      "near": [
+        "tomato",
+        "mayonnaise",
+        "garlic",
+        "onion"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "food",
+      "start": "potato",
+      "target": "fries",
+      "tiles": [
+        [
+          "oil",
+          1
+        ],
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Fry potato in hot oil; cutting is omitted.",
+      "missing": [],
+      "start_cos": 0.6341566050877838,
+      "end_cos": 0.4113249052514054,
+      "delta": -0.2228316998363784,
+      "improves_cos": false,
+      "start_rank": 37,
+      "start_domain_rank": 5,
+      "full_rank": 856,
+      "domain_rank": 19,
+      "near": [
+        "sugar",
+        "water",
+        "corn",
+        "butter"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "trombone",
+      "tiles": [
+        [
+          "valve",
+          -1
+        ],
+        [
+          "slide",
+          1
+        ]
+      ],
+      "reason": "Replace valves with a slide; ignores other construction differences.",
+      "missing": [],
+      "start_cos": 0.8366617022537437,
+      "end_cos": 0.44392211048295416,
+      "delta": -0.39273959177078954,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 2,
+      "full_rank": 18,
+      "domain_rank": 4,
+      "near": [
+        "tumbling",
+        "banjo",
+        "accordion",
+        "fiddle"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "start": "violin",
+      "target": "cello",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger violin-family instrument.",
+      "missing": [],
+      "start_cos": 0.9246985904101137,
+      "end_cos": 0.8685830089365417,
+      "delta": -0.056115581473571985,
+      "improves_cos": false,
+      "start_rank": 1,
+      "start_domain_rank": 1,
+      "full_rank": 1,
+      "domain_rank": 1,
+      "near": [
+        "cello",
+        "piano",
+        "concerto",
+        "harpsichord"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "start": "guitar",
+      "target": "banjo",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "skin",
+          1
+        ]
+      ],
+      "reason": "Swap wooden soundboard for a skin; approximate construction analogy.",
+      "missing": [],
+      "start_cos": 0.7433524977957584,
+      "end_cos": 0.37802823122909124,
+      "delta": -0.36532426656666717,
+      "improves_cos": false,
+      "start_rank": 12,
+      "start_domain_rank": 4,
+      "full_rank": 337,
+      "domain_rank": 11,
+      "near": [
+        "hip",
+        "rhythm",
+        "vocal",
+        "acoustic"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "start": "piano",
+      "target": "harpsichord",
+      "tiles": [
+        [
+          "hammer",
+          -1
+        ],
+        [
+          "pluck",
+          1
+        ]
+      ],
+      "reason": "Replace hammer action with plucking.",
+      "missing": [],
+      "start_cos": 0.7167238966152473,
+      "end_cos": 0.5002216408953517,
+      "delta": -0.21650225571989556,
+      "improves_cos": false,
+      "start_rank": 9,
+      "start_domain_rank": 7,
+      "full_rank": 8,
+      "domain_rank": 1,
+      "near": [
+        "solos",
+        "mournful",
+        "virtuosity",
+        "plucked"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "start": "clarinet",
+      "target": "saxophone",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "brass",
+          1
+        ]
+      ],
+      "reason": "Similar reed instruments, changed material; approximate.",
+      "missing": [],
+      "start_cos": 0.8866871490294952,
+      "end_cos": 0.7502209336848172,
+      "delta": -0.13646621534467795,
+      "improves_cos": false,
+      "start_rank": 1,
+      "start_domain_rank": 1,
+      "full_rank": 1,
+      "domain_rank": 1,
+      "near": [
+        "saxophone",
+        "trombone",
+        "trumpet",
+        "flute"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "tuba",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger brass-family instrument.",
+      "missing": [],
+      "start_cos": 0.6285803175098782,
+      "end_cos": 0.5438693996500309,
+      "delta": -0.0847109178598473,
+      "improves_cos": false,
+      "start_rank": 24,
+      "start_domain_rank": 10,
+      "full_rank": 28,
+      "domain_rank": 11,
+      "near": [
+        "saxophone",
+        "trombone",
+        "clarinet",
+        "flute"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "start": "water",
+      "target": "ice",
+      "tiles": [
+        [
+          "cold",
+          1
+        ]
+      ],
+      "reason": "Cooling water toward ice.",
+      "missing": [],
+      "start_cos": 0.6131161167502495,
+      "end_cos": 0.6893577575675939,
+      "delta": 0.07624164081734441,
+      "improves_cos": true,
+      "start_rank": 39,
+      "start_domain_rank": 3,
+      "full_rank": 5,
+      "domain_rank": 2,
+      "near": [
+        "dry",
+        "hot",
+        "warm",
+        "heat"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "start": "ice",
+      "target": "water",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating ice toward water.",
+      "missing": [],
+      "start_cos": 0.6131161167502495,
+      "end_cos": 0.7245345209152487,
+      "delta": 0.11141840416499926,
+      "improves_cos": true,
+      "start_rank": 6,
+      "start_domain_rank": 1,
+      "full_rank": 2,
+      "domain_rank": 1,
+      "near": [
+        "hot",
+        "water",
+        "temperature",
+        "cold"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "start": "glass",
+      "target": "crystal",
+      "tiles": [
+        [
+          "transparent",
+          1
+        ]
+      ],
+      "reason": "More transparent glass-like material; crystal is an imperfect target.",
+      "missing": [],
+      "start_cos": 0.6151937647543793,
+      "end_cos": 0.49233168671780175,
+      "delta": -0.1228620780365775,
+      "improves_cos": false,
+      "start_rank": 21,
+      "start_domain_rank": 5,
+      "full_rank": 129,
+      "domain_rank": 6,
+      "near": [
+        "opaque",
+        "polished",
+        "piece",
+        "stained"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "start": "wood",
+      "target": "charcoal",
+      "tiles": [
+        [
+          "fire",
+          1
+        ]
+      ],
+      "reason": "Burning wood toward charcoal; excludes complete combustion.",
+      "missing": [],
+      "start_cos": 0.5189121785372243,
+      "end_cos": 0.46472844183266926,
+      "delta": -0.05418373670455501,
+      "improves_cos": false,
+      "start_rank": 64,
+      "start_domain_rank": 9,
+      "full_rank": 530,
+      "domain_rank": 15,
+      "near": [
+        "ground",
+        "stone",
+        "building",
+        "burning"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "start": "sand",
+      "target": "glass",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heat sand toward glass; ignores temperature and composition.",
+      "missing": [],
+      "start_cos": 0.4835674147533724,
+      "end_cos": 0.5275968884745059,
+      "delta": 0.04402947372113353,
+      "improves_cos": true,
+      "start_rank": 199,
+      "start_domain_rank": 10,
+      "full_rank": 123,
+      "domain_rank": 9,
+      "near": [
+        "water",
+        "mud",
+        "dust",
+        "surface"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "materials",
+      "start": "iron",
+      "target": "rust",
+      "tiles": [
+        [
+          "oxygen",
+          1
+        ]
+      ],
+      "reason": "Oxidation of iron; water omitted.",
+      "missing": [],
+      "start_cos": 0.3663699478672465,
+      "end_cos": 0.3467665114599105,
+      "delta": -0.019603436407336028,
+      "improves_cos": false,
+      "start_rank": 560,
+      "start_domain_rank": 22,
+      "full_rank": 1303,
+      "domain_rank": 17,
+      "near": [
+        "carbon",
+        "metal",
+        "nitrogen",
+        "oxide"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "start": "boat",
+      "target": "airplane",
+      "tiles": [
+        [
+          "water",
+          -1
+        ],
+        [
+          "air",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from water to air.",
+      "missing": [],
+      "start_cos": 0.5622570027331051,
+      "end_cos": 0.6624744206264327,
+      "delta": 0.10021741789332761,
+      "improves_cos": true,
+      "start_rank": 74,
+      "start_domain_rank": 9,
+      "full_rank": 7,
+      "domain_rank": 1,
+      "near": [
+        "flight",
+        "aboard",
+        "plane",
+        "aircraft"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "start": "car",
+      "target": "boat",
+      "tiles": [
+        [
+          "road",
+          -1
+        ],
+        [
+          "water",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from road to water.",
+      "missing": [],
+      "start_cos": 0.5237698734553139,
+      "end_cos": 0.4148278197680617,
+      "delta": -0.10894205368725218,
+      "improves_cos": false,
+      "start_rank": 147,
+      "start_domain_rank": 9,
+      "full_rank": 401,
+      "domain_rank": 7,
+      "near": [
+        "gas",
+        "fuel",
+        "pump",
+        "liquid"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "start": "car",
+      "target": "bicycle",
+      "tiles": [
+        [
+          "engine",
+          -1
+        ],
+        [
+          "pedal",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from engine to pedals.",
+      "missing": [],
+      "start_cos": 0.6871359037271996,
+      "end_cos": 0.6009170138984593,
+      "delta": -0.08621888982874026,
+      "improves_cos": false,
+      "start_rank": 16,
+      "start_domain_rank": 4,
+      "full_rank": 1,
+      "domain_rank": 1,
+      "near": [
+        "bicycle",
+        "pedals",
+        "motorcycle",
+        "motorbike"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "start": "bicycle",
+      "target": "motorcycle",
+      "tiles": [
+        [
+          "pedal",
+          -1
+        ],
+        [
+          "engine",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from pedals to engine.",
+      "missing": [],
+      "start_cos": 0.797497489419341,
+      "end_cos": 0.6202737581354435,
+      "delta": -0.17722373128389746,
+      "improves_cos": false,
+      "start_rank": 2,
+      "start_domain_rank": 1,
+      "full_rank": 6,
+      "domain_rank": 3,
+      "near": [
+        "car",
+        "vehicle",
+        "engines",
+        "bus"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "start": "train",
+      "target": "tram",
+      "tiles": [
+        [
+          "railway",
+          -1
+        ],
+        [
+          "street",
+          1
+        ]
+      ],
+      "reason": "Move a rail vehicle onto streets; approximate.",
+      "missing": [],
+      "start_cos": 0.6541014723941725,
+      "end_cos": 0.18199614796867059,
+      "delta": -0.4721053244255019,
+      "improves_cos": false,
+      "start_rank": 17,
+      "start_domain_rank": 6,
+      "full_rank": 9745,
+      "domain_rank": 18,
+      "near": [
+        "streets",
+        "day",
+        "turned",
+        "night"
+      ]
+    },
+    {
+      "map": "GloVe",
+      "domain": "transport",
+      "start": "boat",
+      "target": "submarine",
+      "tiles": [
+        [
+          "underwater",
+          1
+        ]
+      ],
+      "reason": "Add underwater travel.",
+      "missing": [],
+      "start_cos": 0.5833256399118179,
+      "end_cos": 0.6764554829982685,
+      "delta": 0.09312984308645067,
+      "improves_cos": true,
+      "start_rank": 56,
+      "start_domain_rank": 7,
+      "full_rank": 8,
+      "domain_rank": 2,
+      "near": [
+        "boats",
+        "vessel",
+        "ship",
+        "ocean"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "start": "red",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten red toward pink.",
+      "missing": [],
+      "start_cos": 0.5547489868666629,
+      "end_cos": 0.594515086985739,
+      "delta": 0.03976610011907611,
+      "improves_cos": true,
+      "start_rank": 335,
+      "start_domain_rank": 6,
+      "full_rank": 273,
+      "domain_rank": 5,
+      "near": [
+        "\u2423black",
+        "\u2423blue",
+        "\u2423\"",
+        "\u2423green"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "start": "black",
+      "target": "gray",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "Black and white should approach gray.",
+      "missing": [],
+      "start_cos": 0.4976398968188106,
+      "end_cos": 0.5451231633051248,
+      "delta": 0.04748326648631418,
+      "improves_cos": true,
+      "start_rank": 507,
+      "start_domain_rank": 7,
+      "full_rank": 355,
+      "domain_rank": 6,
+      "near": [
+        "\u2423Black",
+        "\u2423red",
+        "\u2423White",
+        "\u2423\""
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "start": "blue",
+      "target": "purple",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Blue plus red is expected to approach purple in a paint-like reading.",
+      "missing": [],
+      "start_cos": 0.6184555049256362,
+      "end_cos": 0.6217735919146897,
+      "delta": 0.003318086989053559,
+      "improves_cos": true,
+      "start_rank": 11,
+      "start_domain_rank": 7,
+      "full_rank": 125,
+      "domain_rank": 6,
+      "near": [
+        "\u2423white",
+        "\u2423green",
+        "\u2423black",
+        "\u2423Blue"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "start": "yellow",
+      "target": "orange",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Yellow plus red is expected to approach orange.",
+      "missing": [],
+      "start_cos": 0.6289793594122253,
+      "end_cos": 0.6432995844980638,
+      "delta": 0.014320225085838523,
+      "improves_cos": true,
+      "start_rank": 9,
+      "start_domain_rank": 6,
+      "full_rank": 10,
+      "domain_rank": 6,
+      "near": [
+        "\u2423white",
+        "\u2423green",
+        "\u2423black",
+        "\u2423blue"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "start": "blue",
+      "target": "teal",
+      "tiles": [
+        [
+          "green",
+          1
+        ]
+      ],
+      "reason": "Blue plus green is expected to approach teal.",
+      "missing": [
+        "teal"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "colour",
+      "start": "maroon",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten maroon toward pink.",
+      "missing": [
+        "maroon"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "start": "lion",
+      "target": "lioness",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "lioness"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "start": "bull",
+      "target": "cow",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [],
+      "start_cos": 0.5285995756234733,
+      "end_cos": 0.49137366028621693,
+      "delta": -0.03722591533725633,
+      "improves_cos": false,
+      "start_rank": 5,
+      "start_domain_rank": 1,
+      "full_rank": 5,
+      "domain_rank": 1,
+      "near": [
+        "\u2423Bull",
+        "\u2423bulls",
+        "Bull",
+        "bull"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "start": "rooster",
+      "target": "hen",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "rooster"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "start": "dog",
+      "target": "puppy",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [],
+      "start_cos": 0.6344178258932258,
+      "end_cos": 0.42128765663474416,
+      "delta": -0.21313016925848166,
+      "improves_cos": false,
+      "start_rank": 7,
+      "start_domain_rank": 1,
+      "full_rank": 170,
+      "domain_rank": 3,
+      "near": [
+        "\u2423dogs",
+        "\u2423man",
+        "\u2423Dog",
+        "\u2423little"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "start": "cat",
+      "target": "kitten",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [],
+      "start_cos": 0.48962054394210075,
+      "end_cos": 0.3070512854679328,
+      "delta": -0.18256925847416794,
+      "improves_cos": false,
+      "start_rank": 104,
+      "start_domain_rank": 2,
+      "full_rank": 1341,
+      "domain_rank": 6,
+      "near": [
+        "\u2423Cat",
+        "\u2423man",
+        "\u2423few",
+        "\u2423ch"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "animals",
+      "start": "horse",
+      "target": "foal",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "foal"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "start": "lemon",
+      "target": "lemonade",
+      "tiles": [
+        [
+          "water",
+          1
+        ],
+        [
+          "sugar",
+          1
+        ]
+      ],
+      "reason": "Add water and sugar to lemon.",
+      "missing": [
+        "lemonade"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "start": "bread",
+      "target": "toast",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating bread can make toast.",
+      "missing": [],
+      "start_cos": 0.48887844825906485,
+      "end_cos": 0.3978177722327637,
+      "delta": -0.09106067602630113,
+      "improves_cos": false,
+      "start_rank": 17,
+      "start_domain_rank": 1,
+      "full_rank": 340,
+      "domain_rank": 7,
+      "near": [
+        "\u2423hot",
+        "\u2423food",
+        "\u2423Bread",
+        "\u2423cold"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "start": "milk",
+      "target": "cheese",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Fermentation is one step toward cheese; this is deliberately approximate.",
+      "missing": [],
+      "start_cos": 0.5450058539073002,
+      "end_cos": 0.520632605992898,
+      "delta": -0.024373247914402207,
+      "improves_cos": false,
+      "start_rank": 9,
+      "start_domain_rank": 1,
+      "full_rank": 10,
+      "domain_rank": 1,
+      "near": [
+        "\u2423fermented",
+        "\u2423dairy",
+        "\u2423ferment",
+        "\u2423Milk"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "start": "grape",
+      "target": "wine",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Ferment grapes into wine.",
+      "missing": [],
+      "start_cos": 0.5678182376370524,
+      "end_cos": 0.584694551180657,
+      "delta": 0.016876313543604637,
+      "improves_cos": true,
+      "start_rank": 3,
+      "start_domain_rank": 1,
+      "full_rank": 5,
+      "domain_rank": 1,
+      "near": [
+        "\u2423fermented",
+        "\u2423ferment",
+        "\u2423Grape",
+        "\u2423yeast"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "start": "cucumber",
+      "target": "pickle",
+      "tiles": [
+        [
+          "vinegar",
+          1
+        ]
+      ],
+      "reason": "Pickle cucumber in vinegar.",
+      "missing": [
+        "cucumber",
+        "pickle"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "food",
+      "start": "potato",
+      "target": "fries",
+      "tiles": [
+        [
+          "oil",
+          1
+        ],
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Fry potato in hot oil; cutting is omitted.",
+      "missing": [],
+      "start_cos": 0.4597205480228296,
+      "end_cos": 0.3070127519620254,
+      "delta": -0.1527077960608042,
+      "improves_cos": false,
+      "start_rank": 17,
+      "start_domain_rank": 4,
+      "full_rank": 1247,
+      "domain_rank": 16,
+      "near": [
+        "\u2423water",
+        "\u2423Oil",
+        "\u2423salt",
+        "\u2423hot"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "trombone",
+      "tiles": [
+        [
+          "valve",
+          -1
+        ],
+        [
+          "slide",
+          1
+        ]
+      ],
+      "reason": "Replace valves with a slide; ignores other construction differences.",
+      "missing": [
+        "trombone"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "start": "violin",
+      "target": "cello",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger violin-family instrument.",
+      "missing": [
+        "cello"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "start": "guitar",
+      "target": "banjo",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "skin",
+          1
+        ]
+      ],
+      "reason": "Swap wooden soundboard for a skin; approximate construction analogy.",
+      "missing": [
+        "banjo"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "start": "piano",
+      "target": "harpsichord",
+      "tiles": [
+        [
+          "hammer",
+          -1
+        ],
+        [
+          "pluck",
+          1
+        ]
+      ],
+      "reason": "Replace hammer action with plucking.",
+      "missing": [
+        "harpsichord",
+        "pluck"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "start": "clarinet",
+      "target": "saxophone",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "brass",
+          1
+        ]
+      ],
+      "reason": "Similar reed instruments, changed material; approximate.",
+      "missing": [
+        "clarinet",
+        "saxophone"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "tuba",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger brass-family instrument.",
+      "missing": [
+        "tuba"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "start": "water",
+      "target": "ice",
+      "tiles": [
+        [
+          "cold",
+          1
+        ]
+      ],
+      "reason": "Cooling water toward ice.",
+      "missing": [],
+      "start_cos": 0.49494447083380766,
+      "end_cos": 0.6195292543277713,
+      "delta": 0.12458478349396362,
+      "improves_cos": true,
+      "start_rank": 262,
+      "start_domain_rank": 6,
+      "full_rank": 29,
+      "domain_rank": 2,
+      "near": [
+        "\u2423high",
+        "\u2423low",
+        "\u2423heat",
+        "\u2423Water"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "start": "ice",
+      "target": "water",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating ice toward water.",
+      "missing": [],
+      "start_cos": 0.49494447083380766,
+      "end_cos": 0.6264849127608617,
+      "delta": 0.13154044192705405,
+      "improves_cos": true,
+      "start_rank": 12,
+      "start_domain_rank": 2,
+      "full_rank": 5,
+      "domain_rank": 2,
+      "near": [
+        "\u2423Ice",
+        "\u2423cold",
+        "\u2423hot",
+        "\u2423temperature"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "start": "glass",
+      "target": "crystal",
+      "tiles": [
+        [
+          "transparent",
+          1
+        ]
+      ],
+      "reason": "More transparent glass-like material; crystal is an imperfect target.",
+      "missing": [],
+      "start_cos": 0.45082543870191755,
+      "end_cos": 0.4785593765726252,
+      "delta": 0.02773393787070766,
+      "improves_cos": true,
+      "start_rank": 29,
+      "start_domain_rank": 5,
+      "full_rank": 22,
+      "domain_rank": 2,
+      "near": [
+        "\u2423Glass",
+        "\u2423translucent",
+        "\u2423opaque",
+        "\u2423clear"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "start": "wood",
+      "target": "charcoal",
+      "tiles": [
+        [
+          "fire",
+          1
+        ]
+      ],
+      "reason": "Burning wood toward charcoal; excludes complete combustion.",
+      "missing": [],
+      "start_cos": 0.46519798438413185,
+      "end_cos": 0.43952574126001753,
+      "delta": -0.025672243124114313,
+      "improves_cos": false,
+      "start_rank": 31,
+      "start_domain_rank": 6,
+      "full_rank": 394,
+      "domain_rank": 11,
+      "near": [
+        "\u2423Fire",
+        "\u2423Wood",
+        "\u2423light",
+        "\u2423water"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "start": "sand",
+      "target": "glass",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heat sand toward glass; ignores temperature and composition.",
+      "missing": [],
+      "start_cos": 0.34801726285713386,
+      "end_cos": 0.3937861385715189,
+      "delta": 0.04576887571438504,
+      "improves_cos": true,
+      "start_rank": 152,
+      "start_domain_rank": 9,
+      "full_rank": 412,
+      "domain_rank": 10,
+      "near": [
+        "\u2423water",
+        "\u2423hot",
+        "\u2423salt",
+        "\u2423sun"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "materials",
+      "start": "iron",
+      "target": "rust",
+      "tiles": [
+        [
+          "oxygen",
+          1
+        ]
+      ],
+      "reason": "Oxidation of iron; water omitted.",
+      "missing": [],
+      "start_cos": 0.29925585419506817,
+      "end_cos": 0.28422398579844155,
+      "delta": -0.015031868396626624,
+      "improves_cos": false,
+      "start_rank": 619,
+      "start_domain_rank": 19,
+      "full_rank": 603,
+      "domain_rank": 15,
+      "near": [
+        "\u2423Iron",
+        "Iron",
+        "iron",
+        "\u2423air"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "start": "boat",
+      "target": "airplane",
+      "tiles": [
+        [
+          "water",
+          -1
+        ],
+        [
+          "air",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from water to air.",
+      "missing": [],
+      "start_cos": 0.4372083870648832,
+      "end_cos": 0.5883066629458991,
+      "delta": 0.15109827588101588,
+      "improves_cos": true,
+      "start_rank": 58,
+      "start_domain_rank": 8,
+      "full_rank": 3,
+      "domain_rank": 1,
+      "near": [
+        "\u2423aircraft",
+        "\u2423plane",
+        "\u2423airplane",
+        "\u2423flight"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "start": "car",
+      "target": "boat",
+      "tiles": [
+        [
+          "road",
+          -1
+        ],
+        [
+          "water",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from road to water.",
+      "missing": [],
+      "start_cos": 0.41410881913253994,
+      "end_cos": 0.41492882362890815,
+      "delta": 0.0008200044963682096,
+      "improves_cos": true,
+      "start_rank": 708,
+      "start_domain_rank": 11,
+      "full_rank": 399,
+      "domain_rank": 3,
+      "near": [
+        "\u2423can",
+        "\u2423m",
+        "\u2423b",
+        "\u2423fl"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "start": "car",
+      "target": "bicycle",
+      "tiles": [
+        [
+          "engine",
+          -1
+        ],
+        [
+          "pedal",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from engine to pedals.",
+      "missing": [],
+      "start_cos": 0.44015306887275435,
+      "end_cos": 0.47834706144334216,
+      "delta": 0.03819399257058781,
+      "improves_cos": true,
+      "start_rank": 532,
+      "start_domain_rank": 10,
+      "full_rank": 2,
+      "domain_rank": 1,
+      "near": [
+        "\u2423bike",
+        "\u2423bicycle",
+        "\u2423Ped",
+        "\u2423ride"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "start": "bicycle",
+      "target": "motorcycle",
+      "tiles": [
+        [
+          "pedal",
+          -1
+        ],
+        [
+          "engine",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from pedals to engine.",
+      "missing": [],
+      "start_cos": 0.6375744066242692,
+      "end_cos": 0.44612235056961264,
+      "delta": -0.1914520560546566,
+      "improves_cos": false,
+      "start_rank": 12,
+      "start_domain_rank": 1,
+      "full_rank": 10,
+      "domain_rank": 4,
+      "near": [
+        "\u2423aircraft",
+        "\u2423automobile",
+        "\u2423vehicle",
+        "\u2423engines"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "start": "train",
+      "target": "tram",
+      "tiles": [
+        [
+          "railway",
+          -1
+        ],
+        [
+          "street",
+          1
+        ]
+      ],
+      "reason": "Move a rail vehicle onto streets; approximate.",
+      "missing": [],
+      "start_cos": 0.2200213049301486,
+      "end_cos": 0.05752045258158933,
+      "delta": -0.16250085234855927,
+      "improves_cos": false,
+      "start_rank": 2973,
+      "start_domain_rank": 17,
+      "full_rank": 15726,
+      "domain_rank": 15,
+      "near": [
+        "\u2423day",
+        "\u2423do",
+        "\u2423show",
+        "\u2423night"
+      ]
+    },
+    {
+      "map": "GPT2-tokens",
+      "domain": "transport",
+      "start": "boat",
+      "target": "submarine",
+      "tiles": [
+        [
+          "underwater",
+          1
+        ]
+      ],
+      "reason": "Add underwater travel.",
+      "missing": [],
+      "start_cos": 0.506679863513032,
+      "end_cos": 0.6440668922705286,
+      "delta": 0.13738702875749664,
+      "improves_cos": true,
+      "start_rank": 21,
+      "start_domain_rank": 5,
+      "full_rank": 3,
+      "domain_rank": 1,
+      "near": [
+        "\u2423ocean",
+        "\u2423boats",
+        "\u2423submarine",
+        "\u2423Boat"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "start": "red",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten red toward pink.",
+      "missing": [
+        "red",
+        "pink",
+        "white"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "start": "black",
+      "target": "gray",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "Black and white should approach gray.",
+      "missing": [
+        "black",
+        "gray",
+        "white"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "start": "blue",
+      "target": "purple",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Blue plus red is expected to approach purple in a paint-like reading.",
+      "missing": [
+        "blue",
+        "purple",
+        "red"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "start": "yellow",
+      "target": "orange",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Yellow plus red is expected to approach orange.",
+      "missing": [
+        "yellow",
+        "red"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "start": "blue",
+      "target": "teal",
+      "tiles": [
+        [
+          "green",
+          1
+        ]
+      ],
+      "reason": "Blue plus green is expected to approach teal.",
+      "missing": [
+        "blue",
+        "teal",
+        "green"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "colour",
+      "start": "maroon",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten maroon toward pink.",
+      "missing": [
+        "maroon",
+        "pink",
+        "white"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "start": "lion",
+      "target": "lioness",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "lioness",
+        "male",
+        "female"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "start": "bull",
+      "target": "cow",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "male",
+        "female"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "start": "rooster",
+      "target": "hen",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "hen",
+        "male",
+        "female"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "start": "dog",
+      "target": "puppy",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "adult",
+        "young"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "start": "cat",
+      "target": "kitten",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "adult",
+        "young"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "animals",
+      "start": "horse",
+      "target": "foal",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "foal",
+        "adult",
+        "young"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "start": "lemon",
+      "target": "lemonade",
+      "tiles": [
+        [
+          "water",
+          1
+        ],
+        [
+          "sugar",
+          1
+        ]
+      ],
+      "reason": "Add water and sugar to lemon.",
+      "missing": [
+        "water",
+        "sugar"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "start": "bread",
+      "target": "toast",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating bread can make toast.",
+      "missing": [
+        "heat"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "start": "milk",
+      "target": "cheese",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Fermentation is one step toward cheese; this is deliberately approximate.",
+      "missing": [
+        "fermentation"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "start": "grape",
+      "target": "wine",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Ferment grapes into wine.",
+      "missing": [
+        "fermentation"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "start": "cucumber",
+      "target": "pickle",
+      "tiles": [
+        [
+          "vinegar",
+          1
+        ]
+      ],
+      "reason": "Pickle cucumber in vinegar.",
+      "missing": [
+        "vinegar"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "food",
+      "start": "potato",
+      "target": "fries",
+      "tiles": [
+        [
+          "oil",
+          1
+        ],
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Fry potato in hot oil; cutting is omitted.",
+      "missing": [
+        "fries",
+        "heat"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "trombone",
+      "tiles": [
+        [
+          "valve",
+          -1
+        ],
+        [
+          "slide",
+          1
+        ]
+      ],
+      "reason": "Replace valves with a slide; ignores other construction differences.",
+      "missing": [],
+      "start_cos": 0.921740150809712,
+      "end_cos": 0.5874981900649439,
+      "delta": -0.3342419607447682,
+      "improves_cos": false,
+      "start_rank": 1,
+      "start_domain_rank": 1,
+      "full_rank": 9,
+      "domain_rank": 3,
+      "near": [
+        "bassoon",
+        "flute",
+        "recorder",
+        "baton3"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "start": "violin",
+      "target": "cello",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger violin-family instrument.",
+      "missing": [
+        "small",
+        "large"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "start": "guitar",
+      "target": "banjo",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "skin",
+          1
+        ]
+      ],
+      "reason": "Swap wooden soundboard for a skin; approximate construction analogy.",
+      "missing": [],
+      "start_cos": 0.8981531593400823,
+      "end_cos": 0.5853819345820885,
+      "delta": -0.3127712247579938,
+      "improves_cos": false,
+      "start_rank": 4,
+      "start_domain_rank": 3,
+      "full_rank": 12,
+      "domain_rank": 2,
+      "near": [
+        "hand",
+        "finger",
+        "ear",
+        "wrist"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "start": "piano",
+      "target": "harpsichord",
+      "tiles": [
+        [
+          "hammer",
+          -1
+        ],
+        [
+          "pluck",
+          1
+        ]
+      ],
+      "reason": "Replace hammer action with plucking.",
+      "missing": [
+        "harpsichord",
+        "pluck"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "start": "clarinet",
+      "target": "saxophone",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "brass",
+          1
+        ]
+      ],
+      "reason": "Similar reed instruments, changed material; approximate.",
+      "missing": [
+        "brass"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "tuba",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger brass-family instrument.",
+      "missing": [
+        "small",
+        "large"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "start": "water",
+      "target": "ice",
+      "tiles": [
+        [
+          "cold",
+          1
+        ]
+      ],
+      "reason": "Cooling water toward ice.",
+      "missing": [
+        "water",
+        "cold"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "start": "ice",
+      "target": "water",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating ice toward water.",
+      "missing": [
+        "water",
+        "heat"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "start": "glass",
+      "target": "crystal",
+      "tiles": [
+        [
+          "transparent",
+          1
+        ]
+      ],
+      "reason": "More transparent glass-like material; crystal is an imperfect target.",
+      "missing": [
+        "crystal",
+        "transparent"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "start": "wood",
+      "target": "charcoal",
+      "tiles": [
+        [
+          "fire",
+          1
+        ]
+      ],
+      "reason": "Burning wood toward charcoal; excludes complete combustion.",
+      "missing": [],
+      "start_cos": 0.6449301630871147,
+      "end_cos": 0.7889857734408181,
+      "delta": 0.1440556103537034,
+      "improves_cos": true,
+      "start_rank": 43,
+      "start_domain_rank": 2,
+      "full_rank": 3,
+      "domain_rank": 1,
+      "near": [
+        "matchbox",
+        "firewood",
+        "charcoal",
+        "bark"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "start": "sand",
+      "target": "glass",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heat sand toward glass; ignores temperature and composition.",
+      "missing": [
+        "heat"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "materials",
+      "start": "iron",
+      "target": "rust",
+      "tiles": [
+        [
+          "oxygen",
+          1
+        ]
+      ],
+      "reason": "Oxidation of iron; water omitted.",
+      "missing": [
+        "oxygen"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "start": "boat",
+      "target": "airplane",
+      "tiles": [
+        [
+          "water",
+          -1
+        ],
+        [
+          "air",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from water to air.",
+      "missing": [
+        "water",
+        "air"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "start": "car",
+      "target": "boat",
+      "tiles": [
+        [
+          "road",
+          -1
+        ],
+        [
+          "water",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from road to water.",
+      "missing": [
+        "road",
+        "water"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "start": "car",
+      "target": "bicycle",
+      "tiles": [
+        [
+          "engine",
+          -1
+        ],
+        [
+          "pedal",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from engine to pedals.",
+      "missing": [
+        "bicycle"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "start": "bicycle",
+      "target": "motorcycle",
+      "tiles": [
+        [
+          "pedal",
+          -1
+        ],
+        [
+          "engine",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from pedals to engine.",
+      "missing": [
+        "bicycle"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "start": "train",
+      "target": "tram",
+      "tiles": [
+        [
+          "railway",
+          -1
+        ],
+        [
+          "street",
+          1
+        ]
+      ],
+      "reason": "Move a rail vehicle onto streets; approximate.",
+      "missing": [
+        "tram",
+        "railway",
+        "street"
+      ]
+    },
+    {
+      "map": "THINGS66-cosine",
+      "domain": "transport",
+      "start": "boat",
+      "target": "submarine",
+      "tiles": [
+        [
+          "underwater",
+          1
+        ]
+      ],
+      "reason": "Add underwater travel.",
+      "missing": [
+        "underwater"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "start": "red",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten red toward pink.",
+      "missing": [
+        "red",
+        "pink",
+        "white"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "start": "black",
+      "target": "gray",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "Black and white should approach gray.",
+      "missing": [
+        "black",
+        "gray",
+        "white"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "start": "blue",
+      "target": "purple",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Blue plus red is expected to approach purple in a paint-like reading.",
+      "missing": [
+        "blue",
+        "purple",
+        "red"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "start": "yellow",
+      "target": "orange",
+      "tiles": [
+        [
+          "red",
+          1
+        ]
+      ],
+      "reason": "Yellow plus red is expected to approach orange.",
+      "missing": [
+        "yellow",
+        "red"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "start": "blue",
+      "target": "teal",
+      "tiles": [
+        [
+          "green",
+          1
+        ]
+      ],
+      "reason": "Blue plus green is expected to approach teal.",
+      "missing": [
+        "blue",
+        "teal",
+        "green"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "colour",
+      "start": "maroon",
+      "target": "pink",
+      "tiles": [
+        [
+          "white",
+          1
+        ]
+      ],
+      "reason": "White should lighten maroon toward pink.",
+      "missing": [
+        "maroon",
+        "pink",
+        "white"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "start": "lion",
+      "target": "lioness",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "lioness",
+        "male",
+        "female"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "start": "bull",
+      "target": "cow",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "bull",
+        "male",
+        "female"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "start": "rooster",
+      "target": "hen",
+      "tiles": [
+        [
+          "male",
+          -1
+        ],
+        [
+          "female",
+          1
+        ]
+      ],
+      "reason": "Replace male by female.",
+      "missing": [
+        "rooster",
+        "hen",
+        "male",
+        "female"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "start": "dog",
+      "target": "puppy",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "puppy",
+        "adult",
+        "young"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "start": "cat",
+      "target": "kitten",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "kitten",
+        "adult",
+        "young"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "animals",
+      "start": "horse",
+      "target": "foal",
+      "tiles": [
+        [
+          "adult",
+          -1
+        ],
+        [
+          "young",
+          1
+        ]
+      ],
+      "reason": "Replace adult by young.",
+      "missing": [
+        "foal",
+        "adult",
+        "young"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "start": "lemon",
+      "target": "lemonade",
+      "tiles": [
+        [
+          "water",
+          1
+        ],
+        [
+          "sugar",
+          1
+        ]
+      ],
+      "reason": "Add water and sugar to lemon.",
+      "missing": [
+        "water"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "start": "bread",
+      "target": "toast",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating bread can make toast.",
+      "missing": [
+        "toast",
+        "heat"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "start": "milk",
+      "target": "cheese",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Fermentation is one step toward cheese; this is deliberately approximate.",
+      "missing": [
+        "fermentation"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "start": "grape",
+      "target": "wine",
+      "tiles": [
+        [
+          "fermentation",
+          1
+        ]
+      ],
+      "reason": "Ferment grapes into wine.",
+      "missing": [
+        "fermentation"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "start": "cucumber",
+      "target": "pickle",
+      "tiles": [
+        [
+          "vinegar",
+          1
+        ]
+      ],
+      "reason": "Pickle cucumber in vinegar.",
+      "missing": [
+        "pickle",
+        "vinegar"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "food",
+      "start": "potato",
+      "target": "fries",
+      "tiles": [
+        [
+          "oil",
+          1
+        ],
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Fry potato in hot oil; cutting is omitted.",
+      "missing": [
+        "fries",
+        "oil",
+        "heat"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "trombone",
+      "tiles": [
+        [
+          "valve",
+          -1
+        ],
+        [
+          "slide",
+          1
+        ]
+      ],
+      "reason": "Replace valves with a slide; ignores other construction differences.",
+      "missing": [
+        "valve",
+        "slide"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "start": "violin",
+      "target": "cello",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger violin-family instrument.",
+      "missing": [
+        "small",
+        "large"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "start": "guitar",
+      "target": "banjo",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "skin",
+          1
+        ]
+      ],
+      "reason": "Swap wooden soundboard for a skin; approximate construction analogy.",
+      "missing": [
+        "wood",
+        "skin"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "start": "piano",
+      "target": "harpsichord",
+      "tiles": [
+        [
+          "hammer",
+          -1
+        ],
+        [
+          "pluck",
+          1
+        ]
+      ],
+      "reason": "Replace hammer action with plucking.",
+      "missing": [
+        "pluck"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "start": "clarinet",
+      "target": "saxophone",
+      "tiles": [
+        [
+          "wood",
+          -1
+        ],
+        [
+          "brass",
+          1
+        ]
+      ],
+      "reason": "Similar reed instruments, changed material; approximate.",
+      "missing": [
+        "wood",
+        "brass"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "music",
+      "start": "trumpet",
+      "target": "tuba",
+      "tiles": [
+        [
+          "small",
+          -1
+        ],
+        [
+          "large",
+          1
+        ]
+      ],
+      "reason": "Larger brass-family instrument.",
+      "missing": [
+        "small",
+        "large"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "start": "water",
+      "target": "ice",
+      "tiles": [
+        [
+          "cold",
+          1
+        ]
+      ],
+      "reason": "Cooling water toward ice.",
+      "missing": [
+        "water",
+        "ice",
+        "cold"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "start": "ice",
+      "target": "water",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heating ice toward water.",
+      "missing": [
+        "ice",
+        "water",
+        "heat"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "start": "glass",
+      "target": "crystal",
+      "tiles": [
+        [
+          "transparent",
+          1
+        ]
+      ],
+      "reason": "More transparent glass-like material; crystal is an imperfect target.",
+      "missing": [
+        "glass",
+        "crystal",
+        "transparent"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "start": "wood",
+      "target": "charcoal",
+      "tiles": [
+        [
+          "fire",
+          1
+        ]
+      ],
+      "reason": "Burning wood toward charcoal; excludes complete combustion.",
+      "missing": [
+        "wood",
+        "charcoal",
+        "fire"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "start": "sand",
+      "target": "glass",
+      "tiles": [
+        [
+          "heat",
+          1
+        ]
+      ],
+      "reason": "Heat sand toward glass; ignores temperature and composition.",
+      "missing": [
+        "sand",
+        "glass",
+        "heat"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "materials",
+      "start": "iron",
+      "target": "rust",
+      "tiles": [
+        [
+          "oxygen",
+          1
+        ]
+      ],
+      "reason": "Oxidation of iron; water omitted.",
+      "missing": [
+        "iron",
+        "rust",
+        "oxygen"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "start": "boat",
+      "target": "airplane",
+      "tiles": [
+        [
+          "water",
+          -1
+        ],
+        [
+          "air",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from water to air.",
+      "missing": [
+        "airplane",
+        "water",
+        "air"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "start": "car",
+      "target": "boat",
+      "tiles": [
+        [
+          "road",
+          -1
+        ],
+        [
+          "water",
+          1
+        ]
+      ],
+      "reason": "Change travel medium from road to water.",
+      "missing": [
+        "road",
+        "water"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "start": "car",
+      "target": "bicycle",
+      "tiles": [
+        [
+          "engine",
+          -1
+        ],
+        [
+          "pedal",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from engine to pedals.",
+      "missing": [
+        "engine",
+        "pedal"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "start": "bicycle",
+      "target": "motorcycle",
+      "tiles": [
+        [
+          "pedal",
+          -1
+        ],
+        [
+          "engine",
+          1
+        ]
+      ],
+      "reason": "Change propulsion from pedals to engine.",
+      "missing": [
+        "pedal",
+        "engine"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "start": "train",
+      "target": "tram",
+      "tiles": [
+        [
+          "railway",
+          -1
+        ],
+        [
+          "street",
+          1
+        ]
+      ],
+      "reason": "Move a rail vehicle onto streets; approximate.",
+      "missing": [
+        "tram",
+        "railway",
+        "street"
+      ]
+    },
+    {
+      "map": "CSLB-PF5-cosine",
+      "domain": "transport",
+      "start": "boat",
+      "target": "submarine",
+      "tiles": [
+        [
+          "underwater",
+          1
+        ]
+      ],
+      "reason": "Add underwater travel.",
+      "missing": [
+        "underwater"
+      ]
+    }
+  ],
+  "summary": {
+    "Numberbatch": {
+      "colour": {
+        "triplets_available": 6,
+        "triplets_pass": 1,
+        "moves_available": 6,
+        "moves_improve_cos": 5,
+        "moves_improve_rank_full": 4,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 1,
+        "start_rank1_domain": 0
+      },
+      "animals": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 4,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 2,
+        "moves_rank1_full": 2,
+        "moves_rank1_domain": 4,
+        "start_rank1_domain": 4
+      },
+      "food": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 6,
+        "moves_improve_cos": 1,
+        "moves_improve_rank_full": 3,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 4,
+        "start_rank1_domain": 4
+      },
+      "music": {
+        "triplets_available": 4,
+        "triplets_pass": 4,
+        "moves_available": 5,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 1,
+        "moves_rank1_full": 1,
+        "moves_rank1_domain": 2,
+        "start_rank1_domain": 4
+      },
+      "materials": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 6,
+        "moves_improve_cos": 5,
+        "moves_improve_rank_full": 5,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 2,
+        "start_rank1_domain": 1
+      },
+      "transport": {
+        "triplets_available": 5,
+        "triplets_pass": 5,
+        "moves_available": 5,
+        "moves_improve_cos": 4,
+        "moves_improve_rank_full": 5,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 5,
+        "start_rank1_domain": 1
+      }
+    },
+    "GloVe": {
+      "colour": {
+        "triplets_available": 6,
+        "triplets_pass": 1,
+        "moves_available": 6,
+        "moves_improve_cos": 5,
+        "moves_improve_rank_full": 3,
+        "moves_rank1_full": 1,
+        "moves_rank1_domain": 1,
+        "start_rank1_domain": 0
+      },
+      "animals": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 4,
+        "moves_improve_cos": 1,
+        "moves_improve_rank_full": 2,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "food": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 6,
+        "moves_improve_cos": 1,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 1,
+        "start_rank1_domain": 2
+      },
+      "music": {
+        "triplets_available": 5,
+        "triplets_pass": 4,
+        "moves_available": 6,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 1,
+        "moves_rank1_full": 2,
+        "moves_rank1_domain": 3,
+        "start_rank1_domain": 2
+      },
+      "materials": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 6,
+        "moves_improve_cos": 3,
+        "moves_improve_rank_full": 3,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 1,
+        "start_rank1_domain": 1
+      },
+      "transport": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 6,
+        "moves_improve_cos": 2,
+        "moves_improve_rank_full": 3,
+        "moves_rank1_full": 1,
+        "moves_rank1_domain": 2,
+        "start_rank1_domain": 1
+      }
+    },
+    "GPT2-tokens": {
+      "colour": {
+        "triplets_available": 5,
+        "triplets_pass": 1,
+        "moves_available": 4,
+        "moves_improve_cos": 4,
+        "moves_improve_rank_full": 2,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "animals": {
+        "triplets_available": 5,
+        "triplets_pass": 4,
+        "moves_available": 3,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 1,
+        "start_rank1_domain": 2
+      },
+      "food": {
+        "triplets_available": 5,
+        "triplets_pass": 5,
+        "moves_available": 4,
+        "moves_improve_cos": 1,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 2,
+        "start_rank1_domain": 3
+      },
+      "music": {
+        "triplets_available": 0,
+        "triplets_pass": 0,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "materials": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 6,
+        "moves_improve_cos": 4,
+        "moves_improve_rank_full": 4,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "transport": {
+        "triplets_available": 5,
+        "triplets_pass": 5,
+        "moves_available": 6,
+        "moves_improve_cos": 4,
+        "moves_improve_rank_full": 5,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 3,
+        "start_rank1_domain": 1
+      }
+    },
+    "THINGS66-cosine": {
+      "colour": {
+        "triplets_available": 0,
+        "triplets_pass": 0,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "animals": {
+        "triplets_available": 4,
+        "triplets_pass": 4,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "food": {
+        "triplets_available": 3,
+        "triplets_pass": 3,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "music": {
+        "triplets_available": 5,
+        "triplets_pass": 5,
+        "moves_available": 2,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 1
+      },
+      "materials": {
+        "triplets_available": 0,
+        "triplets_pass": 0,
+        "moves_available": 1,
+        "moves_improve_cos": 1,
+        "moves_improve_rank_full": 1,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 1,
+        "start_rank1_domain": 0
+      },
+      "transport": {
+        "triplets_available": 3,
+        "triplets_pass": 3,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      }
+    },
+    "CSLB-PF5-cosine": {
+      "colour": {
+        "triplets_available": 0,
+        "triplets_pass": 0,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "animals": {
+        "triplets_available": 5,
+        "triplets_pass": 5,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "food": {
+        "triplets_available": 2,
+        "triplets_pass": 2,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "music": {
+        "triplets_available": 6,
+        "triplets_pass": 6,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "materials": {
+        "triplets_available": 0,
+        "triplets_pass": 0,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      },
+      "transport": {
+        "triplets_available": 3,
+        "triplets_pass": 3,
+        "moves_available": 0,
+        "moves_improve_cos": 0,
+        "moves_improve_rank_full": 0,
+        "moves_rank1_full": 0,
+        "moves_rank1_domain": 0,
+        "start_rank1_domain": 0
+      }
+    }
+  },
+  "inputs_sha256": {
+    "experiments/intuitive-maps/probes.json": "a60cdec55094b53582af9db6e38b27fa3f74b9aa18ac903899fbd8b98342f6a3",
+    "experiments/intuitive-maps/sources/things66.txt": "6a485922fe22c10b2eb920140198488451d44ac6de0c6be5e8ee8eec8a2007cc",
+    "experiments/intuitive-maps/sources/things-ids.txt": "e2e59d02197e89776034938e7a73940a0823cacac4b6084b56b1d8959816ff76",
+    "experiments/intuitive-maps/sources/things-labels.txt": "79804d385db7170083b7b94ba516383b2f57238fe1eaf8abb717e82272123b6f",
+    "experiments/intuitive-maps/sources/cslb-norms.dat": "d81d512028acada062947a1ea1b588db3a2875ce14bd5052d6e9b0ccb55b6197"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "note": "Author-authored diagnostic examples, fixed before results. These are hypotheses about ordinary readings, not collected human judgments or a representative benchmark. Colour addition probes use everyday paint/tint expectations. Keep ambiguous failures visible.",
+  "triplets": {
+    "colour": [["red","maroon","green"],["blue","navy","orange"],["pink","red","black"],["white","cream","black"],["green","lime","purple"],["gray","silver","red"]],
+    "animals": [["cat","lion","fish"],["dog","wolf","salmon"],["duck","goose","lizard"],["shark","salmon","pigeon"],["horse","donkey","spider"],["bee","wasp","cow"]],
+    "food": [["lemon","lime","bread"],["cheddar","cheese","banana"],["apple","pear","salmon"],["carrot","potato","beef"],["tea","coffee","steak"],["bread","toast","grape"]],
+    "music": [["trumpet","trombone","violin"],["piano","harpsichord","flute"],["violin","cello","drum"],["guitar","banjo","tuba"],["flute","clarinet","drum"],["cymbal","gong","saxophone"]],
+    "materials": [["glass","crystal","wool"],["steel","iron","cotton"],["wood","timber","metal"],["velvet","silk","concrete"],["rubber","plastic","diamond"],["sand","gravel","silk"]],
+    "transport": [["car","bus","boat"],["airplane","helicopter","canoe"],["bicycle","motorcycle","yacht"],["train","tram","canoe"],["ship","boat","truck"],["scooter","bicycle","ferry"]]
+  },
+  "moves": {
+    "colour": [
+      ["red","pink",[["white",1]],"White should lighten red toward pink."],
+      ["black","gray",[["white",1]],"Black and white should approach gray."],
+      ["blue","purple",[["red",1]],"Blue plus red is expected to approach purple in a paint-like reading."],
+      ["yellow","orange",[["red",1]],"Yellow plus red is expected to approach orange."],
+      ["blue","teal",[["green",1]],"Blue plus green is expected to approach teal."],
+      ["maroon","pink",[["white",1]],"White should lighten maroon toward pink."]
+    ],
+    "animals": [
+      ["lion","lioness",[["male",-1],["female",1]],"Replace male by female."],
+      ["bull","cow",[["male",-1],["female",1]],"Replace male by female."],
+      ["rooster","hen",[["male",-1],["female",1]],"Replace male by female."],
+      ["dog","puppy",[["adult",-1],["young",1]],"Replace adult by young."],
+      ["cat","kitten",[["adult",-1],["young",1]],"Replace adult by young."],
+      ["horse","foal",[["adult",-1],["young",1]],"Replace adult by young."]
+    ],
+    "food": [
+      ["lemon","lemonade",[["water",1],["sugar",1]],"Add water and sugar to lemon."],
+      ["bread","toast",[["heat",1]],"Heating bread can make toast."],
+      ["milk","cheese",[["fermentation",1]],"Fermentation is one step toward cheese; this is deliberately approximate."],
+      ["grape","wine",[["fermentation",1]],"Ferment grapes into wine."],
+      ["cucumber","pickle",[["vinegar",1]],"Pickle cucumber in vinegar."],
+      ["potato","fries",[["oil",1],["heat",1]],"Fry potato in hot oil; cutting is omitted."]
+    ],
+    "music": [
+      ["trumpet","trombone",[["valve",-1],["slide",1]],"Replace valves with a slide; ignores other construction differences."],
+      ["violin","cello",[["small",-1],["large",1]],"Larger violin-family instrument."],
+      ["guitar","banjo",[["wood",-1],["skin",1]],"Swap wooden soundboard for a skin; approximate construction analogy."],
+      ["piano","harpsichord",[["hammer",-1],["pluck",1]],"Replace hammer action with plucking."],
+      ["clarinet","saxophone",[["wood",-1],["brass",1]],"Similar reed instruments, changed material; approximate."],
+      ["trumpet","tuba",[["small",-1],["large",1]],"Larger brass-family instrument."]
+    ],
+    "materials": [
+      ["water","ice",[["cold",1]],"Cooling water toward ice."],
+      ["ice","water",[["heat",1]],"Heating ice toward water."],
+      ["glass","crystal",[["transparent",1]],"More transparent glass-like material; crystal is an imperfect target."],
+      ["wood","charcoal",[["fire",1]],"Burning wood toward charcoal; excludes complete combustion."],
+      ["sand","glass",[["heat",1]],"Heat sand toward glass; ignores temperature and composition."],
+      ["iron","rust",[["oxygen",1]],"Oxidation of iron; water omitted."]
+    ],
+    "transport": [
+      ["boat","airplane",[["water",-1],["air",1]],"Change travel medium from water to air."],
+      ["car","boat",[["road",-1],["water",1]],"Change travel medium from road to water."],
+      ["car","bicycle",[["engine",-1],["pedal",1]],"Change propulsion from engine to pedals."],
+      ["bicycle","motorcycle",[["pedal",-1],["engine",1]],"Change propulsion from pedals to engine."],
+      ["train","tram",[["railway",-1],["street",1]],"Move a rail vehicle onto streets; approximate."],
+      ["boat","submarine",[["underwater",1]],"Add underwater travel."]
+    ]
+  }
+}

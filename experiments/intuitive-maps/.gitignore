@@ -1,0 +1,3 @@
+# Research inputs can be re-downloaded with fetch_sources.py. Keep full norms and live copies out of Git.
+sources/*
+!sources/manifest.json
