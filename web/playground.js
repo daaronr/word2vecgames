@@ -596,6 +596,7 @@
           button(name, t, () => chooseTheme(t, free), "", { "aria-pressed": String(theme === t) }))),
         h("div", { class: "pg-line" },
           button("Watch the Playground slides", "slides", showGuide, "pg-link"),
+          theme === "colours" && h("a", { href: "colours/" }, "Colour Bocce: throw a colour at a colour"),
           h("a", { href: "woodland/" }, "Woodland Routes"),
           h("a", { href: "woodland/?map=headlines" }, "Headline Routes")),
         introduction(names),

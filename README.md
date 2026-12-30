@@ -54,6 +54,28 @@ Keep the original deck and version the URL and save key before changing them.
 First attempts are saved in local storage by map and date. Replays and practice
 do not overwrite them. Run `node tests/woodland.test.js` to check both decks.
 
+## Games where you can see why
+
+[Colour Bocce](https://wordbocce.davidreinstein.org/colours/) and
+[Vehicle Workshop](https://wordbocce.davidreinstein.org/workshop/) keep the
+start, the target and the small hand, but every tile has a stated effect. Both
+have a daily puzzle and unlimited practice (`?practice=N`), and load no word vectors.
+
+- **Colour Bocce** (`web/colours/`): the Word Bocce sum in three visible
+  dimensions (Oklab lightness, green to rosy, blue to yellow). Four throws, all
+  from the start. The score is the distance × 100. At 2 or less it's a bacio, and
+  every court has one within reach. A colour a screen can't show is refused
+  without using a ball. The court is drawn so distance from the target is exact.
+- **Vehicle Workshop** (`web/workshop/`): a vehicle is four properties. A card
+  sets the ones printed on it and leaves the rest alone, and each card carries on
+  from the last. Puzzles take three or four cards, and order matters.
+
+`web/mini/` holds the shared seeding, dates, saving and sharing. Changing the
+palette, vehicles, tiles, cards or `deal()` changes past puzzles: bump the `:1:`
+in the seed and the `v1` in the save key together. Run `node tests/mini.test.js`.
+The background is in `docs/intuitive-maps-research.md`, and the first prototypes
+are in `experiments/intuitive-maps/`.
+
 ## Three word sets ("maps of meaning")
 
 Players choose where word positions come from (the **Words** button, or Help):

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle Workshop · Word Bocce</title>
+<meta name="description" content="Turn a rowboat into an airliner, one card at a time. Every card changes exactly what it says.">
+<link rel="stylesheet" href="../woodland/woodland.css?v=4">
+<link rel="stylesheet" href="../mini/mini.css?v=1">
+</head>
+<body>
+<main>
+  <header><a href="../#daily">‹ Word Bocce</a>
+    <details><summary>How to play</summary>
+      <p>Turn one vehicle into another. Each vehicle is just four things: what it travels on, what powers it, whether it’s open or closed, and what it carries.</p>
+      <p>Play a card and your build changes straight away. The card lists everything it changes. Whatever it doesn’t mention stays the same. The next card carries on from there.</p>
+      <p><b>Order matters.</b> A later card can undo part of an earlier one. You can use a card more than once.</p>
+      <p>Use as few cards as you can. You get two spare. <b>Undo</b> takes back a card. <b>Hint</b> marks a card that’s on a shortest way from where you are.</p>
+      <p><b>Daily</b> changes at your local midnight and keeps your first result in this browser. <b>Practice</b> has as many puzzles as you like.</p>
+    </details>
+  </header>
+  <h1>Vehicle Workshop</h1>
+  <p class="intro">Rebuild the start vehicle until it matches the target. Each card changes only what it says.</p>
+  <nav class="modes" aria-label="Play mode">
+    <a id="daily" href="./">Daily</a>
+    <a id="practice" href="?practice=1">Practice</a>
+    <span id="date"></span>
+  </nav>
+  <p id="storage" role="status" hidden>Browser storage is unavailable. Keep this page open to keep your daily result.</p>
+  <section id="game" class="stage" aria-label="Your workshop"></section>
+  <noscript>Enable JavaScript to play Vehicle Workshop.</noscript>
+  <details class="scales"><summary>How does this relate to Word Bocce?</summary>
+    <p>In Word Bocce, adding “sail” to “bicycle” blends in everything a computer has picked up about sails. Here a card replaces the one or two things printed on it, so you can always say why your build changed.</p>
+    <p>There are two more differences. Your build carries on from the last card, while every Word Bocce throw goes back to the start word. And the order of the cards matters here. In Word Bocce, adding the same tiles in any order lands in the same place.</p>
+    <p>We wrote the descriptions by hand and kept them simple. Real vehicles come in more varieties.</p>
+  </details>
+  <p class="also">More games: <a href="../colours/">Colour Bocce</a> · <a href="../woodland/">Woodland Routes</a></p>
+</main>
+<script src="../mini/mini.js?v=1"></script>
+<script src="vehicles.js?v=1"></script>
+<script src="art.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

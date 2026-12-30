@@ -109,3 +109,4 @@ button.primary,button.primary:hover,button[aria-pressed=true] { background:#194e
 #compareRoutes summary { font-size:14px }
 #compareRoutes[open] summary { margin-bottom:10px }
 #compareRoutes ul { margin:8px 0 12px; padding-left:22px }
+.also { margin-top:26px; font-size:15px }

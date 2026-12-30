@@ -1,0 +1,71 @@
+/* Colour Bocce and Vehicle Workshop, on top of woodland/woodland.css. */
+.throwline { background:#fffdf7; border:1px dashed #a9bca8; border-radius:10px; padding:10px 14px; min-height:46px; font-family:"DM Mono",ui-monospace,monospace; font-size:16px; overflow-wrap:anywhere }
+.throwline span { color:#5a7063; font-family:"Atkinson Hyperlegible",system-ui,sans-serif }
+.hand { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px }
+.log { list-style:none; padding:0; margin:14px 0 0 }
+.log li { display:grid; grid-template-columns:auto 1fr auto; gap:4px 12px; align-items:center; padding:10px 0; border-top:1px solid #ccd6c9 }
+.log b { font-size:18px }
+.log small { display:block; color:#48614f; font-size:14px }
+.linkish { background:none; border:0; padding:0; min-height:28px; color:#21553f; text-decoration:underline; text-underline-offset:3px }
+
+/* Colour Bocce */
+.swatches { display:grid; grid-template-columns:1fr 2fr; align-items:end; gap:18px; margin-bottom:12px }
+.swatches small { display:block; font-weight:700; color:#48614f }
+.swatches b { font:700 clamp(19px,3vw,26px)/1.15 Georgia,serif }
+.swatch { height:96px; border-radius:12px; margin-top:6px }
+.halves { display:grid; grid-template-columns:1fr 1fr }
+.halves div:first-child > .swatch { border-radius:12px 0 0 12px }
+.halves div:last-child > .swatch { border-radius:0 12px 12px 0 }
+.halves .empty { background:none; border:2px dashed #a9bca8; border-right:0; display:grid; place-items:center; text-align:center; font-size:14px; color:#48614f; padding:4px }
+.halves .gutter { padding-left:12px }
+.table { display:grid; grid-template-columns:minmax(250px,2fr) 3fr; gap:22px; align-items:start }
+.court { width:100%; display:block; background:#d9cba9; border:6px solid #194d3a; border-radius:14px }
+.court text { font:600 12px "Atkinson Hyperlegible",system-ui,sans-serif; fill:#3a3423 }
+.tile { display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:8px; text-align:left; line-height:1.2; background:#fffdf8; box-shadow:0 3px #c8d4c1; font-weight:600 }
+.tile i { display:block; height:26px; border-radius:6px }
+.tile small { font-weight:500; font-size:13px; color:#48614f; min-height:16px }
+.hand .tile[aria-pressed=true] { background:#fffdf8; color:inherit; border:2px solid #194d3a; padding:7px; box-shadow:none }
+.dot { width:44px; height:34px; border-radius:8px; display:grid; place-items:center; font-weight:700 }
+.scales { margin-top:14px; font-size:15px }
+.scale { display:grid; grid-template-columns:62px 1fr 62px; gap:8px; align-items:center; margin:12px 0; font-size:14px }
+.scale span:last-child { text-align:right }
+.track { position:relative; height:4px; background:#a9bca8; border-radius:2px }
+.track i { position:absolute; width:18px; height:18px; border-radius:50%; transform:translate(-50%,-7px); border:2px solid #fffdf7; outline:1px solid #48614f }
+.track i.goal { border-color:#f2c230; outline:2px solid #6b5200; width:22px; height:22px; transform:translate(-50%,-9px) }
+
+/* Vehicle Workshop */
+.bench { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.build { background:#fffdf7; border:1px solid #c3d3bf; border-radius:16px; padding:12px 14px }
+.build.goal { background:#fff6da; border-color:#dcbf6b }
+.build small { font-weight:700; color:#48614f }
+.build h3 { font:700 clamp(19px,3vw,26px)/1.15 Georgia,serif; margin:2px 0 6px; min-height:1.15em; text-wrap:balance }
+.build svg { width:100%; max-height:190px; display:block }
+.props { display:grid; grid-template-columns:auto 1fr; gap:2px 12px; margin:8px 0 0; font-size:15px }
+.props dt { color:#48614f }
+.props dd { margin:0; font-weight:700 }
+.props dd.off { color:#8a3b12 }
+.props dd.ok::after { content:" ✓"; color:#1d6b46 }
+.part { background:#fffdf8; box-shadow:0 3px #c8d4c1; text-align:left; padding:12px; line-height:1.25 }
+.part b { display:block; font:700 19px/1.15 Georgia,serif; margin-bottom:5px }
+.part small { display:block; font-weight:500; font-size:14px; color:#48614f }
+.part.hinted { border:2px solid #b57c00; background:#fff3cc }
+
+@media(max-width:640px) {
+  .table { grid-template-columns:minmax(0,1fr); gap:14px }
+  .table .side { order:-1 }
+  .court { max-width:300px; margin:auto }
+  .swatches { grid-template-columns:1fr 2fr; gap:10px }
+  .swatch { height:66px }
+  .hand { gap:7px }
+  .tile { font-size:14px; padding:6px }
+  .hand .tile[aria-pressed=true] { padding:5px }
+  .tile i { height:20px }
+  .bench { gap:7px }
+  .build { padding:8px }
+  .props { grid-template-columns:1fr; font-size:14px; gap:0 }
+  .props dt { font-size:12px; margin-top:3px }
+  .parts { grid-template-columns:1fr 1fr }
+  .part { padding:9px }
+  .part b { font-size:16px }
+  .part small { font-size:13px }
+}

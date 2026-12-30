@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour Bocce · Word Bocce</title>
+<meta name="description" content="Throw a colour at a colour. Add and subtract tiles like lighter or rosier to match the target swatch.">
+<link rel="stylesheet" href="../woodland/woodland.css?v=4">
+<link rel="stylesheet" href="../mini/mini.css?v=1">
+</head>
+<body>
+<main>
+  <header><a href="../#daily">‹ Word Bocce</a>
+    <details><summary>How to play</summary>
+      <p>Make your colour match the target. Tap a tile once to <b>add</b> it, twice to <b>subtract</b> it, a third time to put it back. Subtracting lighter makes a colour darker. Pick up to three tiles, then throw.</p>
+      <p>You get four throws and your best one counts. <b>Every throw starts from the same colour</b>, not from where the last ball stopped. To adjust a throw you like, tap <b>build on it</b>.</p>
+      <p>Your score is the <b>gap</b> between your colour and the target. Lower is better. At 2 or less most people can hardly see a difference. That’s a <i>bacio</i> (a kiss), and it ends the round. Every court has at least one.</p>
+      <p>The strip on each tile shows what that tile does by itself to the start colour.</p>
+      <p><b>Daily</b> changes at your local midnight and keeps your throws in this browser. <b>Practice</b> has as many courts as you like.</p>
+    </details>
+  </header>
+  <h1>Colour Bocce</h1>
+  <p class="intro">Add and subtract tiles to turn the start colour into the target.</p>
+  <nav class="modes" aria-label="Play mode">
+    <a id="daily" href="./">Daily</a>
+    <a id="practice" href="?practice=1">Practice</a>
+    <span id="date"></span>
+  </nav>
+  <p id="storage" role="status" hidden>Browser storage is unavailable. Keep this page open to keep your daily result.</p>
+  <section id="game" class="stage" aria-label="Your court"></section>
+  <noscript>Enable JavaScript to play Colour Bocce.</noscript>
+  <details class="scales"><summary>How does this relate to Word Bocce?</summary>
+    <p>It’s the same sum. Your ball lands at the start, plus the tiles you add, minus the tiles you subtract.</p>
+    <p>The map is what changes. A colour here is three numbers: how light it is, how green or rosy, and how blue or yellow. You can see each one, so you can tell why a throw missed. A word in Word Bocce is a list of 100 to 300 numbers that a computer learned, and nobody can say exactly what each one means.</p>
+    <p>The three numbers are a published colour scale called <a href="https://bottosson.github.io/posts/oklab/">Oklab</a>, designed so that equal gaps look about equally big. It isn’t a model of mixing paint. We picked the swatch for each name ourselves.</p>
+  </details>
+  <p class="also">More games: <a href="../workshop/">Vehicle Workshop</a> · <a href="../woodland/">Woodland Routes</a> · <a href="../#playground/colours">Colours in the Playground</a></p>
+</main>
+<script src="../mini/mini.js?v=1"></script>
+<script src="colours.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>
