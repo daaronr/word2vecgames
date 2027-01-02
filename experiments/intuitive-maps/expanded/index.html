@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--sage);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:32px 24px}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.2em 0}h2{font-size:1.5rem;margin:.2em 0}p{max-width:75ch;margin:.6em 0}.eyebrow{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--green)}nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}button,select{font:inherit;border:1px solid var(--green);border-radius:7px;background:var(--paper);color:var(--green);padding:9px 13px;cursor:pointer}button[aria-pressed=true],button.primary{background:var(--green);color:white}button:hover{outline:2px solid #699b83;outline-offset:1px}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #c09322;outline-offset:3px}section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}.intro{color:var(--muted)}.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:14px 0}.board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}.panel{border:1px solid var(--line);padding:14px;border-radius:9px}.panel small,.label{display:block;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}.swatch{height:92px;border:1px solid #87948b;border-radius:7px;margin:10px 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.tile{padding:12px;border:1px solid var(--line);border-radius:9px}.tile p{margin:0 0 10px}.tile small{font-size:.75rem;color:var(--muted);display:block}.tile .row{margin:0;gap:8px}.tile button{min-width:44px;padding:5px 10px}.tile.selected{border:2px solid var(--green);padding:11px;background:#eef4e9}.hint{background:#f3edcf;border-left:4px solid var(--yellow);padding:12px;margin:14px 0}.status{font-weight:600;margin:12px 0;min-height:1.5em}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.plot{width:100%;height:200px;display:block;background:#eef1e9;border-radius:7px}.plot text{font-size:12px;fill:#334b3e}.plot .target{fill:var(--yellow);stroke:#665410;stroke-width:2}.plot .start{fill:white;stroke:var(--green);stroke-width:2}.plot .ball{fill:#b94736;stroke:white;stroke-width:2}.score{font:700 1.3rem ui-monospace,monospace}dl{margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px}dt{color:var(--muted)}dd{margin:0}.changed{color:#b2382e}.path{font-size:1.1rem;line-height:1.8;overflow-wrap:anywhere}.neighbours{display:flex;gap:10px;flex-wrap:wrap}.neighbours button{text-align:left}.neighbours small{display:block;font-size:.75rem}details{margin-top:16px}summary{cursor:pointer;font-weight:600}.bars{display:grid;gap:8px;margin:12px 0}.bar{display:grid;grid-template-columns:minmax(100px,1fr) 3fr;gap:12px;align-items:center}.track{height:18px;background:#e2e8de;border-radius:4px;overflow:hidden}.fill{height:100%;background:#76977e}.muted{color:var(--muted);font-size:.88rem}footer{font-size:.85rem;color:var(--muted);padding-top:16px}a{color:var(--green)}ol{padding-left:1.5em}li{margin:6px 0}code{font-family:ui-monospace,monospace}.tries{font-size:.8rem;color:var(--muted)}
 @media(max-width:620px){main{padding:20px 12px}section{padding:15px}.board{grid-template-columns:1fr 1fr}.board .preview{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:1fr}.plot{height:180px}nav button{font-size:.9rem}}
 .tile button, .panel, dl, dd, .tile, .row>* {max-width:100%;min-width:0;overflow-wrap:anywhere} @media(max-width:500px){dl{grid-template-columns:1fr}.panel{padding:8px}.tile{padding:8px}.tile.selected{padding:7px}}
-.bank,.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.options button small{display:block;font-size:.8em}.options button{font-weight:600}.options small{font-weight:400}.bank button,.options button{padding:9px 3px;overflow-wrap:anywhere}.slots{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#f3edcf;padding:12px;margin:14px 0;border-radius:9px}.slots button{min-width:65px}.mapbox{overflow:auto;margin:10px 0}.options{margin:10px 0}@media(max-width:640px){.options{grid-template-columns:1fr 1fr}.bank{grid-template-columns:repeat(3,minmax(0,1fr));font-size:15px}.slots button{padding:7px}.slots{padding:7px}} </style>
+.bank,.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.options button small{display:block;font-size:.8em}.options button{font-weight:600}.options small{font-weight:400}.bank button,.options button{padding:9px 3px;overflow-wrap:anywhere}.slots{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#f3edcf;padding:12px;margin:14px 0;border-radius:9px}.slots button{min-width:65px}.mapbox{overflow:auto;margin:10px 0}.options{margin:10px 0}@media(max-width:640px){.options{grid-template-columns:1fr 1fr}.bank{grid-template-columns:repeat(3,minmax(0,1fr));font-size:15px}.slots button{padding:7px}.slots{padding:7px}} .bar{overflow-wrap:anywhere}.row button[aria-pressed=true]:disabled{opacity:1}</style>
 <body>
 <main>
   <header><p class="eyebrow">Word Bocce · Experimental games</p><h1>Moves you can reason about</h1>
@@ -266,6 +266,41 @@
       reveal?el("div",{class:"hint"},b.par.join(" → ")+" ("+(b.par.length-1)+" steps)"):null,
       el("details",{},el("summary",{},"How the map works"),el("p",{},"Distance is the number of graph edges on the shortest route to the target. These are 32 hand-authored connections, offered as a prototype to review. They describe common possibilities, not every individual animal or plant. No word vectors are involved; every route has a readable chain of relationships.")));
   }
+  // Both challengers are plausible neighbours. Order here carries no answer key.
+  const matchups=[
+    "cat dog lion","trumpet tuba trombone","apple pear lemon","car motorcycle bus",
+    "frog duck lizard","guitar cello violin","lion cat dog","bus bike motorcycle",
+    "lemon lime pear","duck frog dog","drum banjo trombone","bike car bus",
+    "lizard shark goose","goose dog duck","lime apple lemon","cello guitar violin",
+    "shark lizard frog","boat motorcycle bus","banjo guitar violin","pear apple lime",
+    "dog cat lion","tuba trumpet banjo","bread pear lemon","yacht bike bus",
+    "violin guitar trombone","cat duck lion","guitar banjo trumpet","duck cat shark",
+    "trombone violin trumpet","motorcycle car bike"
+  ];
+  function shuffled(items){
+    const out=items.slice();
+    for(let i=out.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [out[i],out[j]]=[out[j],out[i]];
+    }
+    return out;
+  }
+  let comparisons=[],hits=0;
+  function dealComparisons(dot){
+    let sides;
+    do { sides=shuffled([0,0,0,0,0,1,1,1,1,1]); } while(/000|111/.test(sides.join("")));
+    const targets=new Set();
+    return shuffled(matchups).filter(card=>{
+      const target=card.split(" ")[0];
+      if(targets.has(target))return false;
+      targets.add(target);
+      return true;
+    }).slice(0,sides.length).map((card,i)=>{
+      const [a,b,c]=card.split(" ");
+      const [best,other]=dot(a,b)>dot(a,c)?[b,c]:[c,b];
+      return sides[i]?[a,other,best]:[a,best,other];
+    });
+  }
   async function renderHuman(){
     if(!human){mount.replaceChildren(el("p",{},"Loading the small human-derived map…"));try{human={
   "source": "https://osf.io/f5rn6/",
@@ -341,68 +376,6 @@
     "fluffy/soft",
     "masculine (stereotypical)",
     "fine-grained pattern"
-  ],
-  "triplets": [
-    [
-      "cat",
-      "lion",
-      "shark"
-    ],
-    [
-      "dog",
-      "cat",
-      "frog"
-    ],
-    [
-      "duck",
-      "goose",
-      "lizard"
-    ],
-    [
-      "trumpet",
-      "trombone",
-      "violin"
-    ],
-    [
-      "violin",
-      "cello",
-      "drum"
-    ],
-    [
-      "guitar",
-      "banjo",
-      "tuba"
-    ],
-    [
-      "lemon",
-      "lime",
-      "bread"
-    ],
-    [
-      "apple",
-      "pear",
-      "shark"
-    ],
-    [
-      "pillow",
-      "blanket",
-      "brick"
-    ],
-    [
-      "glass",
-      "marble",
-      "sponge"
-    ],
-    [
-      "car",
-      "bus",
-      "boat"
-    ],
-    [
-      "bike",
-      "motorcycle",
-      "yacht"
-    ]
   ],
   "vectors": {
     "apple": [
@@ -2652,20 +2625,40 @@
   }
 }
 ;render();}catch(e){mount.replaceChildren(el("p",{},"Could not load the local data. Serve this folder with the command in README.md."));}return;}
-    const [a,b,c]=human.triplets[number%human.triplets.length];
     const dot=(x,y)=>human.vectors[x].reduce((s,v,i)=>s+v*human.vectors[y][i],0);
-    const sb=dot(a,b),sc=dot(a,c), winner=sb>=sc?b:c;
-    const contributions=human.labels.map((label,i)=>({label,amount:human.vectors[a][i]*(human.vectors[winner][i]-human.vectors[winner===b?c:b][i])})).sort((x,y)=>y.amount-x.amount).slice(0,5);
-    const max=Math.max(...contributions.map(x=>x.amount));
-    const contributionBars=el("div",{class:"bars"},contributions.map(x=>
-      el("div",{class:"bar","data-contribution":x.amount},el("span",{},x.label+" · "+x.amount.toFixed(2)),
-        el("div",{class:"track"},el("div",{class:"fill",style:"width:"+(100*Math.max(0,x.amount)/Math.max(max,1e-12))+"%"})))));
-    mount.replaceChildren(el("div",{},el("h2",{},"A map learned from people"),el("p",{class:"intro"},"Predict which pair a model learned from human choices will favour. Tap a word to see the result. Which is more similar to “"+a+"”: “"+b+"” or “"+c+"”? These are real THINGS/SPoSE object coordinates fitted to human judgments of photographs, using the native dot-product comparison."),
-      el("div",{class:"row"},...[b,c].map(word=>el("button",{onclick:()=>{humanChoice=word;render();},"aria-pressed":String(humanChoice===word)},word))),
-      humanChoice?el("div",{class:"hint"},"The human-derived map favours “"+winner+"”. Your prediction "+(humanChoice===winner?"agrees.":"differs.")+" Scores: "+b+" "+sb.toFixed(2)+", "+c+" "+sc.toFixed(2)+"."):null,
-      humanChoice?el("div",{},el("p",{},"Largest dimension contributions to that difference (bar lengths relative to the largest):"),contributionBars,el("p",{class:"muted"},"Labels are researchers’ interpretations of learned dimensions. They help explain this comparison; they do not establish a logical rule for adding whole objects.")):null,
-      el("div",{class:"actions"},el("button",{onclick:next},"Next comparison")),
+    if(!comparisons.length){comparisons=dealComparisons(dot);hits=0;}
+    const [a,b,c]=comparisons[number],sb=dot(a,b),sc=dot(a,c);
+    const [winner,other]=sb>sc?[b,c]:[c,b];
+    const last=number===comparisons.length-1;
+    const box=el("div",{},
+      el("small",{class:"eyebrow"},"Round "+(number+1)+" of "+comparisons.length+" · "+hits+" correct"),
+      el("h2",{},"Which is more like “"+a+"”?"),
+      el("p",{},"Predict the closer match on a map trained on people’s photo comparisons. Both choices can make sense. Shape, colour and use can pull in different directions."),
+      el("div",{class:"row"},...[b,c].map(word=>el("button",{onclick:()=>{
+        if(humanChoice)return;
+        humanChoice=word;if(word===winner)hits++;render();
+      },"aria-pressed":String(humanChoice===word),...(humanChoice?{disabled:"disabled"}:{})},word))));
+    if(humanChoice){
+      const factors=human.labels.map((label,i)=>({label,amount:human.vectors[a][i]*(human.vectors[winner][i]-human.vectors[other][i])}));
+      const max=Math.max(...factors.map(f=>Math.abs(f.amount)));
+      box.append(el("div",{class:"hint",role:"status"},
+        el("strong",{},(winner===humanChoice?"You got it! ":"")+"The map picks "+winner+"."),
+        el("div",{},a+" + "+winner+" scored "+Math.max(sb,sc).toFixed(2)+" vs "+Math.min(sb,sc).toFixed(2)+" for "+a+" + "+other+"."),
+        last?el("strong",{},"Final score · "+hits+" / "+comparisons.length):null),
+        el("button",{class:"primary",onclick:()=>{if(last){comparisons=[];number=0;reset();}else next();}},last?"Play again":"Next comparison"));
+      for(const [sign,word] of [[1,winner],[-1,other]]){
+        const top=factors.filter(f=>sign*f.amount>0.005).sort((x,y)=>sign*(y.amount-x.amount)).slice(0,2);
+        if(top.length)box.append(el("p",{},"Strongest clues for "+word),
+          el("div",{class:"bars"},top.map(f=>el("div",{class:"bar"},
+            el("span",{},f.label+" · "+Math.abs(f.amount).toFixed(2)),
+            el("div",{class:"track"},el("div",{class:"fill",style:"width:"+100*Math.abs(f.amount)/max+"%;background:"+(sign>0?"#194c3b":"#bd8417")}))))));
+      }
+    }
+    box.append(el("details",{},el("summary",{},"How does the map decide?"),
+      el("p",{},"The model gives each object 66 numbers. It multiplies matching numbers for a pair and adds them up. Higher scores mean more similarity. These are model predictions, not vote counts."),
+      el("p",{},"Each bar shows how much one feature favoured that answer. All features count, including the ones left off the chart. Researchers gave the features their labels."),
       el("p",{class:"muted"},human.citation+". "+human.changes),el("a",{href:human.source},"Official data and licence")));
+    mount.replaceChildren(box);
   }
   function races(M){
  const nodes=[...new Set(M.edges.flatMap(e=>e.slice(0,2)))];
@@ -2728,9 +2721,70 @@ const hands=puzzles.map(([path,...branches],i)=>{
  for(let k=0;k<4;k++)for(const branch of branches)if(branch[k]&&!path.includes(branch[k]))words.add(branch[k]);
  return [...words].slice(0,12+4*Math.floor(i/6)).sort();
 });
+// Shared vocabulary beyond the example paths, grouped by the board that suggested it.
+const extras=[
+ "coffee time|game time|tennis game|time table|time window|work shop|window shop|table game|game shop|tennis shop|coffee break",
+ "snow cloud|snow cover|cloud service|house key|key card|extra credit|room charge|card key|white room|white ball|extra service",
+ "box office|lunch bag|paper ticket|paper box|box lunch|deck space|space plane|lunch ticket|bag lunch",
+ "ice cake|cream cake|cheese pie|party cake|cold cream|war party|cake stand|age group|cold war",
+ "school club|school sign|book post|day book|day care|day watch|watch post|foreign body|school care",
+ "water safety|tie pin|neck pain|bow tie|bottle neck|safety pin|park bench|park safety|bow tie",
+ "book show|book group|book room|club room|club night|game room|game board|movie date|movie club|study room|study date|service life|show room|group study",
+ "light food|light coat|light socket|house dog|house coat|animal food|guard house|hot food|hot house|hot pocket|party food|party hat|trick dog",
+ "fire tower|paper board|night staff|night game|night meeting|staff room|town clock|lunch room|lunch bag|lunch meeting|meeting room|paper clip",
+ "star party|fish stand|fish salad|fruit bowl|fruit stand|light stand|party hat|magic hat|plant stand|tank top",
+ "book jacket|game card|game club|hand guard|hand book|life stage|pocket book|pocket watch|stage show|stage hand|centre pocket|third hand",
+ "sun bed|flower bulb|door screen|door lock|party punch|bell flower|punch card|light socket|pot light|screen shot",
+ "mouse wheel|door lock|door screen|face brush|finger paint|finger pad|finger trap|nail brush|screen door|screen lock|wheel lock|lock step|wet brush|door stop",
+ "rain cloud|rain cover|tie game|meal break|game plan|game board|game pass|meal money|pin board|pin money|storm door|string tie|bow tie",
+ "base station|box truck|box room|date line|fire station|fire box|fire line|fire service|home room|home service|home fire|park service|post box|post date|press room|press office|service station|service line|service truck|service box|spring camp|station house",
+ "key card|key case|business case|card case|class time|game time|legal case|legal service|live show|live game|night class|night time|night show|night service|service time|show time|study time|time card|time shift",
+ "rock fish|arm band|band master|band wagon|board chair|boat house|boat party|fish house|garden chair|garden office|house master|house band|office party|office key|party leader|party boat|salt fish|station house",
+ "black dog|black seed|bath house|bird house|bird dog|bird food|bird table|coffee house|coffee service|coffee plant|dog chain|fast service|health service|key rack|key hole|plant food|plant room|table service|towel service"
+];
+for(const list of extras)for(const pair of list.split("|"))links.add(pair);
+
+// Extend each chain at both ends. Keep the old endpoints in the bank.
+const extensions=[
+ "instant mark replay message question trade", "deep account sea end bank savings",
+ "news lift flash report face ski", "dry tape clean spell duct masking",
+ "high barrier street tide sound trade", "salt number mine lake phone prime",
+ "cook sky time off blue clear", "traffic show jam cone game talk",
+ "camp point site ground match turning", "shooting question range guard open bonus",
+ "cell road wall division main toll", "rising dance tide cost folk tap",
+ "computer brush game screen hair tooth", "heavy ahead metal weight go straight",
+ "air building force port team school", "master figure plan copy stick public",
+ "bed lift time room ski face", "jet chain lag engine supply key"
+].map(line=>line.split(" "));
+const hardBoards=chains.map((path,i)=>{
+ const [start,end,a,b,c,d]=extensions[i];
+ for(const w of [path[0],a,b])links.add(start+" "+w);
+ for(const w of [path.at(-1),c,d])links.add(w+" "+end);
+ const bank=new Set([...hands[i],...path,a,b,c,d]);
+ bank.delete(start);bank.delete(end);
+ return {path:[start,...path,end],hand:[...bank].sort()};
+});
+
+// Search left to right, respecting pinned slots, both endpoints and single-use tiles.
+function canFinish(path,hand,slots){
+ const used=new Set(slots.filter(Boolean));
+ function visit(k,left){
+  if(k===slots.length)return links.has(left+" "+path.at(-1));
+  if(slots[k])return links.has(left+" "+slots[k])&&visit(k+1,slots[k]);
+  for(const w of hand){
+   if(used.has(w)||!links.has(left+" "+w))continue;
+   used.add(w);
+   if(visit(k+1,w))return true;
+   used.delete(w);
+  }
+  return false;
+ }
+ return visit(0,path[0]);
+}
+let hard=false,misses=0;
 let focus=0,feedback="";
 let round=0,selected=[],history=[],done=false,hint=false;
-function fresh(){focus=0;feedback="";selected=[];history=[];done=false;hint=false}
+function fresh(){misses=0;focus=0;feedback="";selected=[];history=[];done=false;hint=false}
 function extra(){
  const button=(label,action,disabled=false)=>el("button",{onclick:event=>{
   const bank=event.currentTarget.closest(".bank");
@@ -2752,7 +2806,8 @@ function extra(){
  round%=count;
  box.append(el("small",{class:"eyebrow"},"Board "+(round+1)+" of "+count));
  if(!chase){
-  const path=chains[round],hand=hands[round],n=path.length-2;
+  const {path,hand}=hard?hardBoards[round]:{path:chains[round],hand:hands[round]};
+  const n=path.length-2;
   if(!selected.length)selected=Array(n).fill("");
   const row=[path[0],...selected,path.at(-1)];
   const pairs=row.slice(1).map((w,k)=>row[k]+" "+w);
@@ -2762,23 +2817,33 @@ function extra(){
    const missing=checks.filter(pair=>!links.has(pair));
    const quote=pair=>"“"+pair+"”";
    if(missing.length){
+    misses++;
     const valid=checks.filter(pair=>links.has(pair));
     feedback=(valid.length ? quote(valid[0])+" works. " : "")+
-     missing.map(pair=>pair[0].toUpperCase()+pair.slice(1)+" is not a thing.").join(" ");
+     "I don’t have "+missing.map(quote).join(" or ")+" on my phrase list. Try another word.";
     return;
    }
-   history.push([selected.slice(),focus]);
+   history.push([selected.slice(),focus,feedback]);
    selected[focus]=w;
    const next=selected.indexOf("",focus+1);
    focus=next>=0?next:selected.indexOf("");
-   if(focus<0)done="Solved!";
+   if(!canFinish(path,hand,selected)){
+    misses++;
+    feedback=(checks.length?checks.map(quote).join(" and ")+(checks.length===1?" works. ":" work. "):"")+
+     "Dead end. I can’t reach “"+path.at(-1)+"” with these picks. Undo or tap a slot to change it.";
+    return;
+   }
+   if(focus<0)done="Solved!"+(hard?(misses?" "+misses+" wrong turn"+(misses===1?"":"s")+".":" Perfect run!"):"");
    feedback=checks.length ? checks.map(quote).join(" and ")+" work"+(checks.length===1?"s":"")+"!" :
     "Fill a neighbouring slot to check a pair with "+quote(w)+".";
   };
-  box.append(el("h2",{},"Double meanings"),el("p",{},"Choose "+n+" of "+hand.length+" words. Make every neighbouring pair a familiar word or phrase, reading left to right. A word can change meaning halfway through."),
+  const level=button(hard?"Play standard":"Play hard",()=>{hard=!hard;fresh()});
+  box.append(line(el("h2",{},"Double meanings"),level),
+   el("strong",{},hard?"Hard · "+misses+" wrong turns. Aim for zero misses or dead ends.":"Standard · Try Hard for two more slots and extra decoys."),
+   el("p",{},"Choose "+n+" of "+hand.length+" words. Make every neighbouring pair a familiar word or phrase, reading left to right. A word can change meaning halfway through."),
    el("p",{class:"muted"},"Try train → station → wagon. That gives you train station and station wagon. Tap any slot to start there or change it. Each pick checks the pairs it makes."),
    el("div",{class:"slots"},el("strong",{},path[0]),...selected.map((w,k)=>{
-    const slot=button(w||"___",()=>{focus=k;feedback=""},!!done);
+    const slot=button(w||"___",()=>{focus=k;feedback=canFinish(path,hand,selected)?"":"Dead end. Change a word or undo."},!!done);
     slot.setAttribute("aria-pressed",String(k===focus));
     slot.setAttribute("aria-label","Slot "+(k+1)+" "+w);
     return slot;
@@ -2786,9 +2851,9 @@ function extra(){
    el("p",{class:"hint","role":"status"},done?done+" · "+pairs.join(" / "):
     feedback||"Pick a word for slot "+(focus+1)+"."),
    el("div",{class:"bank"},hand.map(w=>button(w,()=>put(w),!!done||selected.includes(w)||focus<0))),
-   line(button("Undo",()=>{[selected,focus]=history.pop();feedback=""},!history.length||!!done),
+   line(button("Undo",()=>{[selected,focus,feedback]=history.pop()},!history.length||!!done),
     button("Show answer",()=>{selected=path.slice(1,-1);focus=-1;done="One solution";feedback=""},!!done)));
-  if(!done)box.append(el("details",{},el("summary",{},"Need a hint?"),el("p",{},"The game checks a fixed list of phrases. Some familiar pairs may be missing."),el("p",{},"One possible first pair is “"+path.slice(0,2).join(" ")+"”.")));
+  if(!done&&!hard)box.append(el("details",{},el("summary",{},"Need a hint?"),el("p",{},"The game checks a fixed list of phrases. Some familiar pairs may be missing."),el("p",{},"One possible first pair is “"+path.slice(0,2).join(" ")+"”.")));
  }else{
   const b=deck[round],p=b.path,i=selected.length,cat=done&&done.startsWith("Caught before")?b.finalCat:selected.at(-1)||b.cat,mouse=p[i];
   const moves=[...M.neighbours(cat),{to:cat,relation:"wait"}];
@@ -2828,7 +2893,7 @@ function render(){
     if(mode==="chain"||mode==="race")return extra();if(mode==="human")return renderHuman();
     mount.replaceChildren(mode==="colour"?renderColour():mode==="features"?renderFeatures():renderGraph());
   }
-  document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{window.history.replaceState(null,"","#"+b.dataset.mode);fresh();round=0;mode=b.dataset.mode;number=0;reset();}));
+  document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{window.history.replaceState(null,"","#"+b.dataset.mode);fresh();round=0;comparisons=[];mode=b.dataset.mode;number=0;reset();}));
   const initial=location.hash.slice(1);
   if([...document.querySelectorAll("nav button")].some(b=>b.dataset.mode===initial))mode=initial;
   reset();
