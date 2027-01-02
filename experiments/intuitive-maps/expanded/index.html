@@ -2764,7 +2764,7 @@ function extra(){
    if(missing.length){
     const valid=checks.filter(pair=>links.has(pair));
     feedback=(valid.length ? quote(valid[0])+" works. " : "")+
-     "I don’t recognise "+missing.map(quote).join(" or ")+". Try another word here.";
+     missing.map(pair=>pair[0].toUpperCase()+pair.slice(1)+" is not a thing.").join(" ");
     return;
    }
    history.push([selected.slice(),focus]);
